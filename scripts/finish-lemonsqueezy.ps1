@@ -76,7 +76,7 @@ if ($existing) {
     $secret = -join ((1..20) | ForEach-Object { '{0:x2}' -f (Get-Random -Max 256) })
     $body = @{ data = @{
         type = 'webhooks'
-        attributes = @{ url = $WebhookUrl; events = @('order_created','subscription_created'); secret = $secret }
+        attributes = @{ url = $WebhookUrl; events = @('order_created','order_refunded'); secret = $secret }
         relationships = @{ store = @{ data = @{ type = 'stores'; id = $StoreId } } }
     } } | ConvertTo-Json -Depth 6
     $r = Invoke-RestMethod -Uri 'https://api.lemonsqueezy.com/v1/webhooks' -Method Post -Headers $hPost -Body $body

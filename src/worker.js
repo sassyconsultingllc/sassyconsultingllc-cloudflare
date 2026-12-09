@@ -207,10 +207,12 @@ const HTML_CSP = "default-src 'self'; " +
   "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; " +
   "img-src 'self' data: https:; " +
   "connect-src 'self' https://api.lemonsqueezy.com https://app.lemonsqueezy.com https://challenges.cloudflare.com https://api.github.com; " +
-  "frame-src https://app.lemonsqueezy.com https://challenges.cloudflare.com; " +
+  // Hosted checkouts are served from the store subdomain, not app.*; without it
+  // the lemon.js overlay iframe is blocked and checkout shows a blank overlay.
+  "frame-src https://sassyconsultingllc.lemonsqueezy.com https://app.lemonsqueezy.com https://challenges.cloudflare.com; " +
   "object-src 'none'; " +
   "base-uri 'self'; " +
-  "form-action 'self' https://app.lemonsqueezy.com";
+  "form-action 'self' https://sassyconsultingllc.lemonsqueezy.com https://app.lemonsqueezy.com";
 
 // Server-side conversion funnel (Cloudflare Analytics Engine).
 //
@@ -390,8 +392,10 @@ export default {
       const assetResponse = await env.ASSETS.fetch(request);
       return servePage(assetResponse, env, ctx);
     } catch (error) {
-      return new Response(JSON.stringify({ error: error.message }), {
-        status: 500,
+      console.error("Unhandled error:", error);
+      const status = error instanceof SyntaxError ? 400 : 500;
+      return new Response(JSON.stringify({ error: status === 400 ? "Invalid request body" : "Internal error" }), {
+        status,
         headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     }
@@ -742,7 +746,7 @@ async function handleAppTester(request, env, corsHeaders) {
         senderLabel: "Sassy Consulting (Scrubbed File)",
         to: "info@sassyconsultingllc.com",
         replyTo: safeEmail || undefined,
-        subject: `[Scrubbed file] ${safeName}: ${scrubOriginalName || "unnamed"}${pdf.truncated ? " [TRUNCATED]" : ""}`,
+        subject: `[Scrubbed file] ${safeName}: ${sanitizeHeaderValue(scrubOriginalName || "unnamed", 120)}${pdf.truncated ? " [TRUNCATED]" : ""}`,
         text:
           `Tester ${safeName} attached a scrubbed file alongside their app-tester submission.\n\n` +
           `Original filename: ${scrubOriginalName || "(none)"}\n` +
@@ -833,41 +837,11 @@ function buildCatalog(env) {
   return out;
 }
 
-function resolveVariantId(env, product, isSubscription, billing) {
-  const base = `LS_VARIANT_${product.toUpperCase().replace(/-/g, "_")}`;
-  if (isSubscription) {
-    const suffix = billing === "annual" ? "_ANNUAL" : "_MONTHLY";
-    return env[base + suffix] || env[base];
-  }
-  return env[base];
-}
-
-async function handleCheckout(request, env, corsHeaders) {
-  if (!isAllowedOrigin(request)) {
-    return jsonResponse({ error: "Cross-origin request rejected" }, 403, corsHeaders);
-  }
-  const body = await request.json();
-  const { product, email, billing, success_url, cancel_url } = body;
-  trackFunnel(env, "checkout_requested", product);
-  if (!product || !PRODUCTS[product]) {
-    trackFunnel(env, "checkout_refused", product, "invalid_product");
-    return jsonResponse({ error: "Invalid product" }, 400, corsHeaders);
-  }
-  if (PRODUCTS[product].available === false) {
-    trackFunnel(env, "checkout_refused", product, "not_available");
-    return jsonResponse({ error: `${PRODUCTS[product].name} isn't available for purchase yet. Check back soon.` }, 409, corsHeaders);
-  }
-  if (!email) {
-    trackFunnel(env, "checkout_refused", product, "no_email");
-    return jsonResponse({ error: "Email required" }, 400, corsHeaders);
-  }
-  if (!env.LEMONSQUEEZY_API_KEY || !env.LEMONSQUEEZY_STORE_ID) {
-    return jsonResponse({ error: "Payment processor not configured" }, 500, corsHeaders);
-  }
-
+// The LS variant (and custom price) a product checks out against. Shared by
+// /api/checkout and the webhook, which rejects orders for any other variant.
+function checkoutPlan(env, product, billing) {
   const productInfo = PRODUCTS[product];
   const isSubscription = productInfo.mode === "subscription";
-
   let variantId = resolveVariantId(env, product, isSubscription, billing);
   // Interim wiring: SKUs whose license chain doesn't depend on LS-generated
   // keys can check out against a shared fallback variant with an LS
@@ -888,6 +862,45 @@ async function handleCheckout(request, env, corsHeaders) {
   if (variantId && productInfo.priceCents && (borrowedVariant || productInfo.enforcePrice)) {
     customPriceCents = productInfo.priceCents;
   }
+  return { variantId, customPriceCents, borrowedVariant };
+}
+
+function resolveVariantId(env, product, isSubscription, billing) {
+  const base = `LS_VARIANT_${product.toUpperCase().replace(/-/g, "_")}`;
+  if (isSubscription) {
+    const suffix = billing === "annual" ? "_ANNUAL" : "_MONTHLY";
+    return env[base + suffix] || env[base];
+  }
+  return env[base];
+}
+
+async function handleCheckout(request, env, corsHeaders) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: "Cross-origin request rejected" }, 403, corsHeaders);
+  }
+  const body = await request.json();
+  const { product, email, billing } = body;
+  trackFunnel(env, "checkout_requested", product);
+  if (!product || !PRODUCTS[product]) {
+    trackFunnel(env, "checkout_refused", product, "invalid_product");
+    return jsonResponse({ error: "Invalid product" }, 400, corsHeaders);
+  }
+  if (PRODUCTS[product].available === false) {
+    trackFunnel(env, "checkout_refused", product, "not_available");
+    return jsonResponse({ error: `${PRODUCTS[product].name} isn't available for purchase yet. Check back soon.` }, 409, corsHeaders);
+  }
+  if (!email) {
+    trackFunnel(env, "checkout_refused", product, "no_email");
+    return jsonResponse({ error: "Email required" }, 400, corsHeaders);
+  }
+  if (!env.LEMONSQUEEZY_API_KEY || !env.LEMONSQUEEZY_STORE_ID) {
+    return jsonResponse({ error: "Payment processor not configured" }, 500, corsHeaders);
+  }
+
+  const productInfo = PRODUCTS[product];
+  const isSubscription = productInfo.mode === "subscription";
+
+  const { variantId, customPriceCents, borrowedVariant } = checkoutPlan(env, product, billing);
   if (!variantId) {
     // This is the expensive failure: a buyer with intent, turned away. It is the
     // single most important number on the site while any SKU is unwired.
@@ -901,10 +914,9 @@ async function handleCheckout(request, env, corsHeaders) {
   // Our own short-lived correlation ID -- echoed back in the webhook so we can
   // match the order to the success page without trusting a client-supplied key.
   const ref = crypto.randomUUID();
-  const cancelUrl = cancel_url || (isSubscription
-    ? `${env.SITE_URL}/checkout/${product.replace("mcp-", "")}.html`
-    : `${env.SITE_URL}/${product}.html`);
-  const successUrl = success_url || `${env.SITE_URL}/success?session_id=${ref}`;
+  // Fixed server-side: a caller-supplied success URL would let an attacker
+  // send a victim through checkout and land them on an attacker page.
+  const successUrl = `${env.SITE_URL}/success?session_id=${ref}`;
 
   // JSON:API payload. `checkout_data.custom` is echoed back inside
   // meta.custom_data on every webhook for the resulting order/subscription.
@@ -983,7 +995,9 @@ async function handleVerify(request, env, corsHeaders) {
   }
   const body = await request.json();
   const { session_id } = body;
-  if (!session_id) return jsonResponse({ error: "Session ID required" }, 400, corsHeaders);
+  if (typeof session_id !== "string" || !/^[0-9a-f-]{36}$/.test(session_id)) {
+    return jsonResponse({ error: "Session ID required" }, 400, corsHeaders);
+  }
   if (!env.DB) return jsonResponse({ error: "Database unavailable" }, 500, corsHeaders);
 
   // The webhook may land a beat after the user hits the success page; give it
@@ -993,7 +1007,7 @@ async function handleVerify(request, env, corsHeaders) {
       "SELECT license_key, email, product FROM licenses WHERE payment_ref = ?"
     ).bind(session_id).first();
 
-    if (row && row.license_key && !row.license_key.startsWith("PENDING-")) {
+    if (row && row.license_key && !/^(PENDING|MINTING|REVOKED)-/.test(row.license_key)) {
       return jsonResponse({
         success: true,
         license_key: row.license_key,
@@ -1041,21 +1055,72 @@ async function handleWebhook(request, env, corsHeaders) {
   const eventName = event?.meta?.event_name || "";
   const custom    = event?.meta?.custom_data || {};
   const attrs     = event?.data?.attributes || {};
-  const orderId   = event?.data?.id || "";
+  const orderId   = String(event?.data?.id || "");
 
-  // Only act on creation events. Updates/refunds/cancellations are intentionally
-  // ignored at this layer; license revocation happens manually for now.
-  const isCreate = eventName === "order_created" || eventName === "subscription_created";
-  if (!isCreate) return jsonResponse({ received: true, ignored: eventName }, 200, corsHeaders);
+  if (eventName === "order_refunded") {
+    return handleRefund(env, { custom, attrs, orderId }, corsHeaders);
+  }
 
-  const ref     = custom.ref || orderId;
-  const product = custom.product || "";
-  const email   = attrs.user_email || attrs.customer_email || "";
+  // Only order_created mints. Every one-time and first subscription payment
+  // produces an order_created, so subscription_created would double-mint.
+  if (eventName !== "order_created") {
+    return jsonResponse({ received: true, ignored: eventName }, 200, corsHeaders);
+  }
 
-  if (!product || !email || !PRODUCTS[product]) {
-    // Bad metadata -- log but don't 500 (Lemon Squeezy would retry forever).
-    console.error("Webhook missing product/email:", { eventName, ref, product, email });
-    return jsonResponse({ received: true, error: "Missing metadata" }, 200, corsHeaders);
+  // Everything in custom_data is buyer-controllable: public LS buy links accept
+  // checkout[custom][...] in the URL. Trust only the server-created PENDING row
+  // and LS's own order attributes (status, variant, amount, currency, mode).
+  const ref   = typeof custom.ref === "string" ? custom.ref : "";
+  const email = attrs.user_email || attrs.customer_email || "";
+  const reject = async (reason) => {
+    console.error("Webhook order rejected:", { reason, orderId, ref });
+    await sendNotification(env, `Order NOT fulfilled: ${reason}`,
+      `Lemon Squeezy order ${orderId} was not given a license.\nReason: ${reason}\nRef: ${ref}\n` +
+      `Email: ${email}\nVariant: ${attrs?.first_order_item?.variant_id}\nSubtotal: ${attrs.subtotal} ${attrs.currency}\n` +
+      `If this is a genuine purchase, issue the key by hand.`);
+    // 200 so LS does not retry a permanent refusal.
+    return jsonResponse({ received: true, error: "Order not fulfilled" }, 200, corsHeaders);
+  };
+
+  if (!/^[0-9a-f-]{36}$/.test(ref)) return reject("missing or malformed ref");
+  if (!email) return reject("missing email");
+  if (attrs.status !== "paid") return reject(`status ${attrs.status}`);
+  const testMode = event?.meta?.test_mode === true || attrs.test_mode === true;
+  if (testMode && env.LS_ALLOW_TEST_MODE !== "1") return reject("test-mode order");
+  if (!env.DB) return reject("database unavailable");
+
+  const row = await env.DB.prepare(
+    "SELECT license_key, product FROM licenses WHERE payment_ref = ?"
+  ).bind(ref).first();
+  if (!row) return reject("ref not created by /api/checkout");
+  if (!row.license_key || !row.license_key.startsWith("PENDING-")) {
+    // Redelivery of an order we already fulfilled: idempotent no-op.
+    return jsonResponse({ received: true, duplicate: true }, 200, corsHeaders);
+  }
+  const product = row.product;
+  const productInfo = PRODUCTS[product];
+  if (!productInfo || productInfo.available === false) return reject(`product ${product} not sellable`);
+  if (custom.product && custom.product !== product) return reject("custom product does not match checkout");
+
+  const plan = checkoutPlan(env, product, String(custom.billing || ""));
+  const paidVariant = String(attrs?.first_order_item?.variant_id ?? "");
+  if (!plan.variantId || paidVariant !== String(plan.variantId)) {
+    return reject(`variant ${paidVariant} is not the checkout variant for ${product}`);
+  }
+  if (productInfo.priceCents) {
+    if (String(attrs.currency || "").toUpperCase() !== "USD") return reject(`currency ${attrs.currency}`);
+    // subtotal is pre-discount, pre-tax, so legitimate coupons still pass.
+    if (!(Number(attrs.subtotal) >= productInfo.priceCents)) {
+      return reject(`subtotal ${attrs.subtotal} below ${productInfo.priceCents}`);
+    }
+  }
+
+  // Claim the row before minting so two concurrent deliveries can't both mint.
+  const claim = await env.DB.prepare(
+    "UPDATE licenses SET license_key = ? WHERE payment_ref = ? AND license_key = ?"
+  ).bind(`MINTING-${ref}`, ref, `PENDING-${ref}`).run();
+  if (!claim?.meta?.changes) {
+    return jsonResponse({ received: true, duplicate: true }, 200, corsHeaders);
   }
 
   // Sassy-Talk keys must exist in the relay license DB so the direct APK can
@@ -1084,18 +1149,12 @@ async function handleWebhook(request, env, corsHeaders) {
     licenseKey = await generateLicenseKey(email, product, ref, env.LICENSE_SALT);
   }
 
-  if (env.DB) {
-    try {
-      // Replace any PENDING-* placeholder row written by /api/checkout.
-      await env.DB.prepare(
-        "UPDATE licenses SET license_key = ?, email = ?, product = ? WHERE payment_ref = ?"
-      ).bind(licenseKey, email, product, ref).run();
-      // If no row existed (rare: webhook before checkout response persisted), insert.
-      await env.DB.prepare(
-        "INSERT OR IGNORE INTO licenses (license_key, email, product, payment_ref, created_at) VALUES (?, ?, ?, ?, datetime('now'))"
-      ).bind(licenseKey, email, product, ref).run();
-    } catch (e) { console.error("License DB write failed:", e); }
-  }
+  try {
+    // Replace the MINTING-* claim with the real key.
+    await env.DB.prepare(
+      "UPDATE licenses SET license_key = ?, email = ? WHERE payment_ref = ?"
+    ).bind(licenseKey, email, ref).run();
+  } catch (e) { console.error("License DB write failed:", e); }
 
   const total = attrs.total_formatted || (attrs.total != null ? `$${(attrs.total / 100).toFixed(2)}` : "n/a");
   trackFunnel(env, "order_paid", product);
@@ -1105,6 +1164,37 @@ async function handleWebhook(request, env, corsHeaders) {
     `Lemon Squeezy ${eventName}!\n\nProduct: ${PRODUCTS[product]?.name || product}\nEmail: ${email}\nLicense: ${licenseKey}\nOrder ID: ${orderId}\nRef: ${ref}\nAmount: ${total}`
   );
 
+  return jsonResponse({ received: true }, 200, corsHeaders);
+}
+
+// order_refunded: revoke the D1 license (gates /api/validate and the
+// SASSY-key downloads). LS disables its own generated keys on refund. Keys
+// minted by the WinForensics license API and the relay live in other services
+// with no revoke endpoint wired here, so the owner gets the key to revoke.
+async function handleRefund(env, { custom, attrs, orderId }, corsHeaders) {
+  const ref = typeof custom.ref === "string" ? custom.ref : "";
+  let row = null;
+  if (env.DB && ref) {
+    try {
+      row = await env.DB.prepare(
+        "SELECT license_key, product, email FROM licenses WHERE payment_ref = ?"
+      ).bind(ref).first();
+      if (row) {
+        // Prefixing the key makes every by-key lookup (/api/validate, gated
+        // downloads) miss, and works on the deployed schema, which has no
+        // `revoked` column (migration 0005 was never applied).
+        await env.DB.prepare(
+          "UPDATE licenses SET license_key = 'REVOKED-' || license_key WHERE payment_ref = ? AND license_key NOT LIKE 'REVOKED-%'"
+        ).bind(ref).run();
+      }
+    } catch (e) { console.error("Refund revoke failed:", e); }
+  }
+  const product = row?.product || "";
+  const manual = product === "sassy-talk" || product.startsWith("winforensics");
+  await sendNotification(env, `Refund: ${PRODUCTS[product]?.name || product || "unknown order"}`,
+    `Lemon Squeezy order ${orderId} was refunded.\nRef: ${ref}\nEmail: ${row?.email || attrs.user_email || ""}\n` +
+    `License: ${row?.license_key || "(not found)"}\nD1 revoked: ${row ? "yes" : "no"}\n` +
+    (manual ? `ACTION: revoke this key in the ${product === "sassy-talk" ? "relay" : "WinForensics license API"} as well.\n` : ""));
   return jsonResponse({ received: true }, 200, corsHeaders);
 }
 
