@@ -30,11 +30,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<!-- Lemon Squeezy overlay. The checkout itself is created server-side via
-     /api/checkout (signed webhooks + license generation); lemon.js only
-     renders the hosted checkout as an in-page overlay. If it fails to load
-     we fall back to a full redirect, so the buy flow never depends on it. -->
-<script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -571,15 +566,9 @@ footer a{color:var(--sc-text-2)}
       .then(function (r) {
         var url = r.data && r.data.checkout_url;
         if (!r.ok || !url) throw new Error((r.data && r.data.error) || "Checkout failed");
-        // Prefer the Lemon Squeezy in-page overlay; fall back to a redirect.
-        if (window.LemonSqueezy && window.LemonSqueezy.Url && window.LemonSqueezy.Url.Open) {
-          var overlayUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "embed=1";
-          window.LemonSqueezy.Url.Open(overlayUrl);
-          submitBt.disabled = false;
-          submitBt.textContent = "Continue to payment";
-        } else {
-          window.location.href = url;
-        }
+        // Full redirect. Checkout URLs are signed: appending embed=1 for the
+        // lemon.js overlay invalidated the signature ("Invalid signature").
+        window.location.href = url;
       })
       .catch(function (err) {
         errorEl.textContent = err.message || "Something went wrong, please try again.";
