@@ -207,10 +207,12 @@ const HTML_CSP = "default-src 'self'; " +
   "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; " +
   "img-src 'self' data: https:; " +
   "connect-src 'self' https://api.lemonsqueezy.com https://app.lemonsqueezy.com https://challenges.cloudflare.com https://api.github.com; " +
-  "frame-src https://app.lemonsqueezy.com https://challenges.cloudflare.com; " +
+  // Hosted checkouts are served from the store subdomain, not app.*; without it
+  // the lemon.js overlay iframe is blocked and checkout shows a blank overlay.
+  "frame-src https://sassyconsultingllc.lemonsqueezy.com https://app.lemonsqueezy.com https://challenges.cloudflare.com; " +
   "object-src 'none'; " +
   "base-uri 'self'; " +
-  "form-action 'self' https://app.lemonsqueezy.com";
+  "form-action 'self' https://sassyconsultingllc.lemonsqueezy.com https://app.lemonsqueezy.com";
 
 // Server-side conversion funnel (Cloudflare Analytics Engine).
 //
