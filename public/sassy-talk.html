@@ -634,7 +634,7 @@
 
         <div style="text-align: center; margin-bottom: 2rem; display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
             <a href="https://play.google.com/store/apps/details?id=com.sassyconsulting.sassytalkie" target="_blank" rel="noopener" class="btn btn-primary btn-large">Install free on Google Play</a>
-            <button onclick="buyProduct('sassy-talk')" class="btn btn-secondary btn-large">Buy license — $3.99</button>
+            <button type="button" data-buy-route="sassy-talk" class="btn btn-secondary btn-large">Buy license — $3.99</button>
         </div>
         
         <div id="license-gate" style="text-align: center; margin-top: 1.5rem;">
@@ -642,7 +642,7 @@
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; max-width: 500px; margin: 0 auto;">
                 <input type="text" id="license-input" placeholder="SASSY-XXXX-XXXX-XXXX"
                     style="flex: 1 1 12rem; min-width: 0; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--sc-border-2); background: var(--sc-surface); color: var(--sc-text); font-family: var(--sc-font-mono); font-size: 0.9rem;">
-                <button onclick="unlockDownloads()" class="btn btn-primary">Unlock</button>
+                <button type="button" id="unlock-btn" class="btn btn-primary">Unlock</button>
             </div>
             <p id="license-error" style="color: var(--sc-bad); font-size: 0.85rem; margin-top: 0.5rem; display: none;"></p>
         </div>
@@ -670,7 +670,7 @@
         <p>No subscription, no hidden fees. Just a walkie-talkie nobody else can listen to.</p>
         <div class="cta-buttons">
             <a href="https://play.google.com/store/apps/details?id=com.sassyconsulting.sassytalkie" target="_blank" rel="noopener" class="btn btn-primary btn-large">Install free on Google Play</a>
-            <button onclick="buyProduct('sassy-talk')" class="btn btn-secondary btn-large">Buy license — $3.99</button>
+            <button type="button" data-buy-route="sassy-talk" class="btn btn-secondary btn-large">Buy license — $3.99</button>
         </div>
     </section>
 
@@ -689,6 +689,7 @@
 
     <script src="checkout.js"></script>
     <script>
+        document.getElementById('unlock-btn').addEventListener('click', unlockDownloads);
         async function unlockDownloads() {
             const key = document.getElementById('license-input').value.trim();
             const errorEl = document.getElementById('license-error');

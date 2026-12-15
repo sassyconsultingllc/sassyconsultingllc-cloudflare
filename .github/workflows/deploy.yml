@@ -63,6 +63,11 @@ jobs:
       - name: Check worker syntax
         run: node --check src/worker.js
 
+      # Strict-CSP regression guard (no inline handlers / javascript: URLs) and
+      # the security.txt Expires window. Fails the deploy, not the site.
+      - name: Security tests
+        run: node --test scripts/test/security.test.mjs
+
       # `npm run deploy` runs the predeploy sitemap build, then `wrangler deploy`.
       - name: Deploy
         env:

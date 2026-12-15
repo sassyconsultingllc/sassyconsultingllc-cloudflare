@@ -335,7 +335,7 @@
             <a href="/coming-soon">Build status</a>
             <a href="#download" class="nav-dl">Dev builds</a>
         </div>
-        <button class="hamburger" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Menu">☰</button>
+        <button type="button" class="hamburger" id="nav-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">☰</button>
     </div>
 </nav>
 
@@ -901,5 +901,16 @@
     </div>
 </footer>
 
+<script>
+(function () {
+  var btn = document.getElementById('nav-toggle');
+  var links = document.getElementById('nav-links');
+  if (!btn || !links) return;
+  btn.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
 </body>
 </html>

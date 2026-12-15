@@ -91,7 +91,7 @@
         <div class="license-box">
             <div class="license-label">Your License Key</div>
             <div class="license-key" id="license-key">Loading...</div>
-            <button onclick="copyLicense()" class="btn btn-primary">Copy License</button>
+            <button type="button" id="copy-license-btn" class="btn btn-primary">Copy License</button>
         </div>
         
         <p style="font-size: 0.9rem;">A copy has also been sent to your email.</p>
@@ -170,7 +170,7 @@
                     keyEl.style.fontSize = '1rem';
                     keyEl.style.wordBreak = 'normal';
                     keyEl.innerHTML = 'Your payment is confirmed. Your license key has been emailed to you.<br>' +
-                        'It can take a minute to arrive — <a href="javascript:location.reload()" style="color:var(--sc-accent)">refresh this page</a> ' +
+                        'It can take a minute to arrive — <a href="#" data-reload style="color:var(--sc-accent)">refresh this page</a> ' +
                         'or check your inbox (and spam). Still stuck? <a href="/contact" style="color:var(--sc-accent)">contact us</a>.';
                     document.querySelector('.license-box .btn-primary').style.display = 'none';
                 }
@@ -182,7 +182,7 @@
                     keyEl.style.fontSize = '1rem';
                     keyEl.style.wordBreak = 'normal';
                     keyEl.innerHTML = 'We could not load your key here, but your purchase is complete and the key was emailed to you.<br>' +
-                        '<a href="javascript:location.reload()" style="color:var(--sc-accent)">Try again</a> or ' +
+                        '<a href="#" data-reload style="color:var(--sc-accent)">Try again</a> or ' +
                         '<a href="/contact" style="color:var(--sc-accent)">contact us</a>.';
                     document.querySelector('.license-box .btn-primary').style.display = 'none';
                 }
@@ -202,6 +202,12 @@
             document.querySelector('.license-box .btn-primary').style.display = 'none';
         }
 
+        document.getElementById('copy-license-btn').addEventListener('click', copyLicense);
+        // Injected "refresh" links: no javascript: URLs under the strict CSP.
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[data-reload]');
+            if (a) { e.preventDefault(); location.reload(); }
+        });
         function copyLicense() {
             navigator.clipboard.writeText(keyEl.textContent);
             alert('License key copied!');

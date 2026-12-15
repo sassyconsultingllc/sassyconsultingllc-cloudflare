@@ -228,7 +228,7 @@ a:hover{text-decoration:underline}
       </div>
     </div>
     <div style="text-align:center;margin-top:2rem">
-      <button class="btn btn-primary btn-lg" id="proceedToSign" disabled onclick="goToStep(3)">
+      <button class="btn btn-primary btn-lg" id="proceedToSign" disabled data-action="step" data-step="3">
         I Have Reviewed — Proceed to Sign
       </button>
       <p style="font-size:.75rem;color:var(--sc-text-3);margin-top:.75rem">Scroll through the complete document to enable signing.</p>
@@ -283,8 +283,8 @@ a:hover{text-decoration:underline}
         <h3>Authorized Signature</h3>
         <p class="sub">Draw your signature or type your full name.</p>
         <div class="sig-tabs">
-          <button class="sig-tab active" onclick="switchSigMode('draw')">Draw</button>
-          <button class="sig-tab" onclick="switchSigMode('type')">Type</button>
+          <button type="button" class="sig-tab active" data-action="sig-mode" data-mode="draw">Draw</button>
+          <button type="button" class="sig-tab" data-action="sig-mode" data-mode="type">Type</button>
         </div>
         <div class="sig-draw-area" id="sigDrawArea">
           <canvas id="sigCanvas" class="sig-canvas" width="800" height="160"></canvas>
@@ -292,7 +292,7 @@ a:hover{text-decoration:underline}
         </div>
         <input type="text" class="sig-typed" id="sigTyped" placeholder="Type your full legal name">
         <div class="sig-actions">
-          <button class="sig-clear" onclick="clearSignature()">Clear Signature</button>
+          <button type="button" class="sig-clear" data-action="sig-clear">Clear Signature</button>
         </div>
       </div>
 
@@ -317,7 +317,7 @@ a:hover{text-decoration:underline}
       </div>
 
       <div style="margin-top:2rem">
-        <button class="btn btn-gold btn-lg btn-block" id="signBtn" onclick="submitSignature()" disabled>
+        <button class="btn btn-gold btn-lg btn-block" id="signBtn" data-action="sign" disabled>
           <span class="btn-text">Execute Agreement &amp; Access Sassy Browser</span>
           <div class="btn-spinner"></div>
         </button>
@@ -357,6 +357,19 @@ a:hover{text-decoration:underline}
 
 <div class="toast" id="toast"></div>
 
+<script>
+// Button wiring (no inline handlers: the site CSP blocks them).
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-action]');
+  if (!b || b.disabled) return;
+  switch (b.getAttribute('data-action')) {
+    case 'step': goToStep(Number(b.getAttribute('data-step'))); break;
+    case 'sig-mode': switchSigMode(b.getAttribute('data-mode')); break;
+    case 'sig-clear': clearSignature(); break;
+    case 'sign': submitSignature(); break;
+  }
+});
+</script>
 <script>
 // ═══════════════════════════════════════════
 // STATE
@@ -469,7 +482,7 @@ canvas.addEventListener('pointerleave', () => { isDrawing = false; });
 function switchSigMode(mode) {
   sigMode = mode;
   document.querySelectorAll('.sig-tab').forEach(t => t.classList.remove('active'));
-  event.target.classList.add('active');
+  document.querySelector('.sig-tab[data-mode="' + mode + '"]').classList.add('active');
   if (mode === 'draw') {
     document.getElementById('sigDrawArea').style.display = 'block';
     document.getElementById('sigTyped').classList.remove('visible');

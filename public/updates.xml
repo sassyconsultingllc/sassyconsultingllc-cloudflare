@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Sassy Consulting product updates</title>
+  <id>https://sassyconsultingllc.com/updates</id>
+  <link rel="alternate" type="text/html" href="https://sassyconsultingllc.com/updates"/>
+  <link rel="self" type="application/atom+xml" href="https://sassyconsultingllc.com/updates.xml"/>
+  <updated>2026-12-15T00:00:00Z</updated>
+  <author><name>Sassy Consulting LLC</name></author>
+  <entry>
+    <title>Website security hardening</title>
+    <id>https://sassyconsultingllc.com/updates#2026-12-15-site</id>
+    <link href="https://sassyconsultingllc.com/updates"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Strict per-request nonce CSP, cross-origin isolation, first-party violation reporting, and an RFC 9116 security.txt with a disclosure policy.</summary>
+  </entry>
+  <entry>
+    <title>WinForensics-Pro: SectorScope reliability fixes (next build)</title>
+    <id>https://sassyconsultingllc.com/updates#2026-12-15-wfp</id>
+    <link href="https://sassyconsultingllc.com/updates"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Session log file, workflow logging, filters over captured history, pause-consistent CSV and JSONL export, installer build repair.</summary>
+  </entry>
+  <entry>
+    <title>WinForensics-Pro: fewer false alarms on clean PCs</title>
+    <id>https://sassyconsultingllc.com/updates#2026-11-20-wfp</id>
+    <link href="https://sassyconsultingllc.com/updates"/>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <summary>System process look-alike, user-folder, catalog-signature, beacon and allowlist false positives fixed.</summary>
+  </entry>
+  <entry>
+    <title>WinForensics-Pro 0.5.3: SectorScope, licensed scans</title>
+    <id>https://sassyconsultingllc.com/updates#2026-11-19-wfp</id>
+    <link href="https://sassyconsultingllc.com/updates"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary>SectorScope disk activity view, connection-to-disk correlation, per-PC license activation for scans, modern Prefetch parsing, deleted MFT records in reports.</summary>
+  </entry>
+  <entry>
+    <title>SectorScope 0.3.0</title>
+    <id>https://sassyconsultingllc.com/updates#2026-10-07-ss</id>
+    <link href="https://sassyconsultingllc.com/updates"/>
+    <updated>2026-10-07T00:00:00Z</updated>
+    <summary>Windows console and GUI builds; one key activates two machines.</summary>
+  </entry>
+</feed>
