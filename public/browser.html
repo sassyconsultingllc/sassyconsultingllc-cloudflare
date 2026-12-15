@@ -9,6 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/theme/seasonal.js"></script>
+    <script src="/js/actions.js"></script>
     <link rel="stylesheet" href="/theme/tokens.css">
     <!-- Served at the site root by the Worker (ROOT_PAGE in src/worker.js); /browser 301s here.
          Version numbers in [data-sb-*] markup and the JSON-LD are stamped server-side from the
@@ -335,7 +336,7 @@
             <a href="/coming-soon">Build status</a>
             <a href="#download" class="nav-dl">Dev builds</a>
         </div>
-        <button class="hamburger" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Menu">☰</button>
+        <button class="hamburger" data-action="toggle-class" data-target="nav-links" data-class="open" aria-controls="nav-links" aria-expanded="false" aria-label="Menu">☰</button>
     </div>
 </nav>
 
