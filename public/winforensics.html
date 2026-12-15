@@ -9,6 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/theme/seasonal.js"></script>
+    <script src="/js/actions.js"></script>
     <link rel="stylesheet" href="/theme/tokens.css">
     <title>WinForensics-Pro — Windows Forensics Toolkit in Rust</title>
     <link rel="canonical" href="https://sassyconsultingllc.com/winforensics">
@@ -488,8 +489,8 @@
         <p class="section-desc" style="text-align:center;max-width:620px;margin:0 auto 2rem;">Both licenses are the same app with every scanner. Pick by how you&rsquo;ll use it: your own PCs, or paid work for other people.</p>
 
         <div style="text-align: center;">
-            <button onclick="buyProduct('winforensics')" class="btn btn-primary btn-large" style="margin-bottom: 0.5rem;">Home - $29 &middot; 2 PCs you own</button>
-            <button onclick="buyProduct('winforensics-tech')" class="btn btn-primary btn-large" style="margin-bottom: 1rem;">Technician - $149 &middot; client work, 5 machines</button>
+            <button data-action="buyProduct" data-arg="winforensics" class="btn btn-primary btn-large" style="margin-bottom: 0.5rem;">Home - $29 &middot; 2 PCs you own</button>
+            <button data-action="buyProduct" data-arg="winforensics-tech" class="btn btn-primary btn-large" style="margin-bottom: 1rem;">Technician - $149 &middot; client work, 5 machines</button>
             <br>
             <span style="color: var(--sc-text-3); font-size: 0.85rem;">Already licensed? Your download link is in your original receipt email, or <a href="/contact">ask us to resend it</a>.</span>
         </div>
@@ -499,8 +500,8 @@
         <h2>Peace of mind, paid once</h2>
         <p>No subscription, and your scan results stay on your PC. Just answers.</p>
         <div class="cta-buttons">
-            <button onclick="buyProduct('winforensics')" class="btn btn-primary btn-large">Home - $29</button>
-            <button onclick="buyProduct('winforensics-tech')" class="btn btn-primary btn-large">Technician - $149</button>
+            <button data-action="buyProduct" data-arg="winforensics" class="btn btn-primary btn-large">Home - $29</button>
+            <button data-action="buyProduct" data-arg="winforensics-tech" class="btn btn-primary btn-large">Technician - $149</button>
         </div>
     </section>
 

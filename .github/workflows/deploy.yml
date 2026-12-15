@@ -25,6 +25,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Full history: the predeploy sitemap build dates each URL's lastmod
+          # from the page file's last commit (scripts/build-sitemap.mjs).
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
