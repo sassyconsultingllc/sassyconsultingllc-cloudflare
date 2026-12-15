@@ -46,16 +46,16 @@
     "notes": "Signed stable channel still 404. Public CTAs may link the unsigned Windows and Linux dev builds on R2; do not claim signed stable."
   },
   "metrics": {
-    "loc_rust_src": 328146,
+    "loc_rust_src": 328188,
     "source_files_rs": 297,
-    "test_attributes": 3210,
+    "test_attributes": 3211,
     "wpt_subset_tests": 117,
     "wpt_subset_passing_recorded": 117,
     "compiler_warnings_release": 0,
     "direct_crate_deps": 124,
     "release_binary_linux_x64_mb": 44.27,
     "loc_source": "Recounted 2026-12-15 from git-tracked src/**/*.rs on the 0.16.3 tree (main 96b0536 plus the 0.16.3 fixes)",
-    "notes": "LOC is src/ Rust only (328,146 physical, 304,794 non-blank). Test count is 3,210 #[test] attributes in src/. direct_crate_deps counts [dependencies] only (plus 11 platform-specific)."
+    "notes": "LOC is src/ Rust only (328,188 physical, 304,835 non-blank). Test count is 3,211 #[test] attributes in src/. direct_crate_deps counts [dependencies] only (plus 11 platform-specific)."
   },
   "engine": {
     "js": "SassyScript tree-walker (production default); bytecode VM removed in 0.15 (\"use vm\" no longer exists); Boa removed",
