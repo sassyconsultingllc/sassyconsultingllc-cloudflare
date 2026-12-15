@@ -8,7 +8,7 @@
     "audit:links": "node scripts/audit-links.mjs",
     "smoke:store": "node scripts/smoke-store.mjs",
     "sitemap": "node scripts/build-sitemap.mjs",
-    "predeploy": "node scripts/build-sitemap.mjs",
+    "predeploy": "node --check src/worker.js && node --test scripts/test/security.test.mjs && node scripts/build-sitemap.mjs",
     "deploy": "wrangler deploy",
     "db:migrate": "wrangler d1 execute sassy-db --file=./migrations/0001_init.sql",
     "db:migrate:local": "wrangler d1 execute sassy-db --local --file=./migrations/0001_init.sql",
@@ -16,7 +16,8 @@
     "theme:check": "node scripts/theme/check.mjs",
     "theme:snap": "node scripts/theme/snap.mjs",
     "theme:diff": "node scripts/theme/diff.mjs",
-    "theme:toggle": "node scripts/theme/toggle.mjs"
+    "theme:toggle": "node scripts/theme/toggle.mjs",
+    "test:security": "node --test scripts/test/security.test.mjs"
   },
   "keywords": [
     "cloudflare",
