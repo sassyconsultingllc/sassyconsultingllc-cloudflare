@@ -1,10 +1,10 @@
 // Copyright (c) 2026 Shane Smith / Sassy Consulting LLC. All rights reserved.
 // Proprietary source. This notice is Copyright Management Information (17 U.S.C. 1202); removal or alteration prohibited.
 // CodeMark: SCLLC1-sassyconsultingllc_cloudflare-4ZNI5BQAVPLP
-// Legacy buy buttons (buyProduct('...') on the product pages) route to the
+// Buy buttons on the product pages ([data-buy-route]) route to the
 // unified /store page, which collects the email required by /api/checkout and
-// opens the Lemon Squeezy checkout. Kept as a thin shim so existing onclick
-// handlers keep working without per-page rewrites.
+// opens the Lemon Squeezy checkout. window.buyProduct stays exported for any
+// script that still calls it directly.
 //
 // Which products can be bought is no longer hardcoded here. /api/catalog
 // derives it from the same variant resolution /api/checkout performs, so
@@ -33,6 +33,15 @@
     }
     window.location.href = '/store?buy=' + encodeURIComponent(product);
   }
+
+  // Buy buttons carry data-buy-route="<slug>". Delegated so the pages need no
+  // inline onclick handlers, which the site's nonce CSP refuses to run.
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-buy-route]');
+    if (!btn) return;
+    e.preventDefault();
+    window.buyProduct(btn.getAttribute('data-buy-route'));
+  });
 
   window.buyProduct = function (product) {
     if (catalog) return route(product);

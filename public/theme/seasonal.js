@@ -275,6 +275,30 @@
     });
   }
 
+
+  // DOM-built glyphs: no innerHTML, so the effect stays clean under the site's
+  // Trusted Types report-only policy and can survive it being enforced.
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  function el(tag, cls, child) {
+    var n = document.createElement(tag);
+    n.className = cls;
+    if (child) n.appendChild(child);
+    return n;
+  }
+  function glyph(size, paths) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('focusable', 'false');
+    for (var i = 0; i < paths.length; i++) {
+      var p = document.createElementNS(SVG_NS, 'path');
+      for (var k in paths[i]) p.setAttribute(k, paths[i][k]);
+      svg.appendChild(p);
+    }
+    return svg;
+  }
+
   function buildSnow() {
     var mobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
     var count = mobile ? 12 : 24;
@@ -298,8 +322,11 @@
         '--twinkle:' + rnd(1.4, 3).toFixed(2) + 's;' +
         '--o:' + rnd(0.55, 0.97).toFixed(2) + ';' +
         'color:var(--sc-snow-' + (1 + Math.floor(Math.random() * 6)) + ')';
-      flake.innerHTML = '<span class="sc-snow-sway"><span class="sc-snow-glitter"><svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" focusable="false">' +
-        '<path fill="currentColor" d="' + SNOW_PATHS[Math.floor(Math.random() * SNOW_PATHS.length)] + '"/></svg></span></span>';
+      var glitter = el('span', 'sc-snow-glitter');
+      glitter.appendChild(glyph(size, [
+        { fill: 'currentColor', d: SNOW_PATHS[Math.floor(Math.random() * SNOW_PATHS.length)] },
+      ]));
+      flake.appendChild(el('span', 'sc-snow-sway', glitter));
       box.appendChild(flake);
     }
     reseed(box, 'sc-snowfall', 55);
@@ -329,9 +356,10 @@
         '--spin:' + Math.round(rnd(180, 540)) * (Math.random() < 0.5 ? 1 : -1) + 'deg;' +
         '--o:' + rnd(0.55, 0.9).toFixed(2) + ';' +
         'color:var(--sc-leaf-' + (1 + Math.floor(Math.random() * 6)) + ')';
-      leaf.innerHTML = '<span class="sc-leaf-sway"><svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" focusable="false">' +
-        '<path fill="currentColor" d="' + LEAF_PATHS[Math.floor(Math.random() * LEAF_PATHS.length)] + '"/>' +
-        '<path d="M12 6v14" stroke="currentColor" stroke-opacity=".45" stroke-width=".8" fill="none" style="filter:brightness(.55)"/></svg></span>';
+      leaf.appendChild(el('span', 'sc-leaf-sway', glyph(size, [
+        { fill: 'currentColor', d: LEAF_PATHS[Math.floor(Math.random() * LEAF_PATHS.length)] },
+        { d: 'M12 6v14', stroke: 'currentColor', 'stroke-opacity': '.45', 'stroke-width': '.8', fill: 'none', style: 'filter:brightness(.55)' },
+      ])));
       box.appendChild(leaf);
     }
     reseed(box, 'sc-fall', 70);

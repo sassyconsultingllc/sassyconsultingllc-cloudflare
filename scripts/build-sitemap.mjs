@@ -50,6 +50,8 @@ const RULES = [
   { match: "website-creator",     priority: "0.8", changefreq: "monthly" },
   { match: "company",             priority: "0.8", changefreq: "weekly" },
   { match: "aboutme",             priority: "0.7", changefreq: "monthly" },
+  { match: "updates",             priority: "0.7", changefreq: "weekly" },
+  { match: "security",            priority: "0.4", changefreq: "yearly" },
   { match: "app-testers",         priority: "0.6", changefreq: "monthly" },
   { match: "guides/",             priority: "0.5", changefreq: "monthly" },
   { match: "contact",             priority: "0.5", changefreq: "yearly" },

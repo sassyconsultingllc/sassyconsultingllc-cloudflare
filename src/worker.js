@@ -3,6 +3,10 @@
 // CodeMark: SCLLC1-sassyconsultingllc_cloudflare-XZBSPDS6DWRR
 import { EmailMessage } from "cloudflare:email";
 import { handleBrowserRelease, rewriteBrowserRelease } from "./browser-release.js";
+import {
+  makeNonce, nonceScripts, htmlSecurityHeaders, htmlCsp, securityTxt,
+  handleViolationReport, frameableDocumentHeaders, SVG_CSP, API_CSP,
+} from "./security.js";
 
 const DATACENTER_ASNS = new Set([
   13335, 14618, 15169, 8075, 16509, 14061, 20473, 46606, 63949, 54825,
@@ -195,46 +199,9 @@ const SECURITY_HEADERS = {
   "X-Permitted-Cross-Domain-Policies": "none",
 };
 
-// CSP applied to HTML asset responses.
-//
-// script-src has no 'unsafe-inline': every page script is an external file
-// under /js/ and inline onclick= handlers became data-action attributes handled
-// by /js/actions.js. Do not add an inline <script> or on*= attribute to a page;
-// it will be blocked (and reported). JSON-LD blocks are data, not script, and
-// are unaffected. style-src keeps 'unsafe-inline' for the many style= attributes;
-// injected CSS cannot run code, so the residual risk is UI redress only.
-//
-// Third-party origins are only the ones a page actually loads:
-//   challenges.cloudflare.com  Turnstile widget on /company (script + iframe)
-//   fonts.googleapis.com / fonts.gstatic.com  web fonts
-//   api.github.com             /coming-soon reads the ACE repo's public release state
-// Font Awesome is self-hosted under /vendor/ (was cdnjs). Lemon Squeezy is a
-// top-level redirect to the signed checkout URL, so no LS script or fetch runs
-// on our pages; the LS hosts stay in frame-src/form-action only for the hosted
-// checkout navigation. Payment processor is Lemon Squeezy (Stripe was
-// suspended -- do not re-add Stripe origins).
-const HTML_CSP = "default-src 'self'; " +
-  "script-src 'self' https://challenges.cloudflare.com; " +
-  "script-src-attr 'none'; " +
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-  "font-src 'self' https://fonts.gstatic.com data:; " +
-  "img-src 'self' data: https:; " +
-  "connect-src 'self' https://challenges.cloudflare.com https://api.github.com; " +
-  // 'self' for the NDA page's own PDF viewer (<iframe src="/nda-document.pdf">).
-  "frame-src 'self' https://sassyconsultingllc.lemonsqueezy.com https://app.lemonsqueezy.com https://challenges.cloudflare.com; " +
-  "manifest-src 'self'; " +
-  "worker-src 'self'; " +
-  "media-src 'self'; " +
-  "object-src 'none'; " +
-  "base-uri 'none'; " +
-  "frame-ancestors 'none'; " +
-  "form-action 'self' https://sassyconsultingllc.lemonsqueezy.com https://app.lemonsqueezy.com; " +
-  "upgrade-insecure-requests; " +
-  "report-uri /api/csp-report; report-to csp";
-
-// Reporting API endpoint group referenced by the CSP's report-to. report-uri is
-// kept beside it because Firefox and Safari still only honour report-uri.
-const REPORTING_ENDPOINTS = 'csp="/api/csp-report"';
+// HTML pages get a per-request nonce CSP (see src/security.js). This fallback
+// covers any HTML that somehow skips servePage: no script runs at all.
+const HTML_CSP_FALLBACK = htmlCsp("unavailable").replace(/script-src [^;]+/, "script-src 'none'");
 
 // Paths that used to be meta-refresh redirect pages. Exact match only.
 const LEGACY_REDIRECTS = new Map([
@@ -243,97 +210,6 @@ const LEGACY_REDIRECTS = new Map([
   ["/browser-info", "/"],
   ["/browser-info.html", "/"],
 ]);
-
-// RFC 9116 requires Expires and recommends under a year out. Hardcoded on
-// purpose: a date computed per request would never force anyone to re-check
-// that the contact still works.
-const SECURITY_TXT_EXPIRES = "2027-12-01T00:00:00.000Z";
-function securityTxt() {
-  return [
-    "Contact: mailto:info@sassyconsultingllc.com",
-    "Contact: https://sassyconsultingllc.com/contact",
-    `Expires: ${SECURITY_TXT_EXPIRES}`,
-    "Preferred-Languages: en",
-    "Canonical: https://sassyconsultingllc.com/.well-known/security.txt",
-    "",
-  ].join("\n");
-}
-
-// CSP / Reporting API violation intake. Browsers POST either the legacy
-// application/csp-report body (report-uri) or an application/reports+json array
-// (report-to). Nothing identifying is kept: document and source URLs are cut to
-// their path (query strings here can carry checkout refs or license keys),
-// blocked URLs to their origin. Lands in the same Analytics Engine dataset as
-// the funnel under event "csp", so it is queryable with the SQL shown below.
-// Size-capped and rate-limited because any client can POST here.
-const CSP_REPORT_MAX_BYTES = 16 * 1024;
-async function handleCspReport(request, env) {
-  const done = new Response(null, { status: 204, headers: { ...SECURITY_HEADERS, "Cache-Control": "no-store" } });
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  if (isRateLimited(`csp:${ip}`, 30)) return done;
-  const type = (request.headers.get("Content-Type") || "").toLowerCase();
-  if (!/application\/(csp-report|reports\+json|json)/.test(type)) return done;
-  const declared = Number(request.headers.get("Content-Length") || "0");
-  if (declared > CSP_REPORT_MAX_BYTES) return done;
-  let text;
-  try {
-    text = await readCapped(request, CSP_REPORT_MAX_BYTES);
-  } catch (_) { return done; }
-  if (!text) return done;
-  let parsed;
-  try { parsed = JSON.parse(text); } catch (_) { return done; }
-  const items = Array.isArray(parsed) ? parsed.slice(0, 20) : [parsed];
-  for (const item of items) {
-    const r = (item && (item["csp-report"] || item.body)) || null;
-    if (!r || typeof r !== "object") continue;
-    const directive = String(r["effective-directive"] || r.effectiveDirective || r["violated-directive"] || "").slice(0, 64);
-    const blocked = reportOrigin(r["blocked-uri"] || r.blockedURL || "");
-    const doc = reportPath(r["document-uri"] || r.documentURL || "");
-    const src = reportPath(r["source-file"] || r.sourceFile || "");
-    if (!env || !env.FUNNEL) continue;
-    try {
-      env.FUNNEL.writeDataPoint({
-        blobs: ["csp", directive, blocked, doc, src],
-        doubles: [1],
-        indexes: ["csp"],
-      });
-    } catch (_) { /* never throw out of instrumentation */ }
-  }
-  return done;
-}
-
-async function readCapped(request, max) {
-  if (!request.body) return "";
-  const reader = request.body.getReader();
-  const chunks = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > max) { try { await reader.cancel(); } catch (_) {} throw new Error("too large"); }
-    chunks.push(value);
-  }
-  const buf = new Uint8Array(size);
-  let off = 0;
-  for (const c of chunks) { buf.set(c, off); off += c.byteLength; }
-  return new TextDecoder().decode(buf);
-}
-
-// Keyword values (inline, eval, data, ...) pass through; URLs reduce to origin.
-function reportOrigin(v) {
-  const str = String(v || "");
-  if (/^[a-z-]+$/i.test(str)) return str.slice(0, 32);
-  try { return new URL(str).origin.slice(0, 128); } catch (_) { return "other"; }
-}
-
-function reportPath(v) {
-  try {
-    const u = new URL(String(v || ""));
-    return (u.origin === "https://sassyconsultingllc.com" || u.origin === "https://www.sassyconsultingllc.com")
-      ? u.pathname.slice(0, 128) : u.origin.slice(0, 128);
-  } catch (_) { return ""; }
-}
 
 // Server-side conversion funnel (Cloudflare Analytics Engine).
 //
@@ -382,6 +258,23 @@ export default {
     const isRead = method === "GET" || method === "HEAD";
 
     try {
+      // CSP / Integrity-Policy / COEP violation reports (src/security.js).
+      if (path === "/api/csp-report" && method === "POST") {
+        return await handleViolationReport(request, env, isRateLimited);
+      }
+      // RFC 9116. The legacy root location redirects to the canonical one.
+      if (path === "/.well-known/security.txt" && (method === "GET" || method === "HEAD")) {
+        return withSecurityHeaders(new Response(method === "HEAD" ? null : securityTxt(url.origin), {
+          status: 200,
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" },
+        }));
+      }
+      if (path === "/security.txt") {
+        return withSecurityHeaders(new Response(null, {
+          status: 301,
+          headers: { "Location": "/.well-known/security.txt", "Cache-Control": "public, max-age=86400" },
+        }));
+      }
       if (path === "/api/analyze" && method === "POST") {
         return await handleAnalyze(request, env, corsHeaders);
       }
@@ -432,21 +325,6 @@ export default {
             "Cache-Control": "public, max-age=60",
           },
         });
-      }
-      if (path === "/api/csp-report" && method === "POST") {
-        return await handleCspReport(request, env);
-      }
-      // RFC 9116 security contact. Served from the Worker (not public/) so the
-      // dot-directory never depends on asset upload rules, and so the Expires
-      // field is reviewed in code: bump SECURITY_TXT_EXPIRES before it lapses.
-      if ((path === "/.well-known/security.txt" || path === "/security.txt") && (method === "GET" || method === "HEAD")) {
-        if (path === "/security.txt") {
-          return withSecurityHeaders(new Response(null, { status: 301, headers: { "Location": "/.well-known/security.txt" } }));
-        }
-        return withSecurityHeaders(new Response(method === "HEAD" ? null : securityTxt(), {
-          status: 200,
-          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" },
-        }));
       }
       // Former meta-refresh stubs. A real 301 consolidates link signals; a
       // noindexed meta refresh page does not. The .html files stay in public/
@@ -508,7 +386,8 @@ export default {
 
       if (path.startsWith("/privacy/")) {
         const r2Response = await handlePrivacy(path, env);
-        if (r2Response) return r2Response;
+        // R2-hosted policies previously went out with no security headers.
+        if (r2Response) return servePage(r2Response, env, ctx, url);
       }
 
       // Front door. For now the site root IS the Sassy Browser page, so crawlers
@@ -525,17 +404,17 @@ export default {
           }));
         }
         if (path === "/") {
-          return servePage(await env.ASSETS.fetch(new Request(new URL(ROOT_PAGE, url), request)), env, ctx);
+          return servePage(await fetchAsset(env, new Request(new URL(ROOT_PAGE, url), request)), env, ctx, url);
         }
         if (path === "/company" || path === "/company/") {
-          return servePage(await env.ASSETS.fetch(new Request(new URL("/", url), request)), env, ctx);
+          return servePage(await fetchAsset(env, new Request(new URL("/", url), request)), env, ctx, url);
         }
       }
 
       // Static assets are served automatically by Cloudflare [assets] config
       // If we reach here, no API route matched and no static asset exists
-      const assetResponse = await env.ASSETS.fetch(request);
-      return servePage(assetResponse, env, ctx);
+      const assetResponse = await fetchAsset(env, request);
+      return servePage(assetResponse, env, ctx, url);
     } catch (error) {
       console.error("Unhandled error:", error);
       const status = error instanceof SyntaxError ? 400 : 500;
@@ -1866,6 +1745,7 @@ function jsonResponse(data, status, corsHeaders) {
     headers: {
       ...corsHeaders,
       ...SECURITY_HEADERS,
+      "Content-Security-Policy": API_CSP,
       "Content-Type": "application/json",
       "Cache-Control": "private, no-store",
     },
@@ -1877,32 +1757,47 @@ function jsonResponse(data, status, corsHeaders) {
 // Static asset out the door: HTML pages get the live Sassy Browser version
 // stamped into [data-sb-*] markup (see src/browser-release.js) so crawlers and
 // visitors read the same, current value; everything gets security headers.
-function servePage(response, env, ctx) {
+// HTML carries a per-response nonce, so a 304 would pair a cached body (old
+// nonce) with fresh headers (new nonce) and block every script. Document
+// requests therefore always fetch the full asset; subresources keep 304s.
+function fetchAsset(env, request) {
+  const path = new URL(request.url).pathname;
+  const dest = request.headers.get("Sec-Fetch-Dest");
+  const isDocument = dest === "document" || dest === "iframe" || path.endsWith(".html") || !/\.[a-z0-9]+$/i.test(path);
+  if (!isDocument) return env.ASSETS.fetch(request);
+  const headers = new Headers(request.headers);
+  headers.delete("If-None-Match");
+  headers.delete("If-Modified-Since");
+  return env.ASSETS.fetch(new Request(request, { headers }));
+}
+
+function servePage(response, env, ctx, url) {
   const type = response.headers.get("Content-Type") || "";
-  if (response.status !== 200 || !type.includes("text/html")) return withSecurityHeaders(response);
-  const rewritten = rewriteBrowserRelease(response, env, ctx);
-  // The asset ETag describes the file, not the stamped page: a 304 against it
-  // would keep serving a stale version to anyone holding a cached copy.
-  const headers = new Headers(rewritten.headers);
-  headers.delete("ETag");
-  return withSecurityHeaders(new Response(rewritten.body, { status: rewritten.status, statusText: rewritten.statusText, headers }));
+  if (!type.includes("text/html")) return withSecurityHeaders(response);
+  // Version stamping only on real pages; error pages still get the nonce.
+  const stamped = response.status === 200 ? rewriteBrowserRelease(response, env, ctx) : response;
+  const nonce = makeNonce();
+  const out = nonceScripts(stamped, nonce);
+  const headers = new Headers(out.headers);
+  applyBaseHeaders(headers);
+  htmlSecurityHeaders(headers, { nonce, path: url.pathname, origin: url.origin });
+  return new Response(out.body, { status: out.status, statusText: out.statusText, headers });
+}
+
+function applyBaseHeaders(headers) {
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    if (!headers.has(k)) headers.set(k, v);
+  }
 }
 
 function withSecurityHeaders(response) {
   const headers = new Headers(response.headers);
+  applyBaseHeaders(headers);
   const contentType = headers.get("Content-Type") || "";
-  // Same-origin PDFs are framed by our own pages (the NDA viewer). Everything
-  // else keeps DENY. Set before the loop so the default does not win.
-  if (contentType.includes("application/pdf") && !headers.has("X-Frame-Options")) {
-    headers.set("X-Frame-Options", "SAMEORIGIN");
-    headers.set("Content-Security-Policy", "frame-ancestors 'self'");
-  }
-  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
-    if (!headers.has(k)) headers.set(k, v);
-  }
-  if (contentType.includes("text/html") && !headers.has("Content-Security-Policy")) {
-    headers.set("Content-Security-Policy", HTML_CSP);
-    headers.set("Reporting-Endpoints", REPORTING_ENDPOINTS);
+  if (contentType.includes("application/pdf")) frameableDocumentHeaders(headers);
+  if (!headers.has("Content-Security-Policy")) {
+    if (contentType.includes("text/html")) headers.set("Content-Security-Policy", HTML_CSP_FALLBACK);
+    else if (contentType.includes("image/svg+xml")) headers.set("Content-Security-Policy", SVG_CSP);
   }
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }

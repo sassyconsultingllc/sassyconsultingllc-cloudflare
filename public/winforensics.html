@@ -16,14 +16,14 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sassyconsultingllc.com/winforensics">
     <meta property="og:title" content="WinForensics-Pro — Windows Forensics Toolkit in Rust">
-    <meta property="og:description" content="Scan Windows for compromise: integrity and ADS checks, Prefetch, Amcache, registry and SAM, EVTX, beaconing. JSON, HTML and STIX 2.1 reports. $29 home, $149 technician, one-time.">
+    <meta property="og:description" content="Scan Windows for compromise: integrity and ADS checks, Prefetch, Amcache, registry and SAM, EVTX, beaconing, and live disk activity with SectorScope. JSON, HTML and STIX 2.1 reports. $29 home, $149 technician, one-time.">
     <meta property="og:image" content="https://sassyconsultingllc.com/android-chrome-512x512.png">
     <meta property="og:site_name" content="Sassy Consulting LLC">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="WinForensics-Pro — Windows Forensics Toolkit in Rust">
-    <meta name="twitter:description" content="Scan Windows for compromise: integrity and ADS checks, Prefetch, Amcache, registry and SAM, EVTX, beaconing. JSON, HTML and STIX 2.1 reports. $29 home, $149 technician, one-time.">
+    <meta name="twitter:description" content="Scan Windows for compromise: integrity and ADS checks, Prefetch, Amcache, registry and SAM, EVTX, beaconing, and live disk activity with SectorScope. JSON, HTML and STIX 2.1 reports. $29 home, $149 technician, one-time.">
     <meta name="twitter:image" content="https://sassyconsultingllc.com/android-chrome-512x512.png">
-    <meta name="description" content="Scan Windows for compromise: integrity and ADS checks, Prefetch, Amcache, registry and SAM, EVTX, beaconing. JSON, HTML and STIX 2.1 reports. $29 home, $149 technician, one-time.">
+    <meta name="description" content="Scan Windows for compromise: integrity and ADS checks, Prefetch, Amcache, registry and SAM, EVTX, beaconing, and live disk activity with SectorScope. JSON, HTML and STIX 2.1 reports. $29 home, $149 technician, one-time.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -354,6 +354,7 @@
             <div class="nav-links">
                 <a href="/">Home</a>
                 <a href="#features">Features</a>
+                <a href="#sectorscope">SectorScope</a>
                 <a href="#usage">Usage</a>
                 <a href="#download">Download</a>
             </div>
@@ -446,6 +447,45 @@
         </div>
     </section>
 
+    <section id="sectorscope">
+        <span class="section-label">New in 0.5.3</span>
+        <h2 class="section-title">SectorScope: watch the disk while it happens</h2>
+        <p class="section-desc">WinForensics-Pro 0.5.3 adds a SectorScope view, built on the same disk engine as our standalone <a href="/store#apps" style="color: var(--sc-accent);">SectorScope</a> app. It is included with both WinForensics licenses at no extra cost.</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">MAP</div>
+                <h3>A map of the whole drive</h3>
+                <p>A deep scan reads the NTFS allocation bitmap and the Master File Table to draw a defrag-style map of the volume, shaded by what kind of content lives where. Click any block to list the files stored there.<br><small style="color: var(--sc-text-3);">For the pros: volume bitmap, raw $MFT runlists, $ATTRIBUTE_LIST extents, three map resolutions up to 131,072 cells.</small></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">I/O</div>
+                <h3>Every change, as it happens</h3>
+                <p>File creates, writes, renames and deletes stream in live, each stamped with the time, the program that did it, and where on the disk it landed.<br><small style="color: var(--sc-text-3);">For the pros: USN change journal, process attribution from ETW Kernel-File (elevated), logical cluster numbers per event.</small></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">L1-3</div>
+                <h3>What was written, in plain words</h3>
+                <p>Pick any event to see the bytes that changed three ways: raw hex, the structure it recognizes (text, JSON, images, Windows executables), and a one-line summary of what the file is now receiving.<br><small style="color: var(--sc-text-3);">For the pros: L1 hex/ASCII, L2 structural decode, L3 human summary.</small></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">NET</div>
+                <h3>Tie a connection to what it touched</h3>
+                <p>While capture runs, the Connections list shows the file and disk location each connected program wrote to in the last 30 seconds. One click opens SectorScope filtered to that program.<br><small style="color: var(--sc-text-3);">For the pros: matched on PID and image name. No disk activity is reported as exactly that, never as &ldquo;fileless&rdquo;.</small></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">CSV</div>
+                <h3>Filter, freeze, export</h3>
+                <p>Filter by program, path, operation or content type; the filter applies to everything already captured. Pause to freeze the feed, then export exactly what you see.<br><small style="color: var(--sc-text-3);">For the pros: <code>proc:</code> <code>path:</code> <code>op:</code> <code>kind:</code> terms; CSV (every field quoted, formula-guarded) or lossless JSONL with full decode and extents; session log at <code>%LOCALAPPDATA%\WinForensics-Pro\logs\gui.log</code>.</small></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">LIM</div>
+                <h3>What it cannot see</h3>
+                <p>WinForensics-Pro installs no kernel driver. The change journal records changes, not reads, so pure file reads are not captured, and file contents are read back just after the change. On an SSD the map shows logical layout; no tool can see the physical flash layout.<br><small style="color: var(--sc-text-3);">Deep scan and live capture require Administrator and a license activated on that PC.</small></p>
+            </div>
+        </div>
+    </section>
+
     <section id="usage" style="background: var(--sc-bg-2); padding: 6rem var(--sc-gutter, 2rem);">
         <div style="max-width: 1000px; margin: 0 auto;">
             <span class="section-label">Usage</span>
@@ -492,7 +532,7 @@
             <button data-action="buyProduct" data-arg="winforensics" class="btn btn-primary btn-large" style="margin-bottom: 0.5rem;">Home - $29 &middot; 2 PCs you own</button>
             <button data-action="buyProduct" data-arg="winforensics-tech" class="btn btn-primary btn-large" style="margin-bottom: 1rem;">Technician - $149 &middot; client work, 5 machines</button>
             <br>
-            <span style="color: var(--sc-text-3); font-size: 0.85rem;">Already licensed? Your download link is in your original receipt email, or <a href="/contact">ask us to resend it</a>.</span>
+            <span style="color: var(--sc-text-3); font-size: 0.85rem;">The download link currently serves 0.5.2; the 0.5.3 build with SectorScope is not on it yet. <a href="/updates">Release status</a>.<br>Already licensed? Your download link is in your original receipt email, or <a href="/contact">ask us to resend it</a>.</span>
         </div>
     </section>
 
@@ -514,6 +554,8 @@
             <div class="footer-links">
                 <a href="/">Home</a>
                 <a href="/#products">Products</a>
+                <a href="/updates">Updates</a>
+                <a href="/security">Security</a>
             </div>
         </div>
     </footer>
