@@ -9,6 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/theme/seasonal.js"></script>
+    <script src="/js/actions.js"></script>
     <link rel="stylesheet" href="/theme/tokens.css">
     <!-- Served at the site root by the Worker (ROOT_PAGE in src/worker.js); /browser 301s here.
          Version numbers in [data-sb-*] markup and the JSON-LD are stamped server-side from the
@@ -335,7 +336,7 @@
             <a href="/coming-soon">Build status</a>
             <a href="#download" class="nav-dl">Dev builds</a>
         </div>
-        <button type="button" class="hamburger" id="nav-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">☰</button>
+        <button class="hamburger" data-action="toggle-class" data-target="nav-links" data-class="open" aria-controls="nav-links" aria-expanded="false" aria-label="Menu">☰</button>
     </div>
 </nav>
 
@@ -368,8 +369,8 @@
         </div>
         <p class="hero-sub" style="margin-top:1rem;font-size:0.9rem;color:var(--sc-text-2);">Heads up: these are <strong>early test versions</strong> (Windows ~<span data-sb-size="windows">94</span>&nbsp;MB, Linux ~<span data-sb-size="linux">44</span>&nbsp;MB). They aren&rsquo;t digitally signed yet, so Windows will show a &ldquo;Windows protected your PC&rdquo; warning &mdash; click <em>More info</em>, then <em>Run anyway</em>. They also won&rsquo;t update themselves yet. Want to be sure your download wasn&rsquo;t tampered with? Compare it against our <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-SHA256SUMS.txt" style="color:var(--sc-accent);">published fingerprints (SHA-256)</a>. Exactly what works and what doesn&rsquo;t yet is on the <a href="/coming-soon" style="color:var(--sc-accent);">build status page</a>.</p>
         <div class="stat-bar">
-            <div class="stat-item"><div class="stat-val">322,386</div><div class="stat-lbl">Lines of Rust</div></div>
-            <div class="stat-item"><div class="stat-val">291</div><div class="stat-lbl">Code files</div></div>
+            <div class="stat-item"><div class="stat-val">328,188</div><div class="stat-lbl">Lines of Rust</div></div>
+            <div class="stat-item"><div class="stat-val">297</div><div class="stat-lbl">Code files</div></div>
             <div class="stat-item"><div class="stat-val" data-sb-version="latest">0.16.2</div><div class="stat-lbl">Version</div></div>
             <div class="stat-item"><div class="stat-val">Early</div><div class="stat-lbl">Test version</div></div>
         </div>
@@ -775,9 +776,9 @@
         <div class="sec-card"><h4>📜 Scripts stay in their box</h4><p>Website-tweaking scripts run walled off inside the browser. They can&rsquo;t reach your files or the rest of your computer.</p></div>
     </div>
     <div class="rust-block">
-        <div class="rust-big">322,386</div>
+        <div class="rust-big">328,188</div>
         <div class="rust-lbl">Lines of pure Rust. Zero C/C++ in the core.</div>
-        <p>291 code files covering everything from the file viewers to the security, networking and AI features. No stutters while it cleans up after itself, no slowly creeping memory use. This is what it looks like when a security professional builds a browser from scratch.</p>
+        <p>297 code files covering everything from the file viewers to the security, networking and AI features. No stutters while it cleans up after itself, no slowly creeping memory use. This is what it looks like when a security professional builds a browser from scratch.</p>
         <div class="rust-badge">🦀 Built in Rust</div>
     </div>
     <div style="margin-top: 2rem; background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: var(--sc-radius-card, 16px); padding: 1.75rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem;">
@@ -814,7 +815,17 @@
     <p class="sd">Download the latest test builds: Windows v<span data-sb-version="windows">0.16.2</span> (~<span data-sb-size="windows">94</span>&nbsp;MB) or Linux v<span data-sb-version="linux">0.16.1</span> (~<span data-sb-size="linux">44</span>&nbsp;MB). These are <strong>early test versions</strong>: they aren&rsquo;t digitally signed yet, so Windows will warn you before running it (click <em>More info</em> &rarr; <em>Run anyway</em>), and they won&rsquo;t update themselves yet. You can check your download against our <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-SHA256SUMS.txt">published fingerprints (SHA-256)</a>.</p>
 
     <div class="dl-card" style="margin-bottom:1.5rem;">
-        <h4>New in v0.16.1</h4>
+        <h4>New in v0.16.2 and v0.16.3</h4>
+        <ul style="margin:0.5rem 0 0 1.1rem; line-height:1.7;">
+            <li><strong>Sturdier JavaScript for modern web apps.</strong> Scripts can now nest calls about 2,000 deep instead of about 60, and running out throws a normal catchable <code>RangeError</code>. Sorting, <code>Map</code>/<code>Set</code>, strings, regex groups, error types and property rules all follow the language spec more closely.</li>
+            <li><strong>Real keyboard focus.</strong> <code>element.focus()</code>, <code>blur()</code> and <code>document.activeElement</code> work on live pages, with focus events.</li>
+            <li><strong>Cookies set by a page follow the same rules as the server&rsquo;s.</strong> A script can&rsquo;t plant a cookie for another site, can&rsquo;t set <code>HttpOnly</code>, and can&rsquo;t set a <code>Secure</code> cookie from an insecure page.</li>
+            <li><strong>CSS grid crash fixed.</strong> A grid line name before any track no longer crashes the page.</li>
+        </ul>
+    </div>
+
+    <div class="dl-card" style="margin-bottom:1.5rem;">
+        <h4>Included since v0.16.1</h4>
         <ul style="margin:0.5rem 0 0 1.1rem; line-height:1.7;">
             <li><strong>PhotoCraft Engine & Layered PSD/PSB Support.</strong> Integrated PhotoCraft engine crates (<code>photocraft-engine/-io/-compose/-doc</code>) for full layered Photoshop document viewing, editing, and saving, plus a scientific ImageJ stack (16 auto-threshold algorithms, FFT, watershed segmentation, colocalization).</li>
             <li><strong>Array Callback Reentrancy Hardening.</strong> Reentrancy protection for JavaScript array operations (<code>map</code>, <code>filter</code>, <code>forEach</code>, <code>find</code>) ensuring concurrent array mutation during callback execution cannot trigger panics or corrupt state.</li>
@@ -855,7 +866,7 @@
         <div class="dl-card">
             <div class="dl-os">📦</div>
             <h4>Source Code</h4>
-            <p>322,386 lines of code across 291 files. Private for now.</p>
+            <p>328,188 lines of code across 297 files. Private for now.</p>
             <a href="/coming-soon">See build status &amp; metrics</a>
         </div>
     </div>
@@ -901,16 +912,5 @@
     </div>
 </footer>
 
-<script>
-(function () {
-  var btn = document.getElementById('nav-toggle');
-  var links = document.getElementById('nav-links');
-  if (!btn || !links) return;
-  btn.addEventListener('click', function () {
-    var open = links.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-})();
-</script>
 </body>
 </html>

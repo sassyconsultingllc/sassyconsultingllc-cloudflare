@@ -9,6 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/theme/seasonal.js"></script>
+    <script src="/js/actions.js"></script>
     <link rel="stylesheet" href="/theme/tokens.css">
     <title>Sassy-Talk — Encrypted Push-to-Talk for Android</title>
     <link rel="canonical" href="https://sassyconsultingllc.com/sassy-talk">
@@ -634,7 +635,7 @@
 
         <div style="text-align: center; margin-bottom: 2rem; display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
             <a href="https://play.google.com/store/apps/details?id=com.sassyconsulting.sassytalkie" target="_blank" rel="noopener" class="btn btn-primary btn-large">Install free on Google Play</a>
-            <button type="button" data-buy-route="sassy-talk" class="btn btn-secondary btn-large">Buy license — $3.99</button>
+            <button data-action="buyProduct" data-arg="sassy-talk" class="btn btn-secondary btn-large">Buy license — $3.99</button>
         </div>
         
         <div id="license-gate" style="text-align: center; margin-top: 1.5rem;">
@@ -642,7 +643,7 @@
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; max-width: 500px; margin: 0 auto;">
                 <input type="text" id="license-input" placeholder="SASSY-XXXX-XXXX-XXXX"
                     style="flex: 1 1 12rem; min-width: 0; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--sc-border-2); background: var(--sc-surface); color: var(--sc-text); font-family: var(--sc-font-mono); font-size: 0.9rem;">
-                <button type="button" id="unlock-btn" class="btn btn-primary">Unlock</button>
+                <button data-action="unlockDownloads" class="btn btn-primary">Unlock</button>
             </div>
             <p id="license-error" style="color: var(--sc-bad); font-size: 0.85rem; margin-top: 0.5rem; display: none;"></p>
         </div>
@@ -670,7 +671,7 @@
         <p>No subscription, no hidden fees. Just a walkie-talkie nobody else can listen to.</p>
         <div class="cta-buttons">
             <a href="https://play.google.com/store/apps/details?id=com.sassyconsulting.sassytalkie" target="_blank" rel="noopener" class="btn btn-primary btn-large">Install free on Google Play</a>
-            <button type="button" data-buy-route="sassy-talk" class="btn btn-secondary btn-large">Buy license — $3.99</button>
+            <button data-action="buyProduct" data-arg="sassy-talk" class="btn btn-secondary btn-large">Buy license — $3.99</button>
         </div>
     </section>
 
@@ -688,55 +689,7 @@
     </footer>
 
     <script src="checkout.js"></script>
-    <script>
-        document.getElementById('unlock-btn').addEventListener('click', unlockDownloads);
-        async function unlockDownloads() {
-            const key = document.getElementById('license-input').value.trim();
-            const errorEl = document.getElementById('license-error');
-            errorEl.style.display = 'none';
-
-            if (!key || !key.startsWith('SASSY-')) {
-                errorEl.textContent = 'Enter a valid license key (starts with SASSY-)';
-                errorEl.style.display = 'block';
-                return;
-            }
-
-            try {
-                const res = await fetch('/api/validate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ license_key: key })
-                });
-                const data = await res.json();
-                if (data.valid) {
-                    document.getElementById('license-gate').style.display = 'none';
-                    document.getElementById('download-links').style.display = 'block';
-                    // Canonical alias keys served by the worker (see the alias
-                    // map in src/worker.js). The old /download/sassytalk/...
-                    // /SassyTalk-latest.apk path 404'd — the bucket prefix is
-                    // `sassy-talk` and the file is `sassytalkie.apk`.
-                    document.getElementById('apk-download').href = '/download/sassy-talk/android/sassytalkie.apk?key=' + encodeURIComponent(key);
-                    // No Windows build has shipped, so there is nothing to link.
-                } else {
-                    errorEl.textContent = data.error || 'Invalid license key';
-                    errorEl.style.display = 'block';
-                }
-            } catch (e) {
-                errorEl.textContent = 'Validation failed. Try again.';
-                errorEl.style.display = 'block';
-            }
-        }
-
-        // Auto-fill license from URL param (redirect from success page)
-        (function() {
-            const params = new URLSearchParams(window.location.search);
-            const key = params.get('key');
-            if (key) {
-                document.getElementById('license-input').value = key;
-                unlockDownloads();
-            }
-        })();
-    </script>
+    <script src="/js/pages/sassy-talk.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",

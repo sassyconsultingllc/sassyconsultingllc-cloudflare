@@ -203,6 +203,14 @@ const SECURITY_HEADERS = {
 // covers any HTML that somehow skips servePage: no script runs at all.
 const HTML_CSP_FALLBACK = htmlCsp("unavailable").replace(/script-src [^;]+/, "script-src 'none'");
 
+// Paths that used to be meta-refresh redirect pages. Exact match only.
+const LEGACY_REDIRECTS = new Map([
+  ["/privacy-policy", "/privacy"],
+  ["/privacy-policy.html", "/privacy"],
+  ["/browser-info", "/"],
+  ["/browser-info.html", "/"],
+]);
+
 // Server-side conversion funnel (Cloudflare Analytics Engine).
 //
 // The store promises "no telemetry, ever" and that stays true: this runs in the
@@ -247,6 +255,7 @@ export default {
     if (method === "OPTIONS") {
       return new Response(null, { headers: corsHeaders });
     }
+    const isRead = method === "GET" || method === "HEAD";
 
     try {
       // CSP / Integrity-Policy / COEP violation reports (src/security.js).
@@ -317,6 +326,15 @@ export default {
           },
         });
       }
+      // Former meta-refresh stubs. A real 301 consolidates link signals; a
+      // noindexed meta refresh page does not. The .html files stay in public/
+      // as a fallback only if this block is removed.
+      if (isRead && LEGACY_REDIRECTS.has(path)) {
+        return withSecurityHeaders(new Response(null, {
+          status: 301,
+          headers: { "Location": LEGACY_REDIRECTS.get(path) + url.search, "Cache-Control": "public, max-age=86400" },
+        }));
+      }
       if (path === "/api/vpn-recommendations") {
         return await handleVPNRecommendations(corsHeaders);
       }
@@ -352,7 +370,6 @@ export default {
       }
 
       // File-serving routes are GET/HEAD only — anything else gets a 405.
-      const isRead = method === "GET" || method === "HEAD";
       if (path.startsWith("/download/") || path.startsWith("/scrub/") || path.startsWith("/privacy/")) {
         if (!isRead) {
           return new Response("Method not allowed", { status: 405, headers: { ...SECURITY_HEADERS, "Allow": "GET, HEAD" } });
@@ -1454,23 +1471,28 @@ async function handlePrivacy(path, env) {
     pdf: "application/pdf",
     txt: "text/plain; charset=utf-8"
   }[ext] || object.httpMetadata?.contentType || "application/octet-stream";
-  return new Response(object.body, {
+  // R2-hosted policy pages are HTML like any other page: same CSP, HSTS and
+  // framing rules as the static bundle.
+  return withSecurityHeaders(new Response(object.body, {
     headers: {
       "Content-Type": mime,
       "Cache-Control": "public, max-age=300",
-      "X-Content-Type-Options": "nosniff"
     }
-  });
+  }));
 }
 
 async function handleDownload(path, url, env, corsHeaders, request) {
+  const notFound = (msg = "Not found") => new Response(msg, {
+    status: 404,
+    headers: { ...SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+  });
   const parts = path.replace("/download/", "").split("/");
-  if (parts.length < 3) return new Response("Not found", { status: 404 });
+  if (parts.length < 3) return notFound();
   const [product, platform, filename] = parts;
 
   // Reject anything that could escape the intended R2 prefix.
   if (!isSafeSegment(product) || !isSafeSegment(platform) || !isSafeSegment(filename)) {
-    return new Response("Not found", { status: 404 });
+    return notFound();
   }
 
   // Gated products require a valid SASSY- license key (except /demo/ which is public).
@@ -1479,7 +1501,7 @@ async function handleDownload(path, url, env, corsHeaders, request) {
   // worker. Public objects live in env.DOWNLOADS (sassy-downloads), which is exposed as
   // sassycreates.sassyconsultingllc.com -- DO NOT put gated content there.
   const GATED_PRODUCTS = {
-    sassytalk: "/sassy-talk.html",
+    sassytalk: "/sassy-talk",
     sassymcp:  "/store",
     winforensics: "/store",
     "sector-scope": "/store",
@@ -1556,7 +1578,7 @@ async function handleDownload(path, url, env, corsHeaders, request) {
   const r2Key = aliasMap[requestedKey] || requestedKey;
   const bucket = isGated ? env.GATED : env.DOWNLOADS;
   const object = await bucket.get(r2Key);
-  if (!object) return new Response("File not found", { status: 404 });
+  if (!object) return notFound("File not found");
   if (env.DB) { try { await env.DB.prepare("UPDATE downloads SET download_count = download_count + 1 WHERE r2_key = ?").bind(r2Key).run(); } catch (e) {} }
   const headers = new Headers(corsHeaders);
   // Derive content-type from extension (R2 metadata often missing)
@@ -1570,6 +1592,11 @@ async function handleDownload(path, url, env, corsHeaders, request) {
   };
   headers.set("Content-Type", mimeTypes[ext] || object.httpMetadata?.contentType || "application/octet-stream");
   headers.set("Content-Disposition", `attachment; filename="${filename}"`);
+  // Gated URLs carry the license key in ?key=. Keep the bytes out of shared
+  // caches and the browser's disk cache so a key-bearing URL is not replayable
+  // from a cache entry. Public builds may cache briefly.
+  headers.set("Cache-Control", isGated ? "private, no-store" : "public, max-age=300");
+  if (isGated) headers.set("Referrer-Policy", "no-referrer");
   return new Response(object.body, { headers });
 }
 

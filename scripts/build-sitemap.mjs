@@ -11,6 +11,7 @@
 import { readdirSync, statSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, relative, sep, posix } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const PUBLIC_DIR = join(ROOT, "public");
@@ -109,6 +110,23 @@ function today() {
   return new Date().toISOString().slice(0, 10);
 }
 
+// lastmod must be the date the page content last changed. Stamping every URL
+// with the deploy date teaches Google to ignore the field (it checks lastmod
+// against observed changes). Use the file's last commit date; fall back to the
+// build date only for uncommitted files. CI must check out full history
+// (fetch-depth: 0) or every file reports the tip commit's date.
+function lastModified(file) {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", file], {
+      cwd: ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) return out;
+  } catch (_) { /* not a git checkout: fall through */ }
+  return today();
+}
+
 function urlFor(relPath) {
   return relPath === "" ? `${SITE}/` : `${SITE}/${relPath}`;
 }
@@ -128,7 +146,7 @@ function main() {
     const rule = ruleFor(relPath);
     entries.push({
       loc: urlFor(relPath),
-      lastmod: today(),
+      lastmod: lastModified(f),
       changefreq: rule.changefreq,
       priority: rule.priority,
     });

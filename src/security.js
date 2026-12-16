@@ -42,8 +42,8 @@ export function htmlCsp(nonce) {
     // Inline style attributes and JS-built <style> elements are pervasive
     // (app.js, glossary.js, every page's markup). Style injection cannot run
     // code under this script policy, so 'unsafe-inline' stays on styles only.
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
-    "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: https:",
     "media-src 'self'",
     "connect-src 'self' https://api.lemonsqueezy.com https://app.lemonsqueezy.com https://challenges.cloudflare.com https://api.github.com",

@@ -2,9 +2,9 @@
   "$schema_note": "Canonical marketing/product truth for Sassy Browser. Copy to sassyconsultingllc-cloudflare/public/status/ on deploy. Do not invent a second narrative elsewhere.",
   "product": "Sassy Browser",
   "repo": "https://github.com/sassyconsultingllc/ACE",
-  "version": "0.16.1",
-  "as_of": "2026-11-22",
-  "cargo_toml_version": "0.16.1",
+  "version": "0.16.3",
+  "as_of": "2026-12-15",
+  "cargo_toml_version": "0.16.3",
   "download": {
     "public_binaries_available": false,
     "signed_manifest_url": "https://sassyconsultingllc.com/browser/dists/stable/manifest.json",
@@ -46,19 +46,19 @@
     "notes": "Signed stable channel still 404. Public CTAs may link the unsigned Windows and Linux dev builds on R2; do not claim signed stable."
   },
   "metrics": {
-    "loc_rust_src": 322386,
-    "source_files_rs": 291,
-    "test_attributes": 3099,
+    "loc_rust_src": 328188,
+    "source_files_rs": 297,
+    "test_attributes": 3211,
     "wpt_subset_tests": 117,
     "wpt_subset_passing_recorded": 117,
     "compiler_warnings_release": 0,
-    "direct_crate_deps": 123,
+    "direct_crate_deps": 124,
     "release_binary_linux_x64_mb": 44.27,
-    "loc_source": "DataROOM/03-CODEBASE-METRICS.md (2026-11-16 refresh)",
-    "notes": "LOC is src/ Rust only (322,386 physical, 299,419 non-blank). Test count is 3,099 #[test] attributes across 280+ test modules. Clean gate: 0 compiler warnings, 0 errors."
+    "loc_source": "Recounted 2026-12-15 from git-tracked src/**/*.rs on the 0.16.3 tree (main 96b0536 plus the 0.16.3 fixes)",
+    "notes": "LOC is src/ Rust only (328,188 physical, 304,835 non-blank). Test count is 3,211 #[test] attributes in src/. direct_crate_deps counts [dependencies] only (plus 11 platform-specific)."
   },
   "engine": {
-    "js": "SassyScript tree-walker (production default); optional bytecode VM via \"use vm;\"; Boa removed",
+    "js": "SassyScript tree-walker (production default); bytecode VM removed in 0.15 (\"use vm\" no longer exists); Boa removed",
     "layout_paint": "Hand-rolled CPU layout + paint (production); taffy/parley/vello linked as probe/chrome helpers",
     "http": "HTTP/1.1 (TLS-spoofed) + HTTP/2 document navigation; HTTP/3 planned"
   },
@@ -74,7 +74,7 @@
         { "name": "Bookmarks + history", "status": "done", "detail": "Folders, rename, domain chips, per-entry delete, retention.", "meta": "history" },
         { "name": "Responsive chrome", "status": "done", "detail": "v0.13.2: window fits the monitor it opens on (640x400 floor), Compact/Comfortable/Spacious/Auto interface density that scales bars and icons without scaling text.", "meta": "density" },
         { "name": "Customisable toolbar", "status": "done", "detail": "v0.13.2: 16 buttons across two rows, hideable and reorderable from Settings, auto-wrapping when the window is narrow. Address bar fixed to row 1.", "meta": "toolbar" },
-        { "name": "SassyScript JS engine", "status": "partial", "detail": "~60% ES2020; tree-walker production default; bytecode VM opt-in. Boa removed.", "meta": "src/js" },
+        { "name": "SassyScript JS engine", "status": "partial", "detail": "Tree-walking interpreter (no bytecode VM, no Boa). 0.16.2: call depth ~2,000, spec-correct sort/Map/Set/UTF-16/property descriptors. Full ES coverage still incomplete; see docs/status/standards-gap-analysis.md in the repo.", "meta": "src/js" },
         { "name": "CSS cascade + flex/grid", "status": "partial", "detail": "Cascade improving; flex/grid via taffy path still incomplete vs modern sites.", "meta": "cascade" },
         { "name": "DOM events / forms / timers / rAF", "status": "done", "detail": "Interactive egui shell: timers, rAF, click/keyboard, forms, CSS transitions.", "meta": "events" },
         { "name": "fetch / storage / history.pushState", "status": "done", "detail": "Real implementations wired.", "meta": "webapi" },
