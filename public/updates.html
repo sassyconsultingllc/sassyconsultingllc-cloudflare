@@ -71,13 +71,25 @@ footer a{color:var(--sc-text-2)}
   <table>
     <thead><tr><th>Product</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td><strong>WinForensics-Pro</strong></td><td>Source is at <strong>0.5.3</strong> plus the SectorScope fixes below. The download link for licensed customers serves <strong>0.5.2</strong> until the 0.5.3 build is published. Feature-complete and being hardened toward a signed 1.0; Authenticode signing is not yet on shipped builds. Windows 10/11 x64.</td></tr>
+      <tr><td><strong>WinForensics-Pro</strong></td><td><strong>0.5.4</strong>, published December 16, 2026; the download link for licensed customers serves it. Being hardened toward a signed 1.0; Authenticode signing is not yet on shipped builds, so Windows SmartScreen may warn on first run. Windows 10/11 x64.</td></tr>
       <tr><td><strong>SectorScope</strong> (standalone)</td><td><strong>0.3.0</strong>, released October 7, 2026. Windows console and GUI builds. $9.99 one-time on the <a href="/store#apps">store</a>.</td></tr>
       <tr><td><strong>This website</strong></td><td>Security headers and disclosure contact updated December 15, 2026 (see below). Report issues per our <a href="/security">security policy</a>.</td></tr>
     </tbody>
   </table>
 
   <h2>Changelog</h2>
+
+  <div class="entry">
+    <h3>WinForensics-Pro 0.5.4: AI-intrusion hunt, enterprise mode <span class="tag">WinForensics-Pro</span></h3>
+    <time datetime="2026-12-16">December 16, 2026</time>
+    <ul>
+      <li><strong>AI-intrusion hunt</strong> (Full Scan, report section, and <code>winforensics-pro hunt</code>): event-log analysis for log clearing, audit-policy and Defender tampering; programs other than known AI clients talking to AI model APIs; AI agent and MCP configurations, including agents run with approvals turned off; persistence beyond Run keys; API keys and system prompts embedded in user-writable programs; and NTFS timestamp and journal tampering. Findings carry MITRE ATT&amp;CK and ATLAS ids and export to HTML, JSON and STIX.</li>
+      <li><strong>Vulnerable-driver checks</strong> against Microsoft&rsquo;s recommended driver block rules and the LOLDrivers list. Microsoft rules are checked against the Microsoft-signed policy Windows keeps, and drivers are matched by their version information too, so a renamed vulnerable driver is still caught and a patched version is not flagged.</li>
+      <li><strong>Sentinel live sensors</strong> for AI model API traffic, machine-speed activity bursts, TLS client fingerprints (JA4) and newly loaded drivers.</li>
+      <li><strong>Enterprise mode</strong> for IT teams: configured by Group Policy or Intune (ADMX template included), a tray app for users, the console restricted to an operator group, Sentinel hosted by the service, and alerts written to the Windows Event Log.</li>
+      <li>Includes the SectorScope reliability fixes listed below.</li>
+    </ul>
+  </div>
 
   <div class="entry">
     <h3>Website security hardening <span class="tag">Site</span></h3>
@@ -91,7 +103,7 @@ footer a{color:var(--sc-text-2)}
   </div>
 
   <div class="entry">
-    <h3>SectorScope reliability fixes <span class="tag">WinForensics-Pro</span><span class="tag">next build</span></h3>
+    <h3>SectorScope reliability fixes <span class="tag">WinForensics-Pro</span><span class="tag">0.5.4</span></h3>
     <time datetime="2026-12-15">December 15, 2026 (merged to source)</time>
     <ul>
       <li>The GUI now writes a session log to <code>%LOCALAPPDATA%\WinForensics-Pro\logs\gui.log</code>, rotated at 5 MB, including the disk engine&rsquo;s own diagnostics.</li>

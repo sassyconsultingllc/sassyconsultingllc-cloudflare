@@ -81,7 +81,7 @@
     "LATEST_WINDOWS_MSI": "",
     "LATEST_WINDOWS_EXE": "",
     // WinForensics gated download + updater artifact (GATED bucket key).
-    "LATEST_WINFORENSICS_EXE": "winforensics/windows/WinForensicsPro-GUI-v0.5.2.exe",
+    "LATEST_WINFORENSICS_EXE": "winforensics/windows/WinForensicsPro-GUI-v0.5.4.exe",
     // Direct APK activation lives on the PTT relay worker.
     "RELAY_LICENSE_URL": "https://relay.sassyconsultingllc.com"
   }

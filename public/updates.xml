@@ -4,8 +4,15 @@
   <id>https://sassyconsultingllc.com/updates</id>
   <link rel="alternate" type="text/html" href="https://sassyconsultingllc.com/updates"/>
   <link rel="self" type="application/atom+xml" href="https://sassyconsultingllc.com/updates.xml"/>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
   <author><name>Sassy Consulting LLC</name></author>
+  <entry>
+    <title>WinForensics-Pro 0.5.4: AI-intrusion hunt, enterprise mode</title>
+    <id>https://sassyconsultingllc.com/updates#2026-12-16-wfp</id>
+    <link href="https://sassyconsultingllc.com/updates"/>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>AI-intrusion hunt with ATT&amp;CK and ATLAS mapping, vulnerable-driver checks against Microsoft's signed block policy and LOLDrivers, Sentinel live AI sensors, and enterprise mode with Group Policy/Intune control.</summary>
+  </entry>
   <entry>
     <title>Website security hardening</title>
     <id>https://sassyconsultingllc.com/updates#2026-12-15-site</id>
@@ -14,7 +21,7 @@
     <summary>Strict per-request nonce CSP, cross-origin isolation, first-party violation reporting, and an RFC 9116 security.txt with a disclosure policy.</summary>
   </entry>
   <entry>
-    <title>WinForensics-Pro: SectorScope reliability fixes (next build)</title>
+    <title>WinForensics-Pro: SectorScope reliability fixes (in 0.5.4)</title>
     <id>https://sassyconsultingllc.com/updates#2026-12-15-wfp</id>
     <link href="https://sassyconsultingllc.com/updates"/>
     <updated>2026-12-15T00:00:00Z</updated>
