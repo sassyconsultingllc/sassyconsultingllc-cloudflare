@@ -1199,10 +1199,12 @@ async function handleWebhook(request, env, corsHeaders) {
   let persisted = false;
   try {
     // Replace the MINTING-* claim with the real key.
-    await env.DB.prepare(
-      "UPDATE licenses SET license_key = ?, email = ? WHERE payment_ref = ?"
-    ).bind(licenseKey, email, ref).run();
-    persisted = true;
+    // Only over our own claim: a takeover after a stale claim must not be
+    // overwritten by (or overwrite) another delivery's key.
+    const done = await env.DB.prepare(
+      "UPDATE licenses SET license_key = ?, email = ? WHERE payment_ref = ? AND license_key = ?"
+    ).bind(licenseKey, email, ref, claimKey).run();
+    persisted = !!done?.meta?.changes;
   } catch (e) { console.error("License DB write failed:", e); }
   if (!persisted) {
     // The key is real (the license service has it) and is still emailed, but
