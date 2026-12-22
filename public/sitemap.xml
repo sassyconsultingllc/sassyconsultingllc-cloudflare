@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://sassyconsultingllc.com/company</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -56,9 +56,15 @@
   </url>
   <url>
     <loc>https://sassyconsultingllc.com/updates</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sassyconsultingllc.com/ace</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://sassyconsultingllc.com/coming-soon</loc>
@@ -104,7 +110,7 @@
   </url>
   <url>
     <loc>https://sassyconsultingllc.com/store</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -146,13 +152,13 @@
   </url>
   <url>
     <loc>https://sassyconsultingllc.com/privacy/sassytalk/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://sassyconsultingllc.com/privacy/tuner</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>

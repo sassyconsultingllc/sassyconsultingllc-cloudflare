@@ -3,6 +3,7 @@
 // CodeMark: SCLLC1-sassyconsultingllc_cloudflare-XZBSPDS6DWRR
 import { EmailMessage } from "cloudflare:email";
 import { handleBrowserRelease, rewriteBrowserRelease } from "./browser-release.js";
+import { mintingClaimIsStale, productNeedsIssuedKey } from "./licensing.js";
 import {
   makeNonce, nonceScripts, htmlSecurityHeaders, htmlCsp, securityTxt,
   handleViolationReport, frameableDocumentHeaders, SVG_CSP, API_CSP,
@@ -1117,8 +1118,13 @@ async function handleWebhook(request, env, corsHeaders) {
     "SELECT license_key, product FROM licenses WHERE payment_ref = ?"
   ).bind(ref).first();
   if (!row) return reject("ref not created by /api/checkout");
-  if (!row.license_key || !row.license_key.startsWith("PENDING-")) {
-    // Redelivery of an order we already fulfilled: idempotent no-op.
+  // A MINTING claim whose isolate died (timeout, eviction, CPU limit) before
+  // the final write used to strand the buyer forever (WEB-001). Claims carry
+  // their start time, so a redelivery can take over one that is clearly dead.
+  const staleClaim = mintingClaimIsStale(row.license_key, Date.now());
+  if (!row.license_key || (!row.license_key.startsWith("PENDING-") && !staleClaim)) {
+    // Redelivery of an order we already fulfilled (or is being fulfilled
+    // right now): idempotent no-op.
     return jsonResponse({ received: true, duplicate: true }, 200, corsHeaders);
   }
   const product = row.product;
@@ -1140,9 +1146,11 @@ async function handleWebhook(request, env, corsHeaders) {
   }
 
   // Claim the row before minting so two concurrent deliveries can't both mint.
+  // Compare-and-swap on the exact current value (PENDING or a stale claim).
+  const claimKey = `MINTING-${ref}@${Date.now()}`;
   const claim = await env.DB.prepare(
     "UPDATE licenses SET license_key = ? WHERE payment_ref = ? AND license_key = ?"
-  ).bind(`MINTING-${ref}`, ref, `PENDING-${ref}`).run();
+  ).bind(claimKey, ref, row.license_key).run();
   if (!claim?.meta?.changes) {
     return jsonResponse({ received: true, duplicate: true }, 200, corsHeaders);
   }
@@ -1169,16 +1177,42 @@ async function handleWebhook(request, env, corsHeaders) {
   } else if ((product.startsWith("mcp-") || product === "sector-scope") && orderId) {
     licenseKey = await fetchLsLicenseKey(env, orderId);
   }
+  if (!licenseKey && productNeedsIssuedKey(product)) {
+    // These apps only accept a key from their own license service; a
+    // website SASSY- key would be emailed as "your license" and then fail
+    // activation (WEB-002). Release the claim and answer 500 so Lemon
+    // Squeezy redelivers, and tell the operator now.
+    try {
+      await env.DB.prepare(
+        "UPDATE licenses SET license_key = ? WHERE payment_ref = ? AND license_key = ?"
+      ).bind(`PENDING-${ref}`, ref, claimKey).run();
+    } catch (e) { console.error("License claim release failed:", e); }
+    await sendNotification(env, `License service down: ${PRODUCTS[product]?.name || product}`,
+      `Order ${orderId} (ref ${ref}, ${email}) is paid but its license could not be issued.\n` +
+      `Lemon Squeezy will redeliver the webhook. If it keeps failing, issue the key by hand.`);
+    return jsonResponse({ received: false, error: "License issue failed, retry" }, 500, corsHeaders);
+  }
   if (!licenseKey) {
     licenseKey = await generateLicenseKey(email, product, ref, env.LICENSE_SALT);
   }
 
+  let persisted = false;
   try {
     // Replace the MINTING-* claim with the real key.
-    await env.DB.prepare(
-      "UPDATE licenses SET license_key = ?, email = ? WHERE payment_ref = ?"
-    ).bind(licenseKey, email, ref).run();
+    // Only over our own claim: a takeover after a stale claim must not be
+    // overwritten by (or overwrite) another delivery's key.
+    const done = await env.DB.prepare(
+      "UPDATE licenses SET license_key = ?, email = ? WHERE payment_ref = ? AND license_key = ?"
+    ).bind(licenseKey, email, ref, claimKey).run();
+    persisted = !!done?.meta?.changes;
   } catch (e) { console.error("License DB write failed:", e); }
+  if (!persisted) {
+    // The key is real (the license service has it) and is still emailed, but
+    // /success and /api/verify cannot show it until it is written by hand.
+    await sendNotification(env, "License key not saved",
+      `Order ${orderId} (ref ${ref}, ${email}): key ${licenseKey} was issued and emailed but the ` +
+      `licenses row still holds its MINTING claim. Write the key to the row by hand.`);
+  }
 
   const total = attrs.total_formatted || (attrs.total != null ? `$${(attrs.total / 100).toFixed(2)}` : "n/a");
   trackFunnel(env, "order_paid", product);
@@ -1845,6 +1879,7 @@ async function issueRelayLicense(env, { email, note }) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ count: 1, email, note, max_devices: 3 }),
+      signal: AbortSignal.timeout(10000),
     });
     const data = await resp.json();
     if (!resp.ok || !data.ok || !data.keys?.[0]) {
@@ -1904,6 +1939,7 @@ async function issueWinforensicsLicense(env, { email, note, tier = "professional
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ email, note, tier, billing_type: "lifetime" }),
+      signal: AbortSignal.timeout(10000),
     });
     const data = await resp.json();
     if (!resp.ok || !data.ok || !data.key) {
