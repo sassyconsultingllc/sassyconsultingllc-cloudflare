@@ -15,6 +15,10 @@
          Version numbers in [data-sb-*] markup and the JSON-LD are stamped server-side from the
          live R2 uploads (src/browser-release.js); the values below are last-known fallbacks. -->
     <title>Sassy Browser — Private Browser That Opens 200+ File Types</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta name="description" content="A private browser with no Google inside that opens 200+ file types: PDFs, photos, Word docs, 3D models. Ad blocker built in. Free for Windows and Linux.">
     <link rel="canonical" href="https://sassyconsultingllc.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -30,17 +34,17 @@
     <meta property="og:url" content="https://sassyconsultingllc.com/">
     <meta property="og:title" content="Sassy Browser — Private Browser That Opens 200+ File Types">
     <meta property="og:description" content="No Google inside, ads blocked out of the box, and PDFs, photos, Word docs, spreadsheets and 3D models open right in the browser. Free early test builds for Windows and Linux.">
-    <meta property="og:image" content="https://sassyconsultingllc.com/sassy-browser-logo.jpg">
-    <meta property="og:image:secure_url" content="https://sassyconsultingllc.com/sassy-browser-logo.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="784">
-    <meta property="og:image:height" content="616">
+    <meta property="og:image" content="https://sassyconsultingllc.com/brand/og-sassy-browser.png">
+    <meta property="og:image:secure_url" content="https://sassyconsultingllc.com/brand/og-sassy-browser.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Sassy Browser logo">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sassy Browser — Private Browser That Opens 200+ File Types">
     <meta name="twitter:description" content="No Google inside, ads blocked out of the box, and 200+ file types open right in the browser. Free early test builds for Windows and Linux.">
-    <meta name="twitter:image" content="https://sassyconsultingllc.com/sassy-browser-logo.jpg">
+    <meta name="twitter:image" content="https://sassyconsultingllc.com/brand/og-sassy-browser.png">
     <meta name="twitter:image:alt" content="Sassy Browser logo">
 
     <script type="application/ld+json" data-sb-jsonld>
@@ -73,7 +77,7 @@
                 "isPartOf": {"@id": "https://sassyconsultingllc.com/#website"},
                 "about": {"@id": "https://sassyconsultingllc.com/#software"},
                 "mainEntity": {"@id": "https://sassyconsultingllc.com/#software"},
-                "primaryImageOfPage": {"@type": "ImageObject", "url": "https://sassyconsultingllc.com/sassy-browser-logo.jpg", "width": 784, "height": 616},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": "https://sassyconsultingllc.com/brand/og-sassy-browser.png", "width": 1200, "height": 630},
                 "inLanguage": "en-US"
             },
             {
@@ -83,7 +87,7 @@
                 "alternateName": "ACE Browser",
                 "description": "A privacy-first desktop web browser written from scratch in Rust, with no Chromium and no Google inside. It blocks ads and trackers out of the box and opens 200+ file types natively, including PDF, Office documents, images and camera RAW, 3D models, DICOM scans and molecular structures.",
                 "url": "https://sassyconsultingllc.com/",
-                "image": "https://sassyconsultingllc.com/sassy-browser-logo.jpg",
+                "image": "https://sassyconsultingllc.com/brand/og-sassy-browser.png",
                 "applicationCategory": "BrowserApplication",
                 "applicationSubCategory": "Web browser and universal file viewer",
                 "operatingSystem": "Windows 10, Windows 11, Linux",
@@ -121,9 +125,6 @@
         ]
     }
     </script>
-    <link rel="icon" type="image/jpeg" href="/sassy-browser-logo.jpg">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="/sassy-browser-logo.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -135,7 +136,6 @@
         nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; height: 62px; padding: 0 var(--sc-gutter, 2rem); background: var(--sc-nav-bg); backdrop-filter: blur(20px) saturate(1.5); border-bottom: 1px solid var(--sc-border); display: flex; align-items: center; }
         .nav-inner { max-width: 1260px; width: 100%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
         .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--sc-text); }
-        .logo img { width: 28px; height: 28px; border-radius: 7px; }
         .logo-name { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; }
         .logo-tag { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sc-accent); background: color-mix(in srgb, var(--sc-accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--sc-accent) 25%, transparent); padding: 2px 7px; border-radius: 4px; margin-left: 4px; }
         .nav-links { display: flex; gap: 1.5rem; align-items: center; }
@@ -323,7 +323,7 @@
 <nav>
     <div class="nav-inner">
         <a href="/" class="logo">
-            <img src="/sassy-browser-logo.jpg" alt="Sassy Browser" loading="lazy">
+            <img class="brand-mark" src="/brand/sassy-mark-white.svg" alt="" width="26" height="32">
             <span class="logo-name">Sassy Browser <span class="logo-tag">ACE</span></span>
         </a>
         <div class="nav-links" id="nav-links">
