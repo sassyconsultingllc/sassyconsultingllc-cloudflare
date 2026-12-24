@@ -11,17 +11,22 @@
 <script src="/theme/seasonal.js"></script>
 <link rel="stylesheet" href="/theme/tokens.css">
 <title>Sassy Browser Build Status — Done, Partial, Planned</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://sassyconsultingllc.com/coming-soon">
 <meta name="description" content="The honest state of Sassy Browser: feature matrix, real-site smoke scoreboard, and codebase metrics. No polish, no marketing gloss.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sassyconsultingllc.com/coming-soon">
-<meta property="og:image" content="https://sassyconsultingllc.com/android-chrome-512x512.png">
+<meta property="og:image" content="https://sassyconsultingllc.com/brand/og-sassy-browser.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sassy Browser logo">
 <meta property="og:title" content="Sassy Browser — Coming Soon">
 <meta property="og:description" content="Live build status and feature roadmap for the Sassy Browser (ACE).">
 <meta property="og:site_name" content="Sassy Consulting LLC">
-<link rel="icon" type="image/x-icon" href="/sassy-browser-logo.jpg">
-<link rel="apple-touch-icon" href="/sassy-browser-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -34,7 +39,6 @@ body::before { content: ''; position: fixed; inset: 0; background-image: url("da
 nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; height: 62px; padding: 0 var(--sc-gutter, 2rem); background: var(--sc-nav-bg); backdrop-filter: blur(20px) saturate(1.5); border-bottom: 1px solid var(--sc-border); display: flex; align-items: center; }
 .nav-inner { max-width: 1260px; width: 100%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--sc-text); }
-.logo img { width: 28px; height: 28px; border-radius: 7px; }
 .logo-name { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; }
 .logo-tag { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sc-accent); background: color-mix(in srgb, var(--sc-accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--sc-accent) 25%, transparent); padding: 2px 7px; border-radius: 4px; margin-left: 4px; }
 .nav-links { display: flex; gap: 1.5rem; align-items: center; }
@@ -160,7 +164,7 @@ footer { border-top: 1px solid var(--sc-border); padding: 2.5rem var(--sc-gutter
 <nav>
     <div class="nav-inner">
         <a href="/" class="logo">
-            <img src="/sassy-browser-logo.jpg" alt="Sassy Browser" loading="lazy">
+            <img class="brand-mark" src="/brand/sassy-mark-white.svg" alt="" width="26" height="32">
             <span class="logo-name">Sassy Browser <span class="logo-tag">ACE</span></span>
         </a>
         <div class="nav-links">
