@@ -57,11 +57,11 @@
         <h1>Privacy Policy</h1>
         <strong>CloudHUD: DNS &amp; Edge Admin</strong> &mdash; an independent app for managing Cloudflare accounts
         <p><strong>Android package:</strong> com.sassyconsultingllc.cloudhud</p>
-        <p><strong>Effective Date:</strong> November 25, 2026 &nbsp; <strong>Last Updated:</strong> November 25, 2026</p>
+        <p><strong>Effective Date:</strong> November 25, 2026 &nbsp; <strong>Last Updated:</strong> December 25, 2026</p>
 
         <h2>Summary</h2>
         <ul>
-        <li>We run no server for CloudHUD. We do not receive your Cloudflare API token, your AI key, your Cloudflare account data or your AI chats.</li>
+        <li>We run no server for CloudHUD, apart from one web page that returns you to the App when you connect with Cloudflare. We do not receive your Cloudflare API token or sign-in tokens, your AI key, your Cloudflare account data or your AI chats.</li>
         <li>The app sends requests straight from your device to Cloudflare, to Google if you choose Gemini, and to Google Play for purchases.</li>
         <li>No advertising, and no analytics or crash-reporting kit of ours.</li>
         <li>We do receive what you email to us, and the order records and app statistics that Google Play gives developers.</li>
@@ -72,7 +72,7 @@
 
         <h2>Information Kept on Your Device</h2>
         <ul>
-        <li><strong>Cloudflare accounts:</strong> each account&rsquo;s name, API token and, if provided, email address, held in encrypted secure storage backed by the Android Keystore.</li>
+        <li><strong>Cloudflare accounts:</strong> each account&rsquo;s name, its API token or, if you connect with Cloudflare, its sign-in tokens, and, if provided, email address, held in encrypted secure storage backed by the Android Keystore.</li>
         <li><strong>AI settings:</strong> your chosen AI provider and, if you add one, your Google Gemini API key, held in the same secure storage.</li>
         <li><strong>App settings and Pro status:</strong> theme, notification preferences, whether you have seen the upgrade screen, and a record of your Pro status (plan, product ID, date, and whether it came from a promo code), held in app storage.</li>
         <li><strong>Held in memory only:</strong> your AI chat history, and the list of changes you made during the session, which you can review and export. Both are discarded when the App closes.</li>
@@ -82,7 +82,8 @@
         <div class="table-wrap"><table>
         <thead><tr><th>Recipient</th><th>What is sent</th><th>When</th></tr></thead>
         <tbody>
-        <tr><td>Cloudflare (api.cloudflare.com)</td><td>Your API token, requests to read and change your resources, and the content of those changes</td><td>Whenever you use the App with a connected account</td></tr>
+        <tr><td>Cloudflare (api.cloudflare.com and dash.cloudflare.com)</td><td>Your API token or sign-in token, requests to read and change your resources, and the content of those changes</td><td>Whenever you use the App with a connected account</td></tr>
+        <tr><td>Our website (sassyconsultingllc.com), hosted on Cloudflare</td><td>The one-time code or error message that Cloudflare returns when you connect an account. The page passes it to the App and does not store it. The code cannot be used without a key that stays on your device</td><td>Only when you choose Connect with Cloudflare</td></tr>
         <tr><td>Cloudflare Workers AI (default AI provider), in your own Cloudflare account</td><td>Your question and earlier messages in that chat. For Worker editing, the whole script and your instruction</td><td>Only when you use an AI feature</td></tr>
         <tr><td>Google Gemini API (generativelanguage.googleapis.com)</td><td>The same AI content, with your Gemini API key</td><td>Only if you add a key and select Gemini</td></tr>
         <tr><td>Google Play Billing</td><td>Purchase and subscription requests linked to your Google account</td><td>When the App starts (to check Pro status), and when you view plans, buy or restore</td></tr>
@@ -131,7 +132,7 @@
 
         <h2>Deleting Your Data and Android Backup</h2>
         <ul>
-        <li>Remove an account in Settings to delete its token from the App. You can also revoke the token in the Cloudflare dashboard.</li>
+        <li>Remove an account in Settings to delete its token from the App. If you connected with Cloudflare, removing the last account from that sign-in also asks Cloudflare to end the App&rsquo;s access. You can also revoke tokens and app access in the Cloudflare dashboard.</li>
         <li>Clear your Gemini key in the AI assistant&rsquo;s settings.</li>
         <li>Clearing the App&rsquo;s storage, or uninstalling it, deletes its data from your device.</li>
         <li>If Android backup is turned on, Google may include the App&rsquo;s data in your device backup. The keys that decrypt stored credentials stay in your device&rsquo;s Keystore. You can manage backups in your Google account.</li>
