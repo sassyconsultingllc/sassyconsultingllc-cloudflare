@@ -3,6 +3,7 @@
 // CodeMark: SCLLC1-sassyconsultingllc_cloudflare-XZBSPDS6DWRR
 import { EmailMessage } from "cloudflare:email";
 import { handleBrowserRelease, rewriteBrowserRelease } from "./browser-release.js";
+import { CLOUDHUD_CALLBACK_PATH, handleCloudHudCallback } from "./cloudhud-oauth.js";
 import { mintingClaimIsStale, productNeedsIssuedKey } from "./licensing.js";
 import {
   makeNonce, nonceScripts, htmlSecurityHeaders, htmlCsp, securityTxt,
@@ -262,6 +263,9 @@ export default {
       // CSP / Integrity-Policy / COEP violation reports (src/security.js).
       if (path === "/api/csp-report" && method === "POST") {
         return await handleViolationReport(request, env, isRateLimited);
+      }
+      if (path === CLOUDHUD_CALLBACK_PATH && isRead) {
+        return withSecurityHeaders(handleCloudHudCallback(url, method));
       }
       // RFC 9116. The legacy root location redirects to the canonical one.
       if (path === "/.well-known/security.txt" && (method === "GET" || method === "HEAD")) {

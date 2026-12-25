@@ -8,7 +8,7 @@
     "audit:links": "node scripts/audit-links.mjs",
     "smoke:store": "node scripts/smoke-store.mjs",
     "sitemap": "node scripts/build-sitemap.mjs",
-    "predeploy": "node --check src/worker.js && node --test scripts/test/security.test.mjs scripts/test/licensing.test.mjs && node scripts/build-sitemap.mjs",
+    "predeploy": "node --check src/worker.js && node --test scripts/test/security.test.mjs scripts/test/licensing.test.mjs scripts/test/cloudhud-oauth.test.mjs && node scripts/build-sitemap.mjs",
     "deploy": "wrangler deploy",
     "db:migrate": "wrangler d1 execute sassy-db --file=./migrations/0001_init.sql",
     "db:migrate:local": "wrangler d1 execute sassy-db --local --file=./migrations/0001_init.sql",
