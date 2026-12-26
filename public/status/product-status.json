@@ -59,7 +59,7 @@
   },
   "engine": {
     "js": "SassyScript tree-walker (production default); bytecode VM removed in 0.15 (\"use vm\" no longer exists); Boa removed",
-    "layout_paint": "Hand-rolled CPU layout + paint (production); taffy/parley/vello linked as probe/chrome helpers",
+    "layout_paint": "Hand-rolled CPU layout + paint (production); taffy for the browser's own bars",
     "http": "HTTP/1.1 (TLS-spoofed) + HTTP/2 document navigation; HTTP/3 planned"
   },
   "feature_matrix": [
@@ -67,7 +67,7 @@
       "cat": "Browser core",
       "items": [
         { "name": "Rust rendering engine", "status": "partial", "detail": "Custom layout + paint, no Chromium. Real sites still incomplete; see smoke scoreboard.", "meta": "core" },
-        { "name": "HTTPS / TLS (Chrome-132 JA3)", "status": "done", "detail": "rustls + Chrome-132 fingerprint spoof.", "meta": "tls_spoof" },
+        { "name": "HTTPS / TLS", "status": "done", "detail": "rustls; ciphers and curves in the order Chrome uses. Close to a Chrome hello, not an exact JA3 match.", "meta": "tls_spoof" },
         { "name": "HTTP/1.1 + HTTP/2", "status": "done", "detail": "HTTP/2 navigation with HTTP/1.1 fallback; cookies/referer/gzip/br.", "meta": "http" },
         { "name": "HTTP/3 / QUIC", "status": "planned", "detail": "UI shows disabled toggle; not implemented.", "meta": "quic" },
         { "name": "Tabbed navigation + groups", "status": "done", "detail": "Tabs, mute, age tooltip, kind label, group collapse.", "meta": "tabs" },
@@ -94,9 +94,9 @@
         { "name": "Password vault", "status": "done", "detail": "ChaCha20-Poly1305 + Argon2id + strength meter.", "meta": "vault" },
         { "name": "Encryption without a PIN", "status": "done", "detail": "v0.13.2: at-rest encryption is always on, keyed off a per-install high-entropy secret in the OS credential store (Windows Credential Manager / Keychain / Secret Service). A PIN is an optional extra lock, addable or removable at any time; setting one re-keys the API-key vault.", "meta": "device-key" },
         { "name": "Cookie inventory", "status": "done", "detail": "Ctrl+Shift+K; raw Set-Cookie wire view.", "meta": "cookies" },
-        { "name": "Page trust sandbox", "status": "done", "detail": "Capability gating for clipboard/downloads/popups.", "meta": "sandbox" },
-        { "name": "Fingerprint poisoning", "status": "done", "detail": "Canvas/WebGL/audio/fonts; Hunter Mode.", "meta": "poisoning" },
-        { "name": "Behavioral mimicry L4", "status": "done", "detail": "Per-tab + EvolutionRequest channel.", "meta": "mimicry" },
+        { "name": "Page permissions", "status": "partial", "detail": "Same-origin rules, CSP, frame sandboxing and limits on local files. All tabs are one process.", "meta": "sandbox" },
+        { "name": "Fingerprint poisoning", "status": "done", "detail": "Noise in canvas and WebGL readback and the core count; can be off for one site. Not audio or fonts.", "meta": "poisoning" },
+        { "name": "Behavioral mimicry L4", "status": "planned", "detail": "Code and tests only; nothing in the browser uses it.", "meta": "mimicry" },
         { "name": "Family profiles", "status": "done", "detail": "Multi-user profiles + pairing approval lifecycle.", "meta": "profiles" },
         { "name": "Telemetry-free by default", "status": "done", "detail": "No analytics by default.", "meta": "policy" },
         { "name": "Native VPN (WireGuard)", "status": "planned", "detail": "Feature-map commitment; not product-complete.", "meta": "vpn" },
@@ -124,10 +124,10 @@
       "cat": "Web3 / MCP / family",
       "items": [
         { "name": "Web3 risk educator", "status": "done", "detail": "Five risk tiers + EIP-1193 MetaMask middleware path.", "meta": "web3" },
-        { "name": "MCP diagnostics + Control Center", "status": "done", "detail": "Ctrl+Shift+M / Ctrl+Shift+O; auth-gated MCP server.", "meta": "mcp" },
+        { "name": "MCP Control Center", "status": "done", "detail": "Ctrl+Shift+O; auth-gated MCP server, log of what agents did.", "meta": "mcp" },
         { "name": "Encrypted MCP key vault", "status": "done", "detail": "Passphrase-encrypted; never plaintext in ai.toml.", "meta": "mcp-vault" },
         { "name": "Multi-agent orchestrator", "status": "done", "detail": "Voice / Coder / Auditor / Orchestrator wired.", "meta": "agents" },
-        { "name": "Phone companion sync", "status": "partial", "detail": "WireGuard-primary / Tailscale fallback; still hardening.", "meta": "phone" }
+        { "name": "Phone remote", "status": "partial", "detail": "Drives tabs from a phone over WireGuard or Tailscale. Does not sync data.", "meta": "phone" }
       ]
     },
     {
