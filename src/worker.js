@@ -3,6 +3,7 @@
 // CodeMark: SCLLC1-sassyconsultingllc_cloudflare-XZBSPDS6DWRR
 import { EmailMessage } from "cloudflare:email";
 import { handleBrowserRelease, rewriteBrowserRelease } from "./browser-release.js";
+import { clip, limitFor, NDA_DOC_HASH } from "./forms.js";
 import { mintingClaimIsStale, productNeedsIssuedKey } from "./licensing.js";
 import {
   makeNonce, nonceScripts, htmlSecurityHeaders, htmlCsp, securityTxt,
@@ -123,8 +124,6 @@ const PRODUCTS = {
   }
 };
 
-// SHA-256 hash of the NDA PDF — update when PDF changes
-const NDA_DOC_HASH = "TO_BE_COMPUTED_ON_DEPLOY";
 
 // Allowed origins for browser POST requests (lightweight CSRF defense).
 const ALLOWED_ORIGINS = new Set([
@@ -259,6 +258,19 @@ export default {
     const isRead = method === "GET" || method === "HEAD";
 
     try {
+      // Every endpoint that writes a row, sends mail or calls a paid API is
+      // limited per visitor (src/forms.js). Per isolate, so it blunts loops;
+      // a dashboard rate-limiting rule is what stops a distributed one.
+      const limit = method === "POST" ? limitFor(path) : null;
+      if (limit) {
+        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+        if (isRateLimited(`post:${path}:${ip}`, limit.times, limit.within)) {
+          return jsonResponse({ error: "Too many attempts. Try again in a few minutes." }, 429, {
+            ...corsHeaders, "Retry-After": String(Math.ceil(limit.within / 1000)),
+          });
+        }
+      }
+
       // CSP / Integrity-Policy / COEP violation reports (src/security.js).
       if (path === "/api/csp-report" && method === "POST") {
         return await handleViolationReport(request, env, isRateLimited);
@@ -429,7 +441,7 @@ export default {
 
 async function handleAnalyze(request, env, corsHeaders) {
   const body = await request.json();
-  const zipCode = (body.zip_code || "").trim();
+  const zipCode = clip(body.zip_code, 12).trim();
 
   // ── Pull data from Cloudflare's request.cf object (available on ALL plans) ──
   const cf = request.cf || {};
@@ -550,13 +562,14 @@ async function handleContact(request, env, corsHeaders) {
     const body = await request.json();
     name = body.name; email = body.email; message = body.message;
   }
+  name = clip(name, 101); email = clip(email, 255); message = clip(message, 1001);
   const redirectError = (err) => new Response(null, {
     status: 302,
     headers: { ...SECURITY_HEADERS, "Location": `/#contact?error=${encodeURIComponent(err)}` },
   });
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!name || name.length < 2 || name.length > 100) return redirectError("name");
-  if (!email || !emailRegex.test(email)) return redirectError("email");
+  if (!email || email.length > 254 || !emailRegex.test(email)) return redirectError("email");
   if (!message || message.length < 10 || message.length > 1000) return redirectError("message");
   // Strip CR/LF from anything we'll put in an email header/subject.
   const safeName = sanitizeHeaderValue(name, 100);
@@ -616,6 +629,15 @@ async function handleAppTester(request, env, corsHeaders) {
     scrubOriginalName = body.scrub_original_name || body.scrubOriginalName || "";
     for (const k of ADVANCED_KEYS) advanced[k] = body[k] || "";
   }
+
+  // One row and one mail per submission: nothing in them may grow with what
+  // was sent. Text over its limit is cut, as the review fields already were.
+  name = clip(name, 101); email = clip(email, 255);
+  device = clip(device, 120); deviceSecond = clip(deviceSecond, 120);
+  experience = clip(experience, 200); notes = clip(notes, 4000);
+  apps = apps.slice(0, 20).map((a) => clip(a, 60)).filter(Boolean);
+  scrubText = clip(scrubText, 1_000_000); scrubOriginalName = clip(scrubOriginalName, 200);
+  for (const k of ADVANCED_KEYS) advanced[k] = clip(advanced[k], 2000);
 
   const normalizedType = submissionType === "already-testing" ? "already-testing" : "become-tester";
   const redirectWithError = (error) => new Response(null, {
@@ -1649,7 +1671,7 @@ async function handleNdaVerifyCode(request, env, corsHeaders) {
     return jsonResponse({ valid: false, error: "NDA verification unavailable." }, 503, corsHeaders);
   }
   const expectedCode = env.NDA_ACCESS_CODE;
-  const valid = code === expectedCode;
+  const valid = await secretsMatch(String(code), expectedCode);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (env.DB) { try { await env.DB.prepare("INSERT INTO nda_access_log (ip, action, success, created_at) VALUES (?, 'verify_code', ?, datetime('now'))").bind(ip, valid ? 1 : 0).run(); } catch(e) {} }
   if (!valid) return jsonResponse({ valid: false, error: "Invalid access code." }, 403, corsHeaders);
@@ -1666,9 +1688,16 @@ async function handleNdaSign(request, env, corsHeaders) {
   const body = await request.json();
   const required = ["name", "address", "jurisdiction", "email", "title", "initials", "signature_data"];
   for (const field of required) {
-    if (!body[field] || !body[field].trim()) return jsonResponse({ success: false, error: `Missing required field: ${field}` }, 400, corsHeaders);
+    // A drawn signature is a PNG data URL; the rest is a line of text each.
+    body[field] = clip(body[field], field === "signature_data" ? 500_000 : 300);
+    if (!body[field].trim()) return jsonResponse({ success: false, error: `Missing required field: ${field}` }, 400, corsHeaders);
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return jsonResponse({ success: false, error: "Invalid email address." }, 400, corsHeaders);
+  body.organization = clip(body.organization, 300);
+  body.user_agent = clip(body.user_agent, 500);
+  body.timezone = clip(body.timezone, 100);
+  body.screen = clip(body.screen, 100);
+  if (!["draw", "type"].includes(body.signature_mode)) return jsonResponse({ success: false, error: "Invalid signature data." }, 400, corsHeaders);
   const consents = body.consents || {};
   if (!consents.read || !consents.electronic || !consents.bind || !consents.retention) return jsonResponse({ success: false, error: "All consent checkboxes must be checked." }, 400, corsHeaders);
   if (body.signature_mode === "draw" && !body.signature_data.startsWith("data:image/png")) return jsonResponse({ success: false, error: "Invalid signature data." }, 400, corsHeaders);
@@ -1684,7 +1713,7 @@ async function handleNdaSign(request, env, corsHeaders) {
   }
   const tokenHash = await sha256(`${agreementNo}:${body.email}:${signedAt}:${env.LICENSE_SALT}`);
   const downloadToken = tokenHash.substring(0, 32);
-  const docHash = NDA_DOC_HASH !== "TO_BE_COMPUTED_ON_DEPLOY" ? NDA_DOC_HASH : await sha256(`nda-sassy-browser-mutual-v1-${agreementNo}`);
+  const docHash = NDA_DOC_HASH;
   if (env.DB) {
     try {
       await env.DB.prepare(`INSERT INTO nda_signatures (agreement_no, signer_name, signer_org, signer_address, signer_jurisdiction, signer_email, signer_title, signer_initials, signature_mode, signature_data, consent_read, consent_electronic, consent_bind, consent_retention, ip_address, country, user_agent, timezone, screen_res, doc_hash, download_token, token_expires_at, signed_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now', '+24 hours'), ?, datetime('now'))`).bind(
@@ -1722,7 +1751,14 @@ async function handleNdaDownload(request, env, corsHeaders) {
   const filename = platform === "windows" ? "sassybrowser.exe" : "sassybrowser.dmg";
   const r2Key = `sassy-browser/${filename}`;
   if (env.DOWNLOADS) { const obj = await env.DOWNLOADS.head(r2Key); if (!obj) return jsonResponse({ error: `Build not found: ${filename}. Contact Sassy Consulting LLC.` }, 404, corsHeaders); }
-  try { await env.DB.prepare("UPDATE nda_signatures SET download_count = download_count + 1 WHERE download_token = ?").bind(token).run(); } catch(e) {}
+  // Counted in the same statement that checks it: two requests at once could
+  // both read 4 above.
+  let counted = false;
+  try {
+    const done = await env.DB.prepare("UPDATE nda_signatures SET download_count = download_count + 1 WHERE download_token = ? AND download_count < 5").bind(token).run();
+    counted = !!done?.meta?.changes;
+  } catch (e) { console.error("NDA download count failed:", e); }
+  if (!counted) return jsonResponse({ error: "Download limit reached. Contact Sassy Consulting LLC." }, 429, corsHeaders);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   try { await env.DB.prepare("INSERT INTO nda_access_log (ip, action, success, metadata, created_at) VALUES (?, 'download', 1, ?, datetime('now'))").bind(ip, `${record.agreement_no}:${platform}:${filename}`).run(); } catch(e) {}
   return jsonResponse({ download_url: `/download/sassy-browser/${platform}/${filename}`, filename, agreement_no: record.agreement_no, downloads_remaining: 5 - (record.download_count + 1) }, 200, corsHeaders);

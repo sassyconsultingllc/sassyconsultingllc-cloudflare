@@ -409,12 +409,11 @@
         <h3>Web3 Feels Like Learning to Drive All Over Again — We'll Be Your Passenger.</h3>
         <p>Crypto wallets, NFTs, dApps, gas fees — it can feel like everyone else got a memo you didn't. Sassy Browser explains the new internet <em>as you browse it</em>, in plain English. No judgment. No condescension.</p>
         <div class="web3-grid">
-            <div class="w3-item"><div class="wi">💡</div><div><h4>Plain-English Tooltips</h4><p>Hovering over "Connect Wallet"? We explain what it does — and what you're agreeing to — before you click anything.</p></div></div>
-            <div class="w3-item"><div class="wi">⛽</div><div><h4>Gas Fee Explainer</h4><p>Why does it cost money to send crypto? We explain gas fees, why they fluctuate, and whether now is a good time to confirm.</p></div></div>
-            <div class="w3-item"><div class="wi">🛡️</div><div><h4>Scam &amp; Phishing Detection</h4><p>Fake wallet sites and drain contracts are everywhere. We flag suspicious sites and explain the red flags in plain language.</p></div></div>
-            <div class="w3-item"><div class="wi">📖</div><div><h4>Built-in Glossary</h4><p>Highlight any Web3 term — "seed phrase," "smart contract," "airdrop" — and get a real explanation written for humans, not engineers.</p></div></div>
-            <div class="w3-item"><div class="wi">🔐</div><div><h4>Transaction Preview</h4><p>Before you sign anything on-chain, we decode the transaction and tell you exactly what it does. Know before you click.</p></div></div>
-            <div class="w3-item"><div class="wi">📰</div><div><h4>Web3 News Filter</h4><p>Filter out the hype and noise. See what's actually happening in crypto and DeFi — sorted by relevance, not paid promotion.</p></div></div>
+            <div class="w3-item"><div class="wi">💡</div><div><h4>Plain-English Guide</h4><p>Open a site where you trade, collect or keep crypto and a panel beside it explains what such a site does and what a wallet is for. Not wanted? One click turns it off, for that site or for good.</p></div></div>
+            <div class="w3-item"><div class="wi">⛽</div><div><h4>Gas Fee Explainer</h4><p>Why does it cost money to send crypto? We explain what gas fees are, why they go up and down, and show the fee a page asks for.</p></div></div>
+            <div class="w3-item"><div class="wi">🛡️</div><div><h4>Scam &amp; Phishing Detection</h4><p>Fake login pages live on look-alike addresses. We compare the address with the names people know, warn before you type, and say in plain language what gave it away.</p></div></div>
+            <div class="w3-item"><div class="wi">📖</div><div><h4>The Terms, Explained</h4><p>Wallet, smart contract, token approval, bridge, NFT: each at the level you pick, from everyday words to the details.</p></div></div>
+            <div class="w3-item"><div class="wi">🔐</div><div><h4>Transaction Preview</h4><p>When a page asks for a transaction, we decode it: who gets what, and whether it would let somebody empty your wallet. Sassy Browser has no wallet of its own, so nothing is ever signed or sent.</p></div></div>
         </div>
     </div>
 </div>
@@ -615,8 +614,8 @@
         </div>
         <div class="tool-card">
             <div class="tool-icon">📱</div>
-            <h3>Phone Sync</h3>
-            <p><strong>Partial &mdash; still hardening.</strong> Send tabs, bookmarks and files between your computer and phone over a private, direct connection &mdash; no cloud server and no account with us. Pairing works, but it&rsquo;s early.</p>
+            <h3>Phone Remote</h3>
+            <p><strong>Early.</strong> Drive the tabs on your computer from a page on your phone: open, switch, close, scroll. It works over your own private network (WireGuard or Tailscale), with no cloud server and no account with us. It does not copy bookmarks or files.</p>
         </div>
         <div class="tool-card">
             <div class="tool-icon">🎤</div>
@@ -732,7 +731,7 @@
             <div class="up-tag">Anonymity-first</div>
             <h4>Tor Browser</h4>
             <p class="up-meta">Firefox + Tor network &middot; shipping</p>
-            <p>The reference implementation for fingerprint resistance. Bundles the Tor network &mdash; slow but anonymising. Sassy Browser borrows the fingerprint-resistance ideas (canvas / WebGL / audio / font / sensor poisoning) without forcing every byte through a relay.</p>
+            <p>The reference implementation for fingerprint resistance. Bundles the Tor network &mdash; slow but anonymising. Sassy Browser borrows the fingerprint-resistance idea (noise in what canvas and WebGL give away) without forcing every byte through a relay.</p>
         </div>
 
         <div class="upcoming-card">
@@ -783,7 +782,7 @@
     </div>
     <div style="margin-top: 2rem; background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: var(--sc-radius-card, 16px); padding: 1.75rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem;">
         <div>
-            <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sc-accent);">Independent Security Review</span>
+            <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sc-accent);">Published Security Audit</span>
             <h3 style="font-size: 1.2rem; margin: 0.25rem 0 0.5rem;">Sassy Browser Engine Security Audit (June 2026)</h3>
             <p style="color: var(--sc-text-2); font-size: 0.92rem; margin: 0; max-width: 620px;">240 confirmed findings across W3C conformance, layout, and JS execution. Read the full write-up on the 12 security-impact defects found and patched in v0.11.0.</p>
         </div>
@@ -830,7 +829,7 @@
             <li><strong>PhotoCraft Engine & Layered PSD/PSB Support.</strong> Integrated PhotoCraft engine crates (<code>photocraft-engine/-io/-compose/-doc</code>) for full layered Photoshop document viewing, editing, and saving, plus a scientific ImageJ stack (16 auto-threshold algorithms, FFT, watershed segmentation, colocalization).</li>
             <li><strong>Array Callback Reentrancy Hardening.</strong> Reentrancy protection for JavaScript array operations (<code>map</code>, <code>filter</code>, <code>forEach</code>, <code>find</code>) ensuring concurrent array mutation during callback execution cannot trigger panics or corrupt state.</li>
             <li><strong>Multi-Page PDF & XPS Printing Integration.</strong> Seamless document page counting and native XPS spooling integration across Windows and Linux.</li>
-            <li><strong>100% Clean Compiler Gate.</strong> Zero compiler warnings, zero errors on <code>cargo check --release</code> across 322,386 compiled physical lines of pure Rust with 3,099 unit tests passing.</li>
+            <li><strong>Clean Compiler Gate.</strong> Zero errors on <code>cargo check --release</code> across 328,188 lines of Rust, with 3,211 unit tests in the tree.</li>
         </ul>
     </div>
 
