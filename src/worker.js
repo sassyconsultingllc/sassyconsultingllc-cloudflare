@@ -1480,6 +1480,10 @@ async function handleDownloadsList(env, corsHeaders) {
   ], 200, corsHeaders);
 }
 
+// Policies whose only source is public/privacy/<product>. An R2 copy of one of
+// these would hide the deployed file, so R2 is not consulted for them.
+const REPO_PRIVACY_PRODUCTS = new Set(["cfadmin"]);
+
 async function handlePrivacy(path, env) {
   // Map /privacy/<product>[/<file>] to R2 key in the PRIVACY bucket.
   // Missing file defaults to index.html. Return null if not found so the
@@ -1489,6 +1493,7 @@ async function handlePrivacy(path, env) {
   if (!rest) return null;
   // Reject any segment that could escape the prefix (e.g. "..", absolute paths, backslashes).
   const segments = rest.split("/");
+  if (REPO_PRIVACY_PRODUCTS.has(segments[0])) return null;
   for (const seg of segments) {
     if (!isSafeSegment(seg)) return null;
   }
