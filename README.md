@@ -16,7 +16,8 @@ sassyconsultingllc-fullstack/
 │   ├── sassy-talk.html   # Product page with buy button
 │   ├── winforensics.html # Product page with buy button
 │   ├── website-creator.html
-│   ├── browser.html      # Coming soon
+│   ├── browser.html      # Sassy Browser overview and downloads
+│   ├── coming-soon.html  # Sassy Browser: what works, what is still to come (from status/*.json)
 │   ├── success.html      # Post-purchase license display
 │   ├── styles.css        # Dark theme styles
 │   ├── app.js            # Dashboard JavaScript
