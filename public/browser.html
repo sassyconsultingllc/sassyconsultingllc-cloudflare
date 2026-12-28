@@ -87,7 +87,7 @@
                 "applicationCategory": "BrowserApplication",
                 "applicationSubCategory": "Web browser and universal file viewer",
                 "operatingSystem": "Windows 10, Windows 11, Linux",
-                "softwareVersion": "0.16.3",
+                "softwareVersion": "0.17.0",
                 "fileSize": "115MB (Windows), 57MB (Linux)",
                 "dateModified": "2026-12-22",
                 "softwareRequirements": "Windows 10 or 11 (64-bit); or Linux x86_64 with glibc 2.35+, fontconfig, ALSA and libxkbcommon-x11",
@@ -367,13 +367,13 @@
         </p>
         <div class="hero-actions">
             <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser.exe" data-sb-href="windows" class="btn btn-green btn-lg">
-                <span>Download for Windows — v<span data-sb-version="windows">0.16.3</span></span>
+                <span>Download for Windows — v<span data-sb-version="windows">0.17.0</span></span>
             </a>
             <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-macos-universal.dmg" data-sb-href="macos" data-sb-if="macos" hidden class="btn btn-green btn-lg">
                 <span>Download for Mac (untested) — v<span data-sb-version="macos">0.17.0</span></span>
             </a>
             <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-linux-x86_64.tar.gz" data-sb-href="linux" class="btn btn-green btn-lg">
-                <span>Download for Linux — v<span data-sb-version="linux">0.16.3</span></span>
+                <span>Download for Linux — v<span data-sb-version="linux">0.17.0</span></span>
             </a>
             <a href="/coming-soon" class="btn btn-outline btn-lg">See the honest build status</a>
         </div>
@@ -381,7 +381,7 @@
         <div class="stat-bar">
             <div class="stat-item"><div class="stat-val">364,263</div><div class="stat-lbl">Lines of Rust</div></div>
             <div class="stat-item"><div class="stat-val">468</div><div class="stat-lbl">Code files</div></div>
-            <div class="stat-item"><div class="stat-val" data-sb-version="latest">0.16.3</div><div class="stat-lbl">Version</div></div>
+            <div class="stat-item"><div class="stat-val" data-sb-version="latest">0.17.0</div><div class="stat-lbl">Version</div></div>
             <div class="stat-item"><div class="stat-val">Early</div><div class="stat-lbl">Test version</div></div>
         </div>
     </div>
@@ -442,7 +442,7 @@
             <h4>Images <span class="cap-sub">— 30+ formats including all RAW</span></h4>
             <div class="formats">PNG · JPG · WebP · GIF · BMP · TIFF · PSD · SVG · ICO · AVIF · HEIC<br>HDR · EXR · DDS · QOI · TGA · PCX · PPM · PGM · XBM · XPM<br>RAW: CR2 · CR3 · NEF · ARW · DNG · ORF · RW2 · RAF · PEF · SRW · X3F</div>
             <div class="tag-row"><span class="tag tag-v">View</span><span class="tag tag-e">Edit</span><span class="tag tag-s">Save</span><span class="tag tag-p">Print</span></div>
-            <p class="cap-note">Viewer with crop, resize, rotate, levels, filters, and export. Camera RAW photos open for viewing. Not a Photoshop or Lightroom replacement yet &mdash; a full photo editor is planned.</p>
+            <p class="cap-note">Layers, blend modes, adjustments, filters and text, and layered Photoshop files opened and saved. Camera RAW photos can be opened and developed. Not everything Photoshop or Lightroom does.</p>
         </div>
         <div class="cap-card">
             <div class="cap-icon">📄</div>
@@ -460,17 +460,17 @@
         </div>
         <div class="cap-card">
             <div class="cap-icon">📑</div>
-            <h4>PDFs <span class="cap-sub">— full editing suite</span></h4>
+            <h4>PDFs <span class="cap-sub">— read and mark up</span></h4>
             <div class="formats">PDF (all versions) · XPS · OXPS</div>
-            <div class="tag-row"><span class="tag tag-v">View</span><span class="tag tag-e">Annotate</span><span class="tag tag-e">Highlight</span><span class="tag tag-e">Forms</span><span class="tag tag-s">Save</span><span class="tag tag-p">Print</span></div>
-            <p class="cap-note">Annotations, highlights, sticky notes, freehand drawing, text search, form filling, merge/split pages. Covers most of what people pay Acrobat Pro $240/yr for &mdash; though not every Acrobat feature.</p>
+            <div class="tag-row"><span class="tag tag-v">View</span><span class="tag tag-e">Annotate</span><span class="tag tag-e">Highlight</span><span class="tag tag-e">Add fields</span><span class="tag tag-s">Save</span><span class="tag tag-p">Print</span></div>
+            <p class="cap-note">Highlights, sticky notes, shapes, freehand drawing, new form fields and text search. It can&rsquo;t fill in the fields a form already has, or merge and split files yet, so it isn&rsquo;t a full replacement for Acrobat Pro.</p>
         </div>
         <div class="cap-card">
             <div class="cap-icon">📈</div>
             <h4>Spreadsheets <span class="cap-sub">— formulas + multi-sheet</span></h4>
             <div class="formats">XLSX · XLS · XLSM · ODS · CSV · TSV · NUMBERS (import)</div>
             <div class="tag-row"><span class="tag tag-v">View</span><span class="tag tag-e">Partial edit</span><span class="tag tag-p">Print</span></div>
-            <p class="cap-note">Opens spreadsheets with multiple sheets and formulas. Not an Excel or Google Sheets replacement yet &mdash; that&rsquo;s planned.</p>
+            <p class="cap-note">Opens spreadsheets with several sheets; cells and formulas can be edited and saved. Not a full Excel or Google Sheets replacement yet.</p>
         </div>
         <div class="cap-card">
             <div class="cap-icon">🧬</div>
@@ -512,7 +512,7 @@
             <h4>Audio &amp; Video</h4>
             <div class="formats">Audio: MP3 · FLAC · WAV · OGG · AAC · OPUS · AIFF · M4A · WMA<br>Video: MP4 · MKV · WebM · AVI · MOV · WMV · FLV · M4V</div>
             <div class="tag-row"><span class="tag tag-v">Play</span><span class="tag tag-v">Waveform</span><span class="tag tag-v">Metadata</span><span class="tag tag-v">Chapters</span></div>
-            <p class="cap-note"><strong>Planned, not shipping.</strong> In-page <code>&lt;video&gt;</code> and the standalone media player are on the roadmap; today these files are recognised but do not play. Tracked as Planned on /coming-soon.</p>
+            <p class="cap-note">Sound and video play in web pages and as files, with captions, when the free <code>ffmpeg</code> program is installed on your computer. Without it, web pages play neither. Not for paid streaming services that need copy protection.</p>
         </div>
         <div class="cap-card">
             <div class="cap-icon">📚</div>
@@ -537,7 +537,7 @@
             <tbody>
                 <tr><td><strong>Adobe Photoshop</strong></td><td>Image editing, PSD, filters, adjustments</td><td class="killed">$263/yr</td><td class="free-tag">Viewer, basic edits</td></tr>
                 <tr><td><strong>Adobe Lightroom</strong></td><td>RAW photo processing (CR2, NEF, ARW, DNG…)</td><td class="killed">$120/yr</td><td class="free-tag">Viewer</td></tr>
-                <tr><td><strong>Adobe Acrobat Pro</strong></td><td>PDF edit, annotate, form fill, merge/split</td><td class="killed">$240/yr</td><td class="free-tag">View, mark up, fill forms</td></tr>
+                <tr><td><strong>Adobe Acrobat Pro</strong></td><td>PDF edit, annotate, form fill, merge/split</td><td class="killed">$240/yr</td><td class="free-tag">View, mark up, search</td></tr>
                 <tr><td><strong>Microsoft 365</strong></td><td>DOCX, XLSX, PPTX editing and saving</td><td class="killed">$100/yr</td><td class="free-tag">View; edit Word docs</td></tr>
                 <tr><td><strong>ChemDraw / PerkinElmer</strong></td><td>Molecular structures (PDB, MOL, SDF)</td><td class="killed">$2,600/yr</td><td class="free-tag">Viewer only</td></tr>
                 <tr><td><strong>PACS / DICOM Viewer</strong></td><td>Medical imaging (DICOM, NIfTI)</td><td class="killed">$5,000/yr</td><td class="free-tag">DICOM viewer path</td></tr>
@@ -575,7 +575,7 @@
         <div class="tool-card">
             <div class="tool-icon">🖼️</div>
             <h3>Image Editor</h3>
-            <p>Basic edits: crop, resize, rotate, brightness, filters. Camera RAW photos open for viewing. It&rsquo;s not Photoshop &mdash; a fuller editor is planned.</p>
+            <p>Crop, resize and rotate, plus layers, adjustments, filters and text. Opens and saves layered Photoshop files. It doesn&rsquo;t do everything Photoshop does.</p>
         </div>
         <div class="tool-card">
             <div class="tool-icon">📄</div>
@@ -584,13 +584,13 @@
         </div>
         <div class="tool-card">
             <div class="tool-icon">📈</div>
-            <h3>Spreadsheet Viewer</h3>
-            <p>Opens Excel and other spreadsheet files, and handles some formulas. A real Excel replacement is planned.</p>
+            <h3>Spreadsheets</h3>
+            <p>Opens Excel and other spreadsheet files with several sheets. Cells and formulas can be edited and saved. It doesn&rsquo;t do everything Excel does.</p>
         </div>
         <div class="tool-card">
             <div class="tool-icon">📑</div>
             <h3>PDF Studio</h3>
-            <p>View, search and mark up PDFs, fill in forms. Much more than a basic viewer, but not every Acrobat Pro feature.</p>
+            <p>View, search and mark up PDFs. More than a basic viewer, but it can&rsquo;t fill in existing form fields yet.</p>
         </div>
         <div class="tool-card">
             <div class="tool-icon">🧬</div>
@@ -625,8 +625,8 @@
         </div>
         <div class="tool-card">
             <div class="tool-icon">📱</div>
-            <h3>Phone Sync</h3>
-            <p><strong>Partial &mdash; still hardening.</strong> Send tabs, bookmarks and files between your computer and phone over a private, direct connection &mdash; no cloud server and no account with us. Pairing works, but it&rsquo;s early.</p>
+            <h3>Phone Remote</h3>
+            <p><strong>Partial.</strong> Scan a code, then see, switch, open, close and scroll the tabs of your computer from your phone, over your own WireGuard or Tailscale network. It doesn&rsquo;t sync bookmarks or files.</p>
         </div>
         <div class="tool-card">
             <div class="tool-icon">🎤</div>
@@ -651,19 +651,19 @@
                 <tr><td>Sends usage data to Google</td><td class="y">Yes</td><td class="m">Some</td><td class="m">Anonymized; built-in engine may report back</td><td class="n sassy-col">Zero</td></tr>
                 <tr><td>Native ad blocker</td><td class="n">No</td><td class="y">Yes</td><td class="m">Tracker block only</td><td class="y sassy-col">Yes — EasyList + EasyPrivacy + Fanboy</td></tr>
                 <tr><td>Website-tweaking scripts (like Tampermonkey)</td><td class="n">Extension</td><td class="n">Extension</td><td class="n">No</td><td class="y sassy-col">Built in, walled off</td></tr>
-                <tr><td>PDF editor</td><td class="n">View only</td><td class="n">View only</td><td class="n">View only (system webview)</td><td class="y sassy-col">View / annotate / forms / merge-split</td></tr>
+                <tr><td>PDF editor</td><td class="n">View only</td><td class="n">View only</td><td class="n">View only (system webview)</td><td class="y sassy-col">View / search / annotate</td></tr>
                 <tr><td>Image editor (PSD, RAW)</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y sassy-col">Yes — 30+ formats</td></tr>
                 <tr><td>DOCX / XLSX / PPTX editing</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y sassy-col">Partial — viewers + DOCX/ODT/RTF edit</td></tr>
                 <tr><td>PDB / MOL / DICOM viewer</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y sassy-col">Yes — 3D interactive</td></tr>
                 <tr><td>REST API client</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y sassy-col">Yes — built-in Postman-equiv</td></tr>
-                <tr><td>Password vault (local encrypted)</td><td class="m">Cloud-only</td><td class="m">Basic</td><td class="m">Autofill via OS keychain</td><td class="y sassy-col">Yes — ChaCha20-Poly1305, Argon2id, local</td></tr>
+                <tr><td>Password vault (local encrypted)</td><td class="m">Cloud-only</td><td class="m">Basic</td><td class="m">Autofill via OS keychain</td><td class="y sassy-col">Yes — XChaCha20-Poly1305, Argon2id, local</td></tr>
                 <tr><td>Stops sites recognizing your computer</td><td class="n">No</td><td class="m">Partial</td><td class="m">Basic randomisation</td><td class="y sassy-col">Yes &mdash; three strength levels</td></tr>
                 <tr><td>Crypto explainer &amp; scam warnings</td><td class="n">No</td><td class="m">Partial</td><td class="n">No</td><td class="y sassy-col">Yes &mdash; rates risk, explains before you sign</td></tr>
                 <tr><td>AI assistant team built in</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y sassy-col">Yes &mdash; optional, sees only what you share</td></tr>
                 <tr><td>Written in a language that blocks common security bugs</td><td class="n">C++</td><td class="n">C++</td><td class="n">C++ / Swift / .NET</td><td class="y sassy-col">100% Rust</td></tr>
                 <tr><td>Family / parental profiles</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y sassy-col">Admin / Adult / Teen / Kid with PIN, time, allowlists</td></tr>
                 <tr><td>Archive browser (ZIP, RAR, 7Z…)</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y sassy-col">Yes — 14 formats, create + edit + extract</td></tr>
-                <tr><td>3D model viewer (OBJ, STL, GLTF, STEP)</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y sassy-col">Yes</td></tr>
+                <tr><td>3D model viewer (OBJ, STL, GLTF, 3MF)</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y sassy-col">Yes</td></tr>
                 <tr><td>Shows every connection it makes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y sassy-col">Every outbound connection logged in real time</td></tr>
                 <tr><td>Annual cost</td><td>Free*</td><td>Free*</td><td>Free*</td><td class="y sassy-col">Free — no asterisk</td></tr>
             </tbody>
@@ -742,7 +742,7 @@
             <div class="up-tag">Anonymity-first</div>
             <h4>Tor Browser</h4>
             <p class="up-meta">Firefox + Tor network &middot; shipping</p>
-            <p>The reference implementation for fingerprint resistance. Bundles the Tor network &mdash; slow but anonymising. Sassy Browser borrows the fingerprint-resistance ideas (canvas / WebGL / audio / font / sensor poisoning) without forcing every byte through a relay.</p>
+            <p>The reference implementation for fingerprint resistance. Bundles the Tor network &mdash; slow but anonymising. Sassy Browser borrows the fingerprint-resistance ideas (it changes what sites read from canvas and WebGL) without forcing every byte through a relay.</p>
         </div>
 
         <div class="upcoming-card">
@@ -780,7 +780,7 @@
         <div class="sec-card"><h4>🔲 Websites have to ask <span style="font-size:0.7em;opacity:0.7">(more coming)</span></h4><p>A website can&rsquo;t read your clipboard, start a download or open pop-ups unless you trust it. Fully separating each tab from the others, so one bad page can&rsquo;t touch the rest, is planned but not finished &mdash; and we won&rsquo;t say it&rsquo;s done until it is.</p></div>
         <div class="sec-card"><h4>🚫 Zero Google Dependencies</h4><p>Not one line of Google&rsquo;s browser code, and no Google services quietly running in the background. Nothing about your browsing is sent anywhere &mdash; it lives only on your computer.</p></div>
         <div class="sec-card"><h4>🛡️ Hard to recognize</h4><p>Advertisers can recognize a computer by tiny quirks, such as how it draws graphics or plays sound &mdash; a &ldquo;fingerprint.&rdquo; Sassy Browser blurs the drawing quirks differently for every site and gives out nothing about sound, sensors or battery, so following you around gets much harder.</p></div>
-        <div class="sec-card"><h4>🔐 Your passwords stay home</h4><p>Saved passwords are locked with modern encryption (ChaCha20-Poly1305 and Argon2id) and never leave your computer. We can&rsquo;t lose them in a data breach, because we never have them.</p></div>
+        <div class="sec-card"><h4>🔐 Your passwords stay home</h4><p>Saved passwords are locked with modern encryption (XChaCha20-Poly1305 and Argon2id) and never leave your computer. We can&rsquo;t lose them in a data breach, because we never have them.</p></div>
         <div class="sec-card"><h4>📊 See everything it does</h4><p>A live monitor shows every connection the browser makes, which trackers it blocked, and how much data went where. Nothing hidden.</p></div>
         <div class="sec-card"><h4>🕵️ Feeds trackers junk</h4><p>If a tracker slips past the blocker, Sassy Browser hands it fake information about what you do. It still collects data &mdash; it&rsquo;s just useless.</p></div>
         <div class="sec-card"><h4>📜 Scripts stay in their box</h4><p>Website-tweaking scripts run walled off inside the browser. They can&rsquo;t reach your files or the rest of your computer.</p></div>
@@ -788,7 +788,7 @@
     <div class="rust-block">
         <div class="rust-big">364,263</div>
         <div class="rust-lbl">Lines of pure Rust. Zero C/C++ in the core.</div>
-        <p>297 code files covering everything from the file viewers to the security, networking and AI features. No stutters while it cleans up after itself, no slowly creeping memory use. This is what it looks like when a security professional builds a browser from scratch.</p>
+        <p>468 code files covering everything from the file viewers to the security, networking and AI features. No stutters while it cleans up after itself, no slowly creeping memory use. This is what it looks like when a security professional builds a browser from scratch.</p>
         <div class="rust-badge">🦀 Built in Rust</div>
     </div>
     <div style="margin-top: 2rem; background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: var(--sc-radius-card, 16px); padding: 1.75rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem;">
@@ -828,7 +828,7 @@
         <div class="dl-card main-dl">
             <div class="dl-os">🪟</div>
             <h4>Windows</h4>
-            <p>v<span data-sb-version="windows">0.16.3</span> for Windows 10 or 11, 64-bit.</p>
+            <p>v<span data-sb-version="windows">0.17.0</span> for Windows 10 or 11, 64-bit.</p>
             <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-setup.exe" data-sb-href="windows_installer" data-sb-if="windows_installer" hidden>Download installer (<span data-sb-size="windows_installer">41</span>&nbsp;MB)</a>
             <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser.exe" data-sb-href="windows">Download program (<span data-sb-size="windows">115</span>&nbsp;MB)</a>
             <p class="dl-note" data-sb-if="windows_installer" hidden>The installer adds a Start menu entry and needs no administrator. The program runs from any folder.</p>
@@ -850,7 +850,7 @@
         <div class="dl-card">
             <div class="dl-os">🐧</div>
             <h4>Linux</h4>
-            <p>v<span data-sb-version="linux">0.16.3</span> for Ubuntu 22.04+, Debian 12+, Fedora 36+ and similar, 64-bit.</p>
+            <p>v<span data-sb-version="linux">0.17.0</span> for Ubuntu 22.04+, Debian 12+, Fedora 36+ and similar, 64-bit.</p>
             <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-linux-amd64.deb" data-sb-href="linux_deb" data-sb-if="linux_deb" hidden>Download .deb (<span data-sb-size="linux_deb">43</span>&nbsp;MB)</a>
             <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-linux-x86_64.tar.gz" data-sb-href="linux">Download archive (<span data-sb-size="linux">57</span>&nbsp;MB)</a>
             <p class="dl-note">Archive: unpack and run <code>./sassy-browser</code>.</p>
