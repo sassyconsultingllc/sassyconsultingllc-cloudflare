@@ -126,6 +126,9 @@ h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; letter-spacing: 
 .bar .b-wip { background: var(--sc-warn); }
 .bar .b-plan { background: var(--sc-neutral); opacity: 0.4; }
 
+[hidden] { display: none !important; }
+.cta-block p a { color: var(--sc-accent); }
+
 /* CTAs */
 .cta-block { background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: var(--sc-radius-card, 20px); padding: 2.5rem; margin-top: 3rem; text-align: center; box-shadow: var(--sc-shadow-card, none); }
 .cta-block h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.6rem; font-family: var(--sc-font-display); }
@@ -166,7 +169,7 @@ footer { border-top: 1px solid var(--sc-border); padding: 2.5rem var(--sc-gutter
         <div class="nav-links">
             <a href="/">Overview</a>
             <a href="/store">Store</a>
-            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser.exe" class="nav-cta">Dev build</a>
+            <a href="/#download" class="nav-cta">Download</a>
         </div>
     </div>
 </nav>
@@ -188,7 +191,7 @@ footer { border-top: 1px solid var(--sc-border); padding: 2.5rem var(--sc-gutter
         our own project files, followed by a
         feature&#8209;by&#8209;feature list of what&rsquo;s done, what&rsquo;s half-done, and what&rsquo;s still planned.
     </p>
-    <div class="lead-meta" id="lead-meta">Version <span data-sb-version="latest">0.16.2</span> · 328,188 lines of code · straight from our project files.</div>
+    <div class="lead-meta" id="lead-meta">Version <span data-sb-version="latest">0.16.3</span> · 364,253 lines of code · straight from our project files.</div>
 
     <!-- LIVE STATS -->
     <section class="section" id="stats">
@@ -199,27 +202,27 @@ footer { border-top: 1px solid var(--sc-border); padding: 2.5rem var(--sc-gutter
         <div class="stats-grid">
             <div class="stat-cell" data-stat="version">
                 <div class="stat-lbl">Version</div>
-                <div class="stat-val gold" id="stat-version" data-sb-version="latest">0.16.2</div>
+                <div class="stat-val gold" id="stat-version" data-sb-version="latest">0.16.3</div>
                 <div class="stat-sub">Current release number</div>
             </div>
             <div class="stat-cell" data-stat="lines">
                 <div class="stat-lbl">Lines of code</div>
-                <div class="stat-val" id="stat-lines">328,188</div>
+                <div class="stat-val" id="stat-lines">364,253</div>
                 <div class="stat-sub">Written in Rust, by hand</div>
             </div>
             <div class="stat-cell" data-stat="files">
                 <div class="stat-lbl">Code files</div>
-                <div class="stat-val" id="stat-files">297</div>
+                <div class="stat-val" id="stat-files">468</div>
                 <div class="stat-sub">Separate pieces of the program</div>
             </div>
             <div class="stat-cell" data-stat="tests">
                 <div class="stat-lbl">Automatic checks</div>
-                <div class="stat-val" id="stat-tests">3,211</div>
+                <div class="stat-val" id="stat-tests">3,582</div>
                 <div class="stat-sub">Tests that catch mistakes before you do</div>
             </div>
             <div class="stat-cell" data-stat="wpt">
                 <div class="stat-lbl">Web standards tests passed</div>
-                <div class="stat-val" id="stat-wpt">117/117</div>
+                <div class="stat-val" id="stat-wpt">125/125</div>
                 <div class="stat-sub">Official browser tests (WPT) we run</div>
             </div>
             <div class="stat-cell" data-stat="warnings">
@@ -230,7 +233,7 @@ footer { border-top: 1px solid var(--sc-border); padding: 2.5rem var(--sc-gutter
             <div class="stat-cell" data-stat="download">
                 <div class="stat-lbl">Download</div>
                 <div class="stat-val dim" id="stat-download">Test</div>
-                <div class="stat-sub">Early test versions for Windows and Linux</div>
+                <div class="stat-sub">Early test versions for <span data-sb-os>Windows and Linux</span></div>
             </div>
             <div class="stat-cell">
                 <div class="stat-lbl">Source code</div>
@@ -294,9 +297,11 @@ footer { border-top: 1px solid var(--sc-border); padding: 2.5rem var(--sc-gutter
     <!-- CTA -->
     <div class="cta-block">
         <h3>Try the early test version</h3>
-        <p>Windows, about 94&nbsp;MB. It isn&rsquo;t digitally signed yet, so Windows will warn you before it runs (click <em>More info</em> &rarr; <em>Run anyway</em>). Expect rough edges &mdash; some big, complicated sites like DuckDuckGo don&rsquo;t load properly yet. It won&rsquo;t update itself; the finished release will. <span style="opacity:0.6">(Build <code>11aa0bd5-dirty</code>.)</span></p>
+        <p>Free for <span data-sb-os>Windows and Linux</span>. It isn&rsquo;t digitally signed yet, so your computer will warn you before it runs; the <a href="/#download">download page</a> says what to click. Expect rough edges &mdash; some big, complicated sites don&rsquo;t load properly yet. It won&rsquo;t update itself; the finished release will. By using it you accept the <a href="/browser-eula">license agreement</a>.</p>
         <div class="cta-row">
-            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser.exe" class="btn btn-green">Download test version for Windows</a>
+            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser.exe" data-sb-href="windows" class="btn btn-green">Download for Windows</a>
+            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-macos-universal.dmg" data-sb-href="macos" data-sb-if="macos" hidden class="btn btn-green">Download for Mac</a>
+            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-linux-x86_64.tar.gz" data-sb-href="linux" class="btn btn-green">Download for Linux</a>
             <a href="/donate" class="btn btn-outline" target="_blank" rel="noopener">Fund development</a>
             <a href="/" class="btn btn-outline">Back to overview</a>
         </div>

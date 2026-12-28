@@ -24,7 +24,7 @@
         set('stat-lines', fmt(m.loc_rust_src));
         set('stat-files', fmt(m.source_files_rs));
         set('stat-tests', fmt(m.test_attributes));
-        set('stat-wpt', (m.wpt_subset_passing_recorded || 82) + '/' + (m.wpt_subset_tests || 83));
+        set('stat-wpt', (m.wpt_subset_passing_recorded || 125) + '/' + (m.wpt_subset_tests || 125));
         set('stat-warnings', String(m.compiler_warnings_release != null ? m.compiler_warnings_release : 0));
         const dl = status.download || {};
         const dev = dl.dev_build || {};
@@ -37,7 +37,8 @@
         }
         const dlCell = document.querySelector('[data-stat="download"] .stat-sub');
         if (dlCell) {
-            if (dev.available) dlCell.textContent = 'Early test version for Windows';
+            // With a test build out, the text the server stamped names the systems.
+            if (dev.available) { /* keep */ }
             else if (dl.signed_manifest_status === '404') dlCell.textContent = 'Finished release not out yet';
             else dlCell.textContent = dl.notes || 'See INSTALL.md / update-server';
         }
