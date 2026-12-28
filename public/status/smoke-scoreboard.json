@@ -1,8 +1,8 @@
 {
   "title": "Sassy Browser public smoke scoreboard",
-  "version": "0.13.1",
-  "as_of": "2026-07-28",
-  "method": "Prior engineering assessment plus 2026-07-28 live pass on clean build 274877db (Task Manager + DevTools). See live-diagnostics/2026-07-28-clean-build-assessment.md. Re-run before claiming improvements.",
+  "version": "0.17.0",
+  "as_of": "2026-12-28",
+  "method": "The published Linux package loaded each start page (for Wikipedia, one article). The words readable on the first screen (1280x800) were compared with Chromium by text recognition. Signing in, searching and forms were not tested.",
   "legend": {
     "pass": "Usable for the site's primary read/browse task in current builds",
     "partial": "Loads or partially renders; major layout/JS/interaction gaps remain",
@@ -12,64 +12,64 @@
     {
       "url": "https://example.com",
       "result": "pass",
-      "notes": "Confirmed 2026-07-28 on clean 274877db: text paints. Working set still ~450–719 MB for a static page."
+      "notes": "Loads in 0.3 s; the text of the first screen is there."
     },
     {
       "url": "https://news.ycombinator.com",
-      "result": "partial",
-      "notes": "Mostly HTML list UI; readable with layout/CSS gaps vs Chromium. Live 2026-07-28: cold launch ~558 MB; in-session address-bar automation unreliable."
+      "result": "pass",
+      "notes": "136 of the 153 words Chromium shows on the first screen are readable."
     },
     {
       "url": "https://duckduckgo.com",
-      "result": "fail",
-      "notes": "Live 2026-07-28 on 274877db: tab/URL update but viewport blank/dark (faint Ask privately only). Root cause: Next.js `body{display:none}` until `html.partially-hydrated` + hydration JS. DevTools Network stayed empty because page loads only wrote `network_monitor`, not `dev_console` (dual-write landing post-274877db)."
+      "result": "partial",
+      "notes": "The start page draws, 23 of 29 words. Takes about 7 s to settle. Searching was not tried."
     },
     {
       "url": "https://github.com",
       "result": "fail",
-      "notes": "Heavy SPA; JS/DOM gaps dominate. Not a support claim for GitHub.com workflows."
+      "notes": "The header draws; the rest of the first screen stays empty. Same in three runs."
     },
     {
       "url": "https://www.google.com",
       "result": "partial",
-      "notes": "0.13.1 included Google render-hang fixes (CSS attribute indexing + connection storm dedup). Results UX still far from Chrome."
+      "notes": "The start page is complete, but its scripts run into the 20 s limit. Searching was not tried."
     },
     {
       "url": "https://en.wikipedia.org",
-      "result": "partial",
-      "notes": "Article text generally reachable; chrome, media, and interactive elements incomplete."
+      "result": "pass",
+      "notes": "Article opens and reads: 114 of 130 words of the first screen."
     },
     {
       "url": "https://developer.mozilla.org",
-      "result": "fail",
-      "notes": "Modern MDN requires broader web-platform surface than current SassyScript/DOM coverage."
+      "result": "pass",
+      "notes": "Start page reads: 30 of 31 words. Search and the live examples were not tried."
     },
     {
       "url": "https://www.rust-lang.org",
-      "result": "partial",
-      "notes": "Marketing pages often readable; richer interactive sections vary."
+      "result": "pass",
+      "notes": "All 71 words of the first screen are there."
     },
     {
       "url": "https://archive.org",
       "result": "partial",
-      "notes": "Document-ish pages may load; player/search SPA surfaces incomplete."
+      "notes": "Start page reads: 38 of 44 words. The player and search were not tried."
     },
     {
       "url": "https://www.craigslist.org",
-      "result": "pass",
-      "notes": "Mostly static forms/lists; better fit for current engine than SPA giants. Form edge cases still possible."
+      "result": "fail",
+      "notes": "Shows \"There was an error loading the page\". Same in three runs; Chromium shows the list."
     }
   ],
   "summary": {
-    "pass": 2,
-    "partial": 5,
-    "fail": 3,
+    "pass": 5,
+    "partial": 3,
+    "fail": 2,
     "total": 10
   },
   "wpt_subset": {
     "command": "cargo test --release wpt_subset",
-    "tests": 83,
-    "passing_recorded": 82,
-    "as_of": "2026-07-07"
+    "tests": 124,
+    "passing_recorded": 124,
+    "as_of": "2026-12-28"
   }
 }
