@@ -751,3 +751,14 @@ html[data-theme="winter"][data-page="foodie-terms"] {
     --sc-accent-3: #38bdf8;
     --sc-accent-ink: #20040b;
 }
+
+/* Brand mark in nav bars. Every theme is dark, so navs use the white cut of the
+   logo; the colour cut is for light surfaces (share image, touch icon). */
+.brand-mark {
+    width: auto;
+    height: 32px;
+    flex: none;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+a:has(> .brand-mark) { gap: 0; }

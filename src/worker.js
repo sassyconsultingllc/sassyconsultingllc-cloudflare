@@ -210,6 +210,8 @@ const LEGACY_REDIRECTS = new Map([
   ["/privacy-policy.html", "/privacy"],
   ["/browser-info", "/"],
   ["/browser-info.html", "/"],
+  // Previous browser logo, still hotlinked by old social posts and share caches.
+  ["/sassy-browser-logo.jpg", "/brand/og-sassy-browser.png"],
 ]);
 
 // Server-side conversion funnel (Cloudflare Analytics Engine).
