@@ -120,8 +120,10 @@
         { "name": "IndexedDB", "status": "partial", "detail": "In-memory open/createObjectStore/createIndex/put/get/getAll/getAllKeys/clear + index.get + store openCursor/continue (forward primary-key order); no key ranges or disk persistence.", "meta": "indexeddb" },
         { "name": "Dedicated Worker", "status": "partial", "detail": "Same-thread host: new Worker(url), postMessage/onmessage/terminate for data: and http(s) scripts. No importScripts, transferables, SharedWorker, or ServiceWorker.", "meta": "worker" },
         { "name": "Canvas 2D", "status": "partial", "detail": "Live + DomBridge getContext('2d') share pixmap rasterizer with fillRect/clearRect/path/text plus translate/scale/resetTransform; rotate/clip/gradients still stubbed.", "meta": "canvas2d" },
-        { "name": "video / WebGL / WebRTC / ServiceWorker", "status": "planned", "detail": "Not implemented. Dedicated Worker (same-thread) is separate and partial.", "meta": "media-web" },
-        { "name": "WebAssembly runtime", "status": "planned", "detail": "Isolated wasm runtime for in-page code.", "meta": "wasm" }
+        { "name": "Video and audio in pages", "status": "partial", "detail": "Play bar, seeking, captions (WebVTT), full screen. Needs ffmpeg installed. No copy-protected streams.", "meta": "media-web" },
+        { "name": "WebGL", "status": "partial", "detail": "WebGL 1 and 2 contexts. Not every extension; speed not measured.", "meta": "webgl" },
+        { "name": "WebRTC / ServiceWorker", "status": "planned", "detail": "Not implemented.", "meta": "webrtc" },
+        { "name": "WebAssembly runtime", "status": "partial", "detail": "Runs in an interpreter (wasmi), without machine code, so heavy modules are slow.", "meta": "wasm" }
       ]
     },
     {
