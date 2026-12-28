@@ -15,7 +15,7 @@
          Version numbers in [data-sb-*] markup and the JSON-LD are stamped server-side from the
          live R2 uploads (src/browser-release.js); the values below are last-known fallbacks. -->
     <title>Sassy Browser — Private Browser That Opens 200+ File Types</title>
-    <meta name="description" content="A private browser with no Google inside that opens 200+ file types: PDFs, photos, Word docs, 3D models. Ad blocker built in. Free for Windows and Linux.">
+    <meta data-sb-os name="description" content="A private browser with no Google inside that opens 200+ file types: PDFs, photos, Word docs, 3D models. Ad blocker built in. Free for Windows and Linux.">
     <link rel="canonical" href="https://sassyconsultingllc.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="Sassy Consulting LLC">
@@ -29,7 +29,7 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://sassyconsultingllc.com/">
     <meta property="og:title" content="Sassy Browser — Private Browser That Opens 200+ File Types">
-    <meta property="og:description" content="No Google inside, ads blocked out of the box, and PDFs, photos, Word docs, spreadsheets and 3D models open right in the browser. Free early test builds for Windows and Linux.">
+    <meta data-sb-os property="og:description" content="No Google inside, ads blocked out of the box, and PDFs, photos, Word docs, spreadsheets and 3D models open right in the browser. Free early test builds for Windows and Linux.">
     <meta property="og:image" content="https://sassyconsultingllc.com/sassy-browser-logo.jpg">
     <meta property="og:image:secure_url" content="https://sassyconsultingllc.com/sassy-browser-logo.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -39,7 +39,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sassy Browser — Private Browser That Opens 200+ File Types">
-    <meta name="twitter:description" content="No Google inside, ads blocked out of the box, and 200+ file types open right in the browser. Free early test builds for Windows and Linux.">
+    <meta data-sb-os name="twitter:description" content="No Google inside, ads blocked out of the box, and 200+ file types open right in the browser. Free early test builds for Windows and Linux.">
     <meta name="twitter:image" content="https://sassyconsultingllc.com/sassy-browser-logo.jpg">
     <meta name="twitter:image:alt" content="Sassy Browser logo">
 
@@ -87,10 +87,10 @@
                 "applicationCategory": "BrowserApplication",
                 "applicationSubCategory": "Web browser and universal file viewer",
                 "operatingSystem": "Windows 10, Windows 11, Linux",
-                "softwareVersion": "0.16.2",
-                "fileSize": "94MB (Windows), 44MB (Linux)",
-                "dateModified": "2026-11-17",
-                "softwareRequirements": "Windows 10 or 11 (64-bit); or Linux x86_64 with glibc 2.43+, fontconfig, ALSA and libxkbcommon-x11",
+                "softwareVersion": "0.16.3",
+                "fileSize": "115MB (Windows), 57MB (Linux)",
+                "dateModified": "2026-12-22",
+                "softwareRequirements": "Windows 10 or 11 (64-bit); or Linux x86_64 with glibc 2.35+, fontconfig, ALSA and libxkbcommon-x11",
                 "downloadUrl": [
                     "https://sassycreates.sassyconsultingllc.com/sassy-browser.exe",
                     "https://sassycreates.sassyconsultingllc.com/sassy-browser-linux-x86_64.tar.gz"
@@ -298,6 +298,7 @@
 .sd code { overflow-wrap: anywhere; }
         .divider { border: none; border-top: 1px solid var(--sc-border); margin: 0; }
         #download { scroll-margin-top: 80px; }
+        [hidden] { display: none !important; }
         .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1.15rem; margin: 2rem 0; }
         .dl-card { background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: var(--sc-radius-card, 12px); padding: 1.75rem; text-align: center; transition: all 0.25s; }
         .dl-card:hover { border-color: var(--sc-border-2); transform: translateY(-2px); }
@@ -305,11 +306,17 @@
         .dl-card .dl-os { font-size: 2rem; margin-bottom: 0.75rem; }
         .dl-card h4 { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.35rem; }
         .dl-card p { font-size: 0.82rem; color: var(--sc-text-2); margin-bottom: 1.25rem; }
-        .dl-card a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: var(--sc-radius-btn, 8px); font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+        .dl-card a { display: inline-block; padding: 10px 20px; border-radius: var(--sc-radius-btn, 8px); font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
         .dl-card.main-dl a { background: var(--sc-accent); color: var(--sc-accent-ink); }
         .dl-card.main-dl a:hover { background: var(--sc-accent-2); }
         .dl-card:not(.main-dl) a { background: var(--sc-bg-3); color: var(--sc-text); border: 1px solid var(--sc-border-2); }
         .dl-card:not(.main-dl) a:hover { background: var(--sc-surface-2); }
+        .dl-card a + a { margin-top: 0.6rem; }
+        .dl-card .dl-note { margin: 0.7rem 0 0; font-size: 0.82rem; }
+        .dl-card li { text-align: left; font-size: 0.88rem; color: var(--sc-text-2); }
+        .dl-card li a { display: inline; padding: 0; border: 0 !important; border-radius: 0; font-size: inherit; background: none !important; color: var(--sc-accent) !important; text-decoration: underline; }
+        .dl-card code { overflow-wrap: anywhere; }
+        .dl-card summary { cursor: pointer; }
         @media (max-width: 900px) { .audience-grid { grid-template-columns: repeat(2, 1fr); } .stat-bar { flex-direction: column; } .stat-item { border-right: none !important; border-bottom: 1px solid var(--sc-border); } .stat-item:last-child { border-bottom: none; } }
         @media (max-width: 700px) { .nav-links { display: none; } .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 62px; left: 0; right: 0; background: var(--sc-bg); border-bottom: 1px solid var(--sc-border); padding: 1.25rem var(--sc-gutter, 2rem); gap: 1rem; } .hamburger { display: block; } .audience-grid { grid-template-columns: 1fr; } .savings-table th:nth-child(2), .savings-table td:nth-child(2) { display: none; } .web3-panel { padding: 2rem; } .rust-block { padding: 2.5rem; } .story-block { padding-left: 1.25rem; } footer { flex-direction: column; text-align: center; } }
         @media (min-width: 701px) { .nav-links { display: flex !important; } }
@@ -334,7 +341,7 @@
             <a href="#security">Security</a>
             <a href="/research/sassy-browser-engine-audit-2026">Engine Audit</a>
             <a href="/coming-soon">Build status</a>
-            <a href="#download" class="nav-dl">Dev builds</a>
+            <a href="#download" class="nav-dl">Download</a>
         </div>
         <button class="hamburger" data-action="toggle-class" data-target="nav-links" data-class="open" aria-controls="nav-links" aria-expanded="false" aria-label="Menu">☰</button>
     </div>
@@ -360,18 +367,21 @@
         </p>
         <div class="hero-actions">
             <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser.exe" data-sb-href="windows" class="btn btn-green btn-lg">
-                <span>Download for Windows — v<span data-sb-version="windows">0.16.2</span></span>
+                <span>Download for Windows — v<span data-sb-version="windows">0.16.3</span></span>
+            </a>
+            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-macos-universal.dmg" data-sb-href="macos" data-sb-if="macos" hidden class="btn btn-green btn-lg">
+                <span>Download for Mac — v<span data-sb-version="macos">0.17.0</span></span>
             </a>
             <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-linux-x86_64.tar.gz" data-sb-href="linux" class="btn btn-green btn-lg">
-                <span>Download for Linux — v<span data-sb-version="linux">0.16.1</span></span>
+                <span>Download for Linux — v<span data-sb-version="linux">0.16.3</span></span>
             </a>
             <a href="/coming-soon" class="btn btn-outline btn-lg">See the honest build status</a>
         </div>
-        <p class="hero-sub" style="margin-top:1rem;font-size:0.9rem;color:var(--sc-text-2);">Heads up: these are <strong>early test versions</strong> (Windows ~<span data-sb-size="windows">94</span>&nbsp;MB, Linux ~<span data-sb-size="linux">44</span>&nbsp;MB). They aren&rsquo;t digitally signed yet, so Windows will show a &ldquo;Windows protected your PC&rdquo; warning &mdash; click <em>More info</em>, then <em>Run anyway</em>. They also won&rsquo;t update themselves yet. Want to be sure your download wasn&rsquo;t tampered with? Compare it against our <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-SHA256SUMS.txt" style="color:var(--sc-accent);">published fingerprints (SHA-256)</a>. Exactly what works and what doesn&rsquo;t yet is on the <a href="/coming-soon" style="color:var(--sc-accent);">build status page</a>.</p>
+        <p class="hero-sub" style="margin-top:1rem;font-size:0.9rem;color:var(--sc-text-2);">Heads up: these are <strong>early test versions</strong>. They aren&rsquo;t digitally signed yet, so your computer will warn you the first time &mdash; <a href="#download" style="color:var(--sc-accent);">here is what to click</a>, with installers and fingerprints to check your download. They also won&rsquo;t update themselves yet. Exactly what works and what doesn&rsquo;t yet is on the <a href="/coming-soon" style="color:var(--sc-accent);">build status page</a>.</p>
         <div class="stat-bar">
-            <div class="stat-item"><div class="stat-val">328,188</div><div class="stat-lbl">Lines of Rust</div></div>
-            <div class="stat-item"><div class="stat-val">297</div><div class="stat-lbl">Code files</div></div>
-            <div class="stat-item"><div class="stat-val" data-sb-version="latest">0.16.2</div><div class="stat-lbl">Version</div></div>
+            <div class="stat-item"><div class="stat-val">364,263</div><div class="stat-lbl">Lines of Rust</div></div>
+            <div class="stat-item"><div class="stat-val">468</div><div class="stat-lbl">Code files</div></div>
+            <div class="stat-item"><div class="stat-val" data-sb-version="latest">0.16.3</div><div class="stat-lbl">Version</div></div>
             <div class="stat-item"><div class="stat-val">Early</div><div class="stat-lbl">Test version</div></div>
         </div>
     </div>
@@ -769,14 +779,14 @@
         <div class="sec-card"><h4>🦀 Whole families of bugs ruled out</h4><p>About 70% of serious browser security holes come from one kind of mistake: a program mishandling its own memory. Rust, the language Sassy Browser is written in, won&rsquo;t let that mistake happen in the first place.</p></div>
         <div class="sec-card"><h4>🔲 Websites have to ask <span style="font-size:0.7em;opacity:0.7">(more coming)</span></h4><p>A website can&rsquo;t read your clipboard, start a download or open pop-ups unless you trust it. Fully separating each tab from the others, so one bad page can&rsquo;t touch the rest, is planned but not finished &mdash; and we won&rsquo;t say it&rsquo;s done until it is.</p></div>
         <div class="sec-card"><h4>🚫 Zero Google Dependencies</h4><p>Not one line of Google&rsquo;s browser code, and no Google services quietly running in the background. Nothing about your browsing is sent anywhere &mdash; it lives only on your computer.</p></div>
-        <div class="sec-card"><h4>🛡️ Hard to recognize</h4><p>Advertisers can identify your computer by the tiny quirks in how it draws graphics, plays sound and lists fonts &mdash; a &ldquo;fingerprint.&rdquo; Sassy Browser scrambles or hides those quirks, so they can&rsquo;t follow you around the web.</p></div>
+        <div class="sec-card"><h4>🛡️ Hard to recognize</h4><p>Advertisers can recognize a computer by tiny quirks, such as how it draws graphics or plays sound &mdash; a &ldquo;fingerprint.&rdquo; Sassy Browser blurs the drawing quirks differently for every site and gives out nothing about sound, sensors or battery, so following you around gets much harder.</p></div>
         <div class="sec-card"><h4>🔐 Your passwords stay home</h4><p>Saved passwords are locked with modern encryption (ChaCha20-Poly1305 and Argon2id) and never leave your computer. We can&rsquo;t lose them in a data breach, because we never have them.</p></div>
         <div class="sec-card"><h4>📊 See everything it does</h4><p>A live monitor shows every connection the browser makes, which trackers it blocked, and how much data went where. Nothing hidden.</p></div>
         <div class="sec-card"><h4>🕵️ Feeds trackers junk</h4><p>If a tracker slips past the blocker, Sassy Browser hands it fake information about what you do. It still collects data &mdash; it&rsquo;s just useless.</p></div>
         <div class="sec-card"><h4>📜 Scripts stay in their box</h4><p>Website-tweaking scripts run walled off inside the browser. They can&rsquo;t reach your files or the rest of your computer.</p></div>
     </div>
     <div class="rust-block">
-        <div class="rust-big">328,188</div>
+        <div class="rust-big">364,263</div>
         <div class="rust-lbl">Lines of pure Rust. Zero C/C++ in the core.</div>
         <p>297 code files covering everything from the file viewers to the security, networking and AI features. No stutters while it cleans up after itself, no slowly creeping memory use. This is what it looks like when a security professional builds a browser from scratch.</p>
         <div class="rust-badge">🦀 Built in Rust</div>
@@ -808,68 +818,72 @@
 
 <hr class="divider">
 
-<!-- DOWNLOAD (dev build on R2; signed stable still gated) -->
+<!-- DOWNLOAD (early builds on R2; signed stable still gated) -->
 <div class="wrap" id="download">
     <div class="section-eyebrow">Get started</div>
-    <h2 class="sh">Windows and Linux dev builds available</h2>
-    <p class="sd">Download the latest test builds: Windows v<span data-sb-version="windows">0.16.2</span> (~<span data-sb-size="windows">94</span>&nbsp;MB) or Linux v<span data-sb-version="linux">0.16.1</span> (~<span data-sb-size="linux">44</span>&nbsp;MB). These are <strong>early test versions</strong>: they aren&rsquo;t digitally signed yet, so Windows will warn you before running it (click <em>More info</em> &rarr; <em>Run anyway</em>), and they won&rsquo;t update themselves yet. You can check your download against our <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-SHA256SUMS.txt">published fingerprints (SHA-256)</a>.</p>
-
-    <div class="dl-card" style="margin-bottom:1.5rem;">
-        <h4>New in v0.16.2 and v0.16.3</h4>
-        <ul style="margin:0.5rem 0 0 1.1rem; line-height:1.7;">
-            <li><strong>Sturdier JavaScript for modern web apps.</strong> Scripts can now nest calls about 2,000 deep instead of about 60, and running out throws a normal catchable <code>RangeError</code>. Sorting, <code>Map</code>/<code>Set</code>, strings, regex groups, error types and property rules all follow the language spec more closely.</li>
-            <li><strong>Real keyboard focus.</strong> <code>element.focus()</code>, <code>blur()</code> and <code>document.activeElement</code> work on live pages, with focus events.</li>
-            <li><strong>Cookies set by a page follow the same rules as the server&rsquo;s.</strong> A script can&rsquo;t plant a cookie for another site, can&rsquo;t set <code>HttpOnly</code>, and can&rsquo;t set a <code>Secure</code> cookie from an insecure page.</li>
-            <li><strong>CSS grid crash fixed.</strong> A grid line name before any track no longer crashes the page.</li>
-        </ul>
-    </div>
-
-    <div class="dl-card" style="margin-bottom:1.5rem;">
-        <h4>Included since v0.16.1</h4>
-        <ul style="margin:0.5rem 0 0 1.1rem; line-height:1.7;">
-            <li><strong>PhotoCraft Engine & Layered PSD/PSB Support.</strong> Integrated PhotoCraft engine crates (<code>photocraft-engine/-io/-compose/-doc</code>) for full layered Photoshop document viewing, editing, and saving, plus a scientific ImageJ stack (16 auto-threshold algorithms, FFT, watershed segmentation, colocalization).</li>
-            <li><strong>Array Callback Reentrancy Hardening.</strong> Reentrancy protection for JavaScript array operations (<code>map</code>, <code>filter</code>, <code>forEach</code>, <code>find</code>) ensuring concurrent array mutation during callback execution cannot trigger panics or corrupt state.</li>
-            <li><strong>Multi-Page PDF & XPS Printing Integration.</strong> Seamless document page counting and native XPS spooling integration across Windows and Linux.</li>
-            <li><strong>100% Clean Compiler Gate.</strong> Zero compiler warnings, zero errors on <code>cargo check --release</code> across 322,386 compiled physical lines of pure Rust with 3,099 unit tests passing.</li>
-        </ul>
-    </div>
-
-    <div class="dl-card" style="margin-bottom:1.5rem;">
-        <h4>Included since v0.16.0</h4>
-        <ul style="margin:0.5rem 0 0 1.1rem; line-height:1.7;">
-            <li><strong>Network (SMB) storage in the file explorer.</strong> Add a share as <code>\\server\share</code> or <code>smb://server/share</code>, connect with a username and password or as guest, and browse it like any local folder. <em>Browse…</em> lists a server's shares, and typing an SMB address in the explorer's path bar connects too. Shares the system already mounted show up automatically.</li>
-            <li><strong>Passwords stay off disk in plain text.</strong> They are never passed on a command line, and "Remember password" keeps them encrypted at rest &mdash; never in the settings file.</li>
-            <li><strong>Native on each OS.</strong> Windows uses its own SMB client (the same session <code>net use</code> creates); Linux uses GVfs, so no root and no <code>mount.cifs</code> setup is needed.</li>
-            <li><strong>Linux dev build.</strong> A prebuilt x86_64 tarball for glibc 2.43+ distros (Ubuntu 26.04+). Needs fontconfig, ALSA and libxkbcommon-x11, which desktop installs already have; SMB needs <code>gvfs-backends</code>.</li>
-        </ul>
-    </div>
+    <h2 class="sh">Early test versions for <span data-sb-os>Windows and Linux</span></h2>
+    <p class="sd">Free, for any number of your devices. They aren&rsquo;t digitally signed yet, so your computer will warn you the first time (see below), and they won&rsquo;t update themselves yet. By installing or running the browser you accept its <a href="/browser-eula">End User License Agreement</a>.</p>
 
     <div class="dl-grid">
         <div class="dl-card main-dl">
             <div class="dl-os">🪟</div>
-            <h4>Windows (dev)</h4>
-            <p>v<span data-sb-version="windows">0.16.2</span> early test version (~<span data-sb-size="windows">94</span>&nbsp;MB). Windows 10 or 11, 64-bit.</p>
-            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser.exe" data-sb-href="windows">Download dev build</a>
+            <h4>Windows</h4>
+            <p>v<span data-sb-version="windows">0.16.3</span> for Windows 10 or 11, 64-bit.</p>
+            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-setup.exe" data-sb-href="windows_installer" data-sb-if="windows_installer" hidden>Download installer (<span data-sb-size="windows_installer">41</span>&nbsp;MB)</a>
+            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser.exe" data-sb-href="windows">Download program (<span data-sb-size="windows">115</span>&nbsp;MB)</a>
+            <p class="dl-note" data-sb-if="windows_installer" hidden>The installer adds a Start menu entry and needs no administrator. The program runs from any folder.</p>
         </div>
-        <div class="dl-card">
-            <div class="dl-os">🐧</div>
-            <h4>Linux (dev)</h4>
-            <p>v<span data-sb-version="linux">0.16.1</span> early test version (~<span data-sb-size="linux">44</span>&nbsp;MB) for Ubuntu 22.04+, Debian 12+, Fedora 36+ and similar. Unpack and run <code>./sassy-browser</code>.</p>
-            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-linux-x86_64.tar.gz" data-sb-href="linux">Download dev build</a>
-        </div>
-        <div class="dl-card">
+        <div class="dl-card" data-sb-if="macos" hidden>
             <div class="dl-os">🍎</div>
             <h4>macOS</h4>
-            <p>Planned, after Linux packaging settles.</p>
+            <p>v<span data-sb-version="macos">0.17.0</span> for macOS 11 or later, Intel and Apple Silicon.</p>
+            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-macos-universal.dmg" data-sb-href="macos">Download disk image (<span data-sb-size="macos">90</span>&nbsp;MB)</a>
+            <p class="dl-note">Open it and drag Sassy Browser to Applications.</p>
+        </div>
+        <div class="dl-card" data-sb-unless="macos">
+            <div class="dl-os">🍎</div>
+            <h4>macOS</h4>
+            <p>The build for Intel and Apple Silicon is being prepared. The download appears here when it is ready.</p>
             <a href="/coming-soon">View build status</a>
         </div>
         <div class="dl-card">
-            <div class="dl-os">📦</div>
-            <h4>Source Code</h4>
-            <p>328,188 lines of code across 297 files. Private for now.</p>
-            <a href="/coming-soon">See build status &amp; metrics</a>
+            <div class="dl-os">🐧</div>
+            <h4>Linux</h4>
+            <p>v<span data-sb-version="linux">0.16.3</span> for Ubuntu 22.04+, Debian 12+, Fedora 36+ and similar, 64-bit.</p>
+            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-linux-amd64.deb" data-sb-href="linux_deb" data-sb-if="linux_deb" hidden>Download .deb (<span data-sb-size="linux_deb">43</span>&nbsp;MB)</a>
+            <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-linux-x86_64.tar.gz" data-sb-href="linux">Download archive (<span data-sb-size="linux">57</span>&nbsp;MB)</a>
+            <p class="dl-note">Archive: unpack and run <code>./sassy-browser</code>.</p>
         </div>
     </div>
+
+    <div class="dl-card" style="margin-top:1.5rem;">
+        <h4>The first start</h4>
+        <ul style="margin:0.5rem 0 0 1.1rem; line-height:1.7;">
+            <li><strong>Windows</strong> shows &ldquo;Windows protected your PC&rdquo;. Click <em>More info</em>, then <em>Run anyway</em>.</li>
+            <li data-sb-if="macos" hidden><strong>macOS</strong> says it can&rsquo;t check the app. Close that message, open <em>System Settings &rarr; Privacy &amp; Security</em>, scroll to <em>Security</em> and click <em>Open Anyway</em>. The button is there for about an hour after you tried to open the app.</li>
+            <li><strong>Check your download</strong> against our <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-SHA256SUMS.txt">published fingerprints (SHA-256)</a>: <code>certutil -hashfile sassy-browser.exe SHA256</code> on Windows, <code data-sb-if="macos" hidden>shasum -a 256 sassy-browser-macos-universal.dmg</code><span data-sb-if="macos" hidden> on a Mac, </span><code>sha256sum sassy-browser-linux-x86_64.tar.gz</code> on Linux.</li>
+        </ul>
+    </div>
+
+    <div class="dl-card" style="margin-top:1.5rem;">
+        <h4>New in v0.17.0</h4>
+        <ul style="margin:0.5rem 0 0 1.1rem; line-height:1.7;">
+            <li><strong>Please update from 0.16.3 or earlier.</strong> In those versions a saved web page could read files on your computer. Until you have updated, don&rsquo;t open HTML files that came from somebody else.</li>
+            <li><strong>Pages look and behave much more like they do in Chrome.</strong> Layout, styles and scripts were compared with Chromium on thousands of generated pages, and about 45 popular web libraries were run and fixed.</li>
+            <li><strong>Your data is locked away better.</strong> The password vault no longer keeps its key in a readable file, and history, cookies and what sites store are encrypted on disk. If someone could have copied your profile folder, change the passwords that matter.</li>
+            <li><strong>More works out of the box.</strong> Bookmark folders, find in page, zoom, full screen, drag and drop, animated pictures, developer tools (F12), and your tabs come back after a crash.</li>
+            <li><strong>Agreement in plain sight.</strong> The license agreement now comes with every package and is in the browser under Settings, About.</li>
+        </ul>
+    </div>
+
+    <details class="dl-card" style="margin-top:1.5rem;">
+        <summary><strong>Earlier versions: what 0.16.0 to 0.16.3 brought</strong></summary>
+        <ul style="margin:0.75rem 0 0 1.1rem; line-height:1.7;">
+            <li><strong>0.16.2 and 0.16.3:</strong> deeper script calls with a catchable error at the limit, keyboard focus on live pages, cookies set by a page follow the server&rsquo;s rules, and a CSS grid crash fixed.</li>
+            <li><strong>0.16.1:</strong> layered Photoshop files (PSD and PSB) through the PhotoCraft engine, scientific image tools, printing of PDFs with several pages.</li>
+            <li><strong>0.16.0:</strong> network (SMB) storage in the file explorer, with passwords encrypted and never on a command line, and the first Linux build.</li>
+        </ul>
+    </details>
 </div>
 
 <!-- DONATE: kept, but after the product instead of in front of it (no auto-scroll) -->
@@ -885,9 +899,10 @@
 <!-- FINAL CTA -->
 <section class="final-cta">
     <h2>A browser built from scratch<br><span style="color:var(--sc-accent);">and honest about how far along it is</span>.</h2>
-    <p class="sub">No Google code, no Google tracking. Early test versions for Windows and Linux are out now; the finished release is still to come.</p>
+    <p class="sub">No Google code, no Google tracking. Early test versions for <span data-sb-os>Windows and Linux</span> are out now; the finished release is still to come.</p>
     <div class="cta-row">
         <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser.exe" data-sb-href="windows" class="btn btn-green btn-lg">Download for Windows</a>
+        <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-macos-universal.dmg" data-sb-href="macos" data-sb-if="macos" hidden class="btn btn-green btn-lg">Download for Mac</a>
         <a href="https://sassycreates.sassyconsultingllc.com/sassy-browser-linux-x86_64.tar.gz" data-sb-href="linux" class="btn btn-green btn-lg">Download for Linux</a>
         <a href="/coming-soon" class="btn btn-outline btn-lg">Build status</a>
     </div>
@@ -905,7 +920,8 @@
         <a href="/coming-soon">Build status</a>
         <a href="/research/sassy-browser-engine-audit-2026">Engine Audit</a>
         <a href="/research/">Research &amp; Devlog</a>
-        <a href="/privacy">Privacy Policy</a>
+        <a href="/privacy/sassy-browser/">Privacy Policy</a>
+        <a href="/browser-eula">License agreement</a>
         <a href="/terms">Terms</a>
         <a href="/donate" target="_blank" rel="noopener">Donate</a>
         <a href="mailto:shane@sassyconsultingllc.com">Contact</a>

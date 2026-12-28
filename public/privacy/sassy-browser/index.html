@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+   Copyright (c) 2026 Shane Smith / Sassy Consulting LLC. All rights reserved.
+   Proprietary source. This notice is Copyright Management Information (17 U.S.C. 1202); removal or alteration prohibited.
+   CodeMark: SCLLC1-public-SGBVUADHFXYK
+   The text is PRIVACY.md of the browser. Change it there first, then here.
+-->
+<html lang="en" data-page="privacy-sassybrowser">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/theme/seasonal.js"></script>
+<link rel="stylesheet" href="/theme/tokens.css">
+<title>Sassy Browser Privacy Policy | Sassy Consulting LLC</title>
+<meta name="description" content="What Sassy Browser keeps on your computer, what it sends and to whom, and what Sassy Consulting LLC receives: no telemetry, no account, no identifiers.">
+<link rel="canonical" href="https://sassyconsultingllc.com/privacy/sassy-browser/">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sc-font-sans);background:var(--sc-bg);color:var(--sc-text);line-height:1.7;-webkit-font-smoothing:antialiased;padding:2rem var(--sc-gutter, 1.25rem) 4rem}
+a{color:var(--sc-accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-family:var(--sc-font-display);font-weight:400;font-size:clamp(2rem,5vw,2.8rem);margin:1.5rem 0 0.4rem}
+.updated{color:var(--sc-text-3);font-size:0.85rem;margin-bottom:2rem}
+h2{font-size:1.15rem;margin:2rem 0 0.6rem}
+p,ul{color:var(--sc-text-2);margin-bottom:1rem;font-size:0.97rem}
+ul{padding-left:1.3rem}
+li{margin-bottom:0.4rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:0.92rem}
+th,td{border:1px solid var(--sc-border);padding:0.55rem 0.8rem;text-align:left;color:var(--sc-text-2)}
+th{color:var(--sc-text);background:var(--sc-bg-3)}
+code{overflow-wrap:anywhere;font-size:.92em}
+.tbl{overflow-x:auto}
+.tbl table{min-width:560px}
+h1{line-height:1.15}
+h2{scroll-margin-top:1rem}
+.muted{color:var(--sc-text-3);font-size:0.88rem}
+footer{max-width:760px;margin:3.5rem auto 0;border-top:1px solid var(--sc-border);padding-top:1.5rem;text-align:center;color:var(--sc-text-3);font-size:0.85rem}
+footer a{color:var(--sc-text-2)}
+</style>
+<link rel="stylesheet" href="/theme/fall.css">
+    <link rel="stylesheet" href="/theme/winter.css">
+</head>
+<body>
+<main class="wrap">
+  <a href="/">&larr; Back to Sassy Browser</a>
+  <h1>Sassy Browser Privacy Policy</h1>
+  <p class="updated">Effective: 2026-04-24 &nbsp;&bull;&nbsp; Last updated: 2026-12-27</p>
+
+<p>This is the privacy policy for Sassy Browser. It explains what the browser stores on your computer, what it sends over the network, and what we — Sassy Consulting LLC — receive when you use it. We’ve kept it short on purpose. Read it end-to-end. Everything described below is the only behaviour the browser performs by design; there are no “we may also” clauses hiding the real story.</p>
+
+<h2 id="summary">Summary</h2>
+<p>Sassy Browser is a desktop application. It runs on your computer, stores your browsing data on your computer, and does not send any browsing activity, telemetry, analytics, crash reports, or identifiers back to us. The only connection it makes to us is a daily, unauthenticated check for software updates, which you can turn off. Without being asked it also fetches the public filter lists of its ad and tracker blocker; see below.</p>
+<p>We don’t operate accounts. We don’t assign you an ID. We don’t use cookies, pixels, fingerprints, or analytics SDKs. We don’t sell, rent, or share user data, because we don’t collect it.</p>
+
+<h2 id="data-stored-on-your-computer">Data stored on your computer</h2>
+<p>The browser keeps the following on your local filesystem. None of it leaves your computer unless you take an action that sends it — for example, by submitting a form on a website you’ve navigated to.</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Examples</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Browsing state</td>
+<td>History, open tabs, zoom per site, places in books, unsaved work: encrypted. Bookmarks and the list of downloads: readable</td>
+<td>Per-OS data directory (listed in the installation guide that comes with the browser)</td>
+</tr>
+<tr class="even">
+<td>Site state</td>
+<td>Cookies, <code>localStorage</code> and IndexedDB: encrypted. <code>sessionStorage</code> and cached pages stay in memory</td>
+<td>Per-OS data and config directories</td>
+</tr>
+<tr class="odd">
+<td>Saved credentials</td>
+<td>Passwords in the vault, encrypted with XChaCha20-Poly1305 under a key made from your passphrase with Argon2id</td>
+<td>Per-OS data directory</td>
+</tr>
+<tr class="even">
+<td>Profile</td>
+<td>Name, a hash of the PIN, and the PIN encrypted with your recovery key. The recovery key itself is shown once and not kept</td>
+<td>Per-OS data directory</td>
+</tr>
+<tr class="odd">
+<td>Family profiles</td>
+<td>Names, rules, time used and requests of the children you set up</td>
+<td>Per-OS data directory</td>
+</tr>
+<tr class="even">
+<td>Configuration</td>
+<td>Settings, identity preset; AI-provider API keys, encrypted under your PIN or a secret of this installation</td>
+<td>Per-OS config directory</td>
+</tr>
+<tr class="odd">
+<td>MCP access</td>
+<td>A token for programs that drive the browser, and a log of what they did. Readable by your account only</td>
+<td>Per-OS config and data directories</td>
+</tr>
+<tr class="even">
+<td>Last crash</td>
+<td>What went wrong, for your own troubleshooting. It is not sent</td>
+<td>Per-OS data directory</td>
+</tr>
+</tbody>
+</table></div>
+<p>“Encrypted” without a PIN or passphrase means with a secret that this installation keeps in your account. That protects a stray copy of one file. It does not protect against a program that runs as you.</p>
+<p>These files belong to you. You can read, copy, modify, or delete any of them. Running <code>sassy-browser --reset</code> lists them and removes them in one step.</p>
+
+<h2 id="data-sent-to-sites-you-visit">Data sent to sites you visit</h2>
+<p>When you go to a website, Sassy Browser acts like a web browser and sends the requests required to load that site. By default it presents a Chrome 132 desktop User-Agent and matching client hints; you can change that in Settings. The browser doesn’t add any tracking headers, identifiers, or telemetry of its own to outbound requests.</p>
+<p>The browser also ships with built-in tracker and ad blockers, noise in what a page can read back from canvas and WebGL, and a TLS preset that orders its offer the way Chrome does. It has no audio, sensor or battery interface that a page could read. Which fonts you have can still be guessed from the width of text. These reduce, rather than enable, third-party data collection.</p>
+
+<h2 id="data-sent-to-sassy-consulting-llc">Data sent to Sassy Consulting LLC</h2>
+<p>The browser contacts exactly one service we operate, and it does so for one purpose: knowing whether a newer signed release exists.</p>
+<ul>
+<li><strong>Search for updates.</strong> Once a day the browser fetches the signed release manifest from <code>https://sassyconsultingllc.com/browser/dists/stable/manifest.json</code> along with a <code>.minisig</code> signature. The request body is empty. We don’t include an installation ID, a hardware ID, or any telemetry — there is no payload to include.</li>
+<li><strong>Load an update.</strong> If there is a newer signed release the browser tells you. Only when you say so does it download the installer from <code>https://sassyconsultingllc.com/browser/pool/...</code>, check it against the signed manifest and put it in your downloads folder. You install it yourself.</li>
+</ul>
+<p>The search has a switch in Settings, under System. It is <strong>on</strong> by default. Turning it off stops all contact with our infrastructure.</p>
+<p>What our infrastructure (Cloudflare R2 and Cloudflare Workers) records for these requests is the standard set of HTTPS access-log fields: source IP, HTTP method, path, response status, bytes served, and the User-Agent string from the update client. We don’t join those logs to any other dataset, don’t enrich them with third-party data, and don’t use them for advertising. They exist so we can debug, defend against abuse, and plan capacity.</p>
+
+<h2 id="data-sent-to-others">Data sent to others</h2>
+<p>One thing happens by itself:</p>
+<ul>
+<li><strong>Filter lists.</strong> The ad and tracker blocker fetches public filter lists from their maintainers (<code>easylist.to</code>, <code>secure.fanboy.co.nz</code> and <code>raw.githubusercontent.com</code>) at the first start and when they are more than four days old. The requests say nothing about you beyond what every request does: your IP address and that somebody wants the list.</li>
+</ul>
+<p>The rest happens only when you use it. Those services have their own privacy policies; this one doesn’t cover them.</p>
+<ul>
+<li><strong>Search.</strong> What you type in the address bar that is not an address goes to the search engine chosen in Settings, DuckDuckGo unless you change it. Nothing is sent while you type.</li>
+<li><strong>Leaked passwords.</strong> When you ask the vault to check for leaks, the first five characters of a hash of each password go to <code>api.pwnedpasswords.com</code>. The passwords, your names and the sites do not.</li>
+<li><strong>Molecules.</strong> A search for a molecule goes to PubChem, of the US National Library of Medicine.</li>
+<li><strong>Phone and other computers.</strong> Traffic goes over your own WireGuard, Headscale or Tailscale network, between your devices. We are not in the path. Tailscale, the company, sees which devices you have.</li>
+<li><strong>AI integrations.</strong> If you give the browser an API key for an AI provider (Anthropic, OpenAI, xAI, Google, Together, Hugging Face), what you ask goes to that provider with your key. We do not see it. Speech is turned into text on this computer.</li>
+<li><strong>MCP.</strong> Programs on this computer can drive the browser with the token above. The port is open to this computer only unless you set it otherwise, web pages cannot use it, and Settings turns it off.</li>
+</ul>
+
+<h2 id="children">Children</h2>
+<p>Sassy Browser is a general-purpose desktop application and is not directed to children under 13. We don’t knowingly collect data from anyone, including children.</p>
+
+<h2 id="security-of-locally-stored-data">Security of locally stored data</h2>
+<p>In short: the password vault and the AI keys are encrypted under a key made with Argon2id from your passphrase or PIN; history, cookies and what sites keep are encrypted with a secret of this installation; the folders are open to your account only; the renderer and the MCP filesystem surface are gated by a path sandbox. Operating-system file permissions protect these files from other accounts on the same machine. If you share a computer, use separate OS accounts.</p>
+<p>A vault is only as strong as its passphrase. The browser refuses short and obvious ones, but the choice of a good passphrase is on you.</p>
+
+<h2 id="changes">Changes</h2>
+<p>If this policy changes, the new version will be committed to the repository, the date at the top will move forward, and the change will appear in the project changelog. Material changes will be called out in the release notes for the version that ships them.</p>
+
+<h2 id="contact">Contact</h2>
+<ul>
+<li>Email: <a href="mailto:info@sassyconsultingllc.com">info@sassyconsultingllc.com</a></li>
+</ul>
+
+<h2 id="jurisdiction">Jurisdiction</h2>
+<p>Sassy Consulting LLC is organised in the United States. This policy is published in English. Use of the software is governed by the terms in <a href="/browser-eula">the End User License Agreement</a> and the source-code licence in <code>LICENSE</code>.</p>
+</main>
+<footer>
+  <span data-theme-toggle>&copy; 2026 Sassy Consulting LLC &bull; Veteran-Owned, Wisconsin-Made</span><br>
+  <a href="/">Sassy Browser</a> &nbsp;&bull;&nbsp; <a href="/browser-eula">Browser EULA</a> &nbsp;&bull;&nbsp; <a href="/privacy/sassy-browser/">Browser privacy</a> &nbsp;&bull;&nbsp; <a href="/terms">Terms</a> &nbsp;&bull;&nbsp; <a href="/privacy">Privacy</a>
+</footer>
+</body>
+</html>
