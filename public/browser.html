@@ -306,7 +306,7 @@
         .dl-card .dl-os { font-size: 2rem; margin-bottom: 0.75rem; }
         .dl-card h4 { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.35rem; }
         .dl-card p { font-size: 0.82rem; color: var(--sc-text-2); margin-bottom: 1.25rem; }
-        .dl-card a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: var(--sc-radius-btn, 8px); font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+        .dl-card a { display: inline-block; padding: 10px 20px; border-radius: var(--sc-radius-btn, 8px); font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
         .dl-card.main-dl a { background: var(--sc-accent); color: var(--sc-accent-ink); }
         .dl-card.main-dl a:hover { background: var(--sc-accent-2); }
         .dl-card:not(.main-dl) a { background: var(--sc-bg-3); color: var(--sc-text); border: 1px solid var(--sc-border-2); }
@@ -314,7 +314,7 @@
         .dl-card a + a { margin-top: 0.6rem; }
         .dl-card .dl-note { margin: 0.7rem 0 0; font-size: 0.82rem; }
         .dl-card li { text-align: left; font-size: 0.88rem; color: var(--sc-text-2); }
-        .dl-card li a { display: inline; padding: 0; border: 0; background: none !important; color: var(--sc-accent) !important; text-decoration: underline; }
+        .dl-card li a { display: inline; padding: 0; border: 0 !important; border-radius: 0; font-size: inherit; background: none !important; color: var(--sc-accent) !important; text-decoration: underline; }
         .dl-card code { overflow-wrap: anywhere; }
         .dl-card summary { cursor: pointer; }
         @media (max-width: 900px) { .audience-grid { grid-template-columns: repeat(2, 1fr); } .stat-bar { flex-direction: column; } .stat-item { border-right: none !important; border-bottom: 1px solid var(--sc-border); } .stat-item:last-child { border-bottom: none; } }
@@ -341,7 +341,7 @@
             <a href="#security">Security</a>
             <a href="/research/sassy-browser-engine-audit-2026">Engine Audit</a>
             <a href="/coming-soon">Build status</a>
-            <a href="#download" class="nav-dl">Dev builds</a>
+            <a href="#download" class="nav-dl">Download</a>
         </div>
         <button class="hamburger" data-action="toggle-class" data-target="nav-links" data-class="open" aria-controls="nav-links" aria-expanded="false" aria-label="Menu">☰</button>
     </div>
