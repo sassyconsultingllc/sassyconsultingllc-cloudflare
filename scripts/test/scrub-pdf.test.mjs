@@ -10,6 +10,8 @@
 // Run:  node scripts/test/scrub-pdf.test.mjs
 
 import { writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 // ── COPY of buildPdfFromText from src/worker.js ────────────────────────
 function buildPdfFromText(text, header) {
@@ -152,8 +154,9 @@ assert("contains Catalog object", t2Str.includes("/Type /Catalog"));
 assert("contains Pages object", t2Str.includes("/Type /Pages"));
 assert("contains Courier font", t2Str.includes("/BaseFont /Courier"));
 assert("at least 1 page object", (t2Str.match(/\/Type \/Page \//g) || []).length >= 1);
-writeFileSync("V:/Projects/sassyconsultingllc-cloudflare/scripts/test/scrub-fixture.pdf", t2.bytes);
-console.log("  wrote scripts/test/scrub-fixture.pdf (" + t2.bytes.length + " bytes) — open this in any PDF reader to eyeball");
+const fixture = join(tmpdir(), "scrub-fixture.pdf");
+writeFileSync(fixture, t2.bytes);
+console.log("  wrote " + fixture + " (" + t2.bytes.length + " bytes) — open this in any PDF reader to eyeball");
 
 console.log("\nT3: long input → multi-page + line wrap");
 const big = Array.from({length: 3000}, (_, i) => "line " + i + " - " + "x".repeat(120)).join("\n");
