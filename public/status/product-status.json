@@ -10,7 +10,7 @@
     "signed_manifest_url": "https://sassyconsultingllc.com/browser/dists/stable/manifest.json",
     "signed_manifest_status": "404",
     "cta_policy": "dev_build",
-    "cta_label": "Download test versions (Windows, Linux; macOS when its build is up)",
+    "cta_label": "Download test versions (Windows, Linux; macOS not tested yet)",
     "cta_href": "https://sassyconsultingllc.com/#download",
     "dev_build": {
       "available": true,
@@ -69,17 +69,17 @@
       "glibc_min": "2.35"
     },
     "macos_dev_build": {
-      "available": false,
+      "available": true,
       "label": "macOS test version (Intel and Apple Silicon)",
       "href": "https://sassycreates.sassyconsultingllc.com/sassy-browser-macos-universal.dmg",
       "filename": "sassy-browser-macos-universal.dmg",
-      "approx_size_mb": null,
-      "version": null,
-      "build_sha": null,
+      "approx_size_mb": 100.03,
+      "version": "0.17.0",
+      "build_sha": "bfd01642",
       "channel": "dev",
       "signed": false,
-      "sha256": null,
-      "notes": "Not built yet. The website offers it as soon as it is uploaded."
+      "sha256": "b151a0e6c89218fa66dac36cb69fa8077eae0476e613c1902ed2818c3d2286c5",
+      "notes": "Cross-built on Linux, signed ad hoc, macOS 11 or later. Never started on a Mac."
     }
   },
   "metrics": {
@@ -172,7 +172,7 @@
       "items": [
         { "name": "Windows x64 release build", "status": "done", "detail": "v0.17.0 program (115 MB) and installer (41 MB), cross-built and tried under Wine. Unsigned.", "meta": "windows" },
         { "name": "Linux x86_64 release build", "status": "done", "detail": "v0.17.0 archive (57 MB) and .deb (43 MB), glibc 2.35+. RPM and Flatpak are not published.", "meta": "linux" },
-        { "name": "macOS", "status": "partial", "detail": "The code compiles for Apple Silicon and Intel, and the disk image build is ready. It has not run on a Mac yet.", "meta": "macos" },
+        { "name": "macOS", "status": "partial", "detail": "v0.17.0 disk image (100 MB) for Apple Silicon and Intel, cross-built on Linux. It has not run on a Mac yet. Unsigned.", "meta": "macos" },
         { "name": "Public signed update channel", "status": "planned", "detail": "Client + Worker code exist; stable manifest currently 404. Do not claim downloads.", "meta": "update" },
         { "name": "Authenticode-signed public installer", "status": "planned", "detail": "SignPath path documented; public installer gated on manifest publish.", "meta": "sign" }
       ]
