@@ -24,7 +24,7 @@
         set('stat-lines', fmt(m.loc_rust_src));
         set('stat-files', fmt(m.source_files_rs));
         set('stat-tests', fmt(m.test_attributes));
-        set('stat-wpt', (m.wpt_subset_passing_recorded || 125) + '/' + (m.wpt_subset_tests || 125));
+        set('stat-wpt', (m.wpt_subset_passing_recorded || 124) + '/' + (m.wpt_subset_tests || 124));
         set('stat-warnings', String(m.compiler_warnings_release != null ? m.compiler_warnings_release : 0));
         const dl = status.download || {};
         const dev = dl.dev_build || {};
