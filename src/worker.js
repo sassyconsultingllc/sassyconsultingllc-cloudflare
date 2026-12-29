@@ -330,7 +330,7 @@ export default {
       // Public, non-sensitive, and cheap: safe to cache briefly at the edge so
       // a store page load doesn't cost a Worker invocation per visitor.
       // Live Sassy Browser release state: the version of each uploaded build, read
-      // from R2, plus the ACE repo's release/main state and any drift between them.
+      // from R2, plus the ACE2.0 repo's release/main state and any drift between them.
       if (path === "/api/browser/release" && (method === "GET" || method === "HEAD")) {
         return await handleBrowserRelease(request, env, ctx, { ...corsHeaders, ...SECURITY_HEADERS });
       }

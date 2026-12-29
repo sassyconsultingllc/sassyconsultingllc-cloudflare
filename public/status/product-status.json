@@ -1,7 +1,7 @@
 {
   "$schema_note": "Canonical marketing/product truth for Sassy Browser. Copy to sassyconsultingllc-cloudflare/public/status/ on deploy. Do not invent a second narrative elsewhere.",
   "product": "Sassy Browser",
-  "repo": "https://github.com/sassyconsultingllc/ACE",
+  "repo": "https://github.com/sassyconsultingllc/ACE2.0",
   "version": "0.17.0",
   "as_of": "2026-12-28",
   "cargo_toml_version": "0.17.0",

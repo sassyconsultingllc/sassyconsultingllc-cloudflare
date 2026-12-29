@@ -15,7 +15,7 @@
 //      (PE headers + .rsrc section via ranged reads; never the whole binary)
 //
 // The GitHub probe (optional, needs the GITHUB_TOKEN secret: fine-grained,
-// read-only Contents + Metadata on the ACE repo) adds the latest release tag,
+// read-only Contents + Metadata on the ACE2.0 repo) adds the latest release tag,
 // main HEAD and Cargo.toml version on main, so drift between "what is uploaded"
 // and "what is released" shows up in /api/browser/release.
 //
@@ -23,7 +23,7 @@
 // Everything fails soft: a failed lookup yields null, and the static HTML keeps
 // its last-known values.
 
-// What scripts/build-release-linux.sh and BUILD-MACOS.sh in the ACE repo make.
+// What scripts/build-release-linux.sh and BUILD-MACOS.sh in the ACE2.0 repo make.
 // `key` always holds the newest version; `named` is the copy that says which.
 export const FILES = {
   windows: { label: "Windows", key: "sassy-browser.exe", named: (v) => `sassy-browser-${v}-windows-x86_64.exe` },
@@ -35,7 +35,7 @@ export const FILES = {
 const NAMES = Object.keys(FILES);
 const CHECKSUMS_KEY = "sassy-browser-SHA256SUMS.txt";
 const PUBLIC_BASE = "https://sassycreates.sassyconsultingllc.com/";
-const DEFAULT_REPO = "sassyconsultingllc/ACE";
+const DEFAULT_REPO = "sassyconsultingllc/ACE2.0";
 const CACHE_TTL = 300;
 const FAIL_TTL = 60;          // back-off after a failed lookup
 const GITHUB_TIMEOUT_MS = 4000;
