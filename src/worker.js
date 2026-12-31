@@ -1508,7 +1508,7 @@ async function handleDownloadsList(env, corsHeaders) {
 
 // Policies whose only source is public/privacy/<product>. An R2 copy of one of
 // these would hide the deployed file, so R2 is not consulted for them.
-const REPO_PRIVACY_PRODUCTS = new Set(["cfadmin"]);
+const REPO_PRIVACY_PRODUCTS = new Set(["cfadmin", "sassy-browser", "website"]);
 
 async function handlePrivacy(path, env) {
   // Map /privacy/<product>[/<file>] to R2 key in the PRIVACY bucket.
