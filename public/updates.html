@@ -67,7 +67,7 @@ footer a{color:var(--sc-text-2)}
 <main class="wrap" id="main">
   <nav class="top"><a href="/">Home</a><a href="/winforensics">WinForensics-Pro</a><a href="/store">Store</a><a href="/updates">Updates</a><a href="/security">Security</a></nav>
   <h1>Product updates</h1>
-  <p class="updated">Last updated: December 15, 2026 &bull; <a href="/updates.xml">Atom feed</a></p>
+  <p class="updated">Last updated: December 31, 2026 &bull; <a href="/updates.xml">Atom feed</a></p>
 
   <div class="card">
     <p style="margin:0"><strong>Why this page exists:</strong> customers, reviewers and investors should be able to see where each product actually stands. Everything here is taken from the source repositories and release records. If something has not shipped, this page says so.</p>
@@ -77,13 +77,47 @@ footer a{color:var(--sc-text-2)}
   <table>
     <thead><tr><th>Product</th><th>Status</th></tr></thead>
     <tbody>
+      <tr><td><strong>Sassy Browser</strong></td><td><strong>0.17.1</strong>, published December 31, 2026, as an early test version for Windows, macOS and Linux. The downloads are not digitally signed, so Windows and macOS warn before the first start. Free; organisations can buy optional seats. What works and what does not is on the <a href="/coming-soon">build status page</a>.</td></tr>
+      <tr><td><strong>SassyMCP</strong></td><td><strong>1.21.2</strong>, released December 22, 2026, for Windows, macOS and Linux. Open source under the Apache License 2.0 from this version on: free for any use, at home and at work. Downloads are on <a href="https://github.com/sassyconsultingllc/SassyMCP/releases/latest">GitHub</a>.</td></tr>
       <tr><td><strong>WinForensics-Pro</strong></td><td><strong>0.5.4</strong>, published December 16, 2026; the download link for licensed customers serves it. Being hardened toward a signed 1.0; Authenticode signing is not yet on shipped builds, so Windows SmartScreen may warn on first run. Windows 10/11 x64.</td></tr>
       <tr><td><strong>SectorScope</strong> (standalone)</td><td><strong>0.3.0</strong>, released October 7, 2026. Windows console and GUI builds. $9.99 one-time on the <a href="/store#apps">store</a>.</td></tr>
-      <tr><td><strong>This website</strong></td><td>Security headers and disclosure contact updated December 15, 2026 (see below). Report issues per our <a href="/security">security policy</a>.</td></tr>
+      <tr><td><strong>This website</strong></td><td>Checked for accuracy on December 31, 2026; security headers and disclosure contact updated December 15, 2026 (both below). Report issues per our <a href="/security">security policy</a>.</td></tr>
     </tbody>
   </table>
 
   <h2>Changelog</h2>
+
+  <div class="entry">
+    <h3>Website checked for accuracy; privacy policy for the site and store <span class="tag">Site</span></h3>
+    <time datetime="2026-12-31">December 31, 2026</time>
+    <ul>
+      <li>The Sassy Browser pages were compared with the source of version 0.17.1. Claims the program does not back were removed or reworded, and features that are in 0.17.1 but were still listed as missing (PDF forms, joining and splitting PDFs, DWG, STEP and IGES) are now shown.</li>
+      <li>The <a href="/coming-soon">build status page</a> lists what is finished for the next version and not yet released.</li>
+      <li>The store, the EULA and the license emails said that using SassyMCP at work needs a paid seat. That stopped being true with SassyMCP 1.21.2 and is corrected.</li>
+      <li>New: a <a href="/privacy/website/">privacy policy for this website, the store and license checks</a>. Every product&rsquo;s agreement and privacy policy is listed in one table in the <a href="/terms#by-product">Terms Center</a>, and every page links to them.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <h3>Sassy Browser 0.17.1 <span class="tag">Sassy Browser</span></h3>
+    <time datetime="2026-12-31">December 31, 2026</time>
+    <ul>
+      <li><strong>Please update from every earlier version.</strong> In 0.17.0 a web page could act in your name on some other sites you were signed in to, and read pictures from your disk. Both are fixed.</li>
+      <li><strong>Shields:</strong> switches for tracking and for what a site may do, for all sites or for one. Cookies of other sites are off from the start.</li>
+      <li>Encrypted connections ask first for post-quantum keys (X25519MLKEM768).</li>
+      <li>Web pages for screen readers, printing that looks like the page, PDF forms, and STEP and IGES shapes.</li>
+      <li>The agreement now offers optional paid seats for organisations at US $50 each, paid once. The browser stays free for everyone. See the <a href="/browser-eula">Sassy Browser EULA</a>.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <h3>SassyMCP 1.21.2: open source under Apache-2.0 <span class="tag">SassyMCP</span></h3>
+    <time datetime="2026-12-22">December 22, 2026</time>
+    <ul>
+      <li>SassyMCP is licensed under the Apache License 2.0 from this version on. Every use is free, including at work. Commercial seats bought under the earlier license are kept as supporter seats.</li>
+      <li>Security fixes for the SSH guard, the command block list, requests to internal addresses and the GitHub tools. Details are in the <a href="https://github.com/sassyconsultingllc/SassyMCP/releases/latest">release notes</a>.</li>
+    </ul>
+  </div>
 
   <div class="entry">
     <h3>WinForensics-Pro 0.5.4: AI-intrusion hunt, enterprise mode <span class="tag">WinForensics-Pro</span></h3>
@@ -157,7 +191,7 @@ footer a{color:var(--sc-text-2)}
 </main>
 <footer>
   <span data-theme-toggle>&copy; 2026 Sassy Consulting LLC &bull; Veteran-Owned, Wisconsin-Made</span><br>
-  <a href="/">Home</a> &nbsp;&bull;&nbsp; <a href="/store">Store</a> &nbsp;&bull;&nbsp; <a href="/updates">Updates</a> &nbsp;&bull;&nbsp; <a href="/security">Security</a> &nbsp;&bull;&nbsp; <a href="/terms.html">Terms</a> &nbsp;&bull;&nbsp; <a href="/privacy.html">Privacy</a>
+  <a href="/">Home</a> &nbsp;&bull;&nbsp; <a href="/store">Store</a> &nbsp;&bull;&nbsp; <a href="/updates">Updates</a> &nbsp;&bull;&nbsp; <a href="/security">Security</a> &nbsp;&bull;&nbsp; <a href="/terms">Terms</a> &nbsp;&bull;&nbsp; <a href="/privacy">Privacy</a>
 </footer>
 </body>
 </html>

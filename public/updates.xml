@@ -4,8 +4,29 @@
   <id>https://sassyconsultingllc.com/updates</id>
   <link rel="alternate" type="text/html" href="https://sassyconsultingllc.com/updates"/>
   <link rel="self" type="application/atom+xml" href="https://sassyconsultingllc.com/updates.xml"/>
-  <updated>2026-12-16T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Sassy Consulting LLC</name></author>
+  <entry>
+    <title>Website checked for accuracy; privacy policy for the site and store</title>
+    <id>https://sassyconsultingllc.com/updates#2026-12-31-site</id>
+    <link href="https://sassyconsultingllc.com/updates"/>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Sassy Browser pages compared with the 0.17.1 source, SassyMCP licence wording corrected, a privacy policy for the website, store and license checks, and one table of every product's agreement and privacy policy.</summary>
+  </entry>
+  <entry>
+    <title>Sassy Browser 0.17.1</title>
+    <id>https://sassyconsultingllc.com/updates#2026-12-31-browser</id>
+    <link href="https://sassyconsultingllc.com/"/>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Please update from every earlier version: two security faults of 0.17.0 are fixed. Shields, post-quantum keys first, pages for screen readers, PDF forms, STEP and IGES shapes. Optional paid seats for organisations.</summary>
+  </entry>
+  <entry>
+    <title>SassyMCP 1.21.2: open source under Apache-2.0</title>
+    <id>https://sassyconsultingllc.com/updates#2026-12-22-sassymcp</id>
+    <link href="https://github.com/sassyconsultingllc/SassyMCP/releases/latest"/>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Free for any use, at home and at work, from this version on. Security fixes for the SSH guard, the command block list, requests to internal addresses and the GitHub tools.</summary>
+  </entry>
   <entry>
     <title>WinForensics-Pro 0.5.4: AI-intrusion hunt, enterprise mode</title>
     <id>https://sassyconsultingllc.com/updates#2026-12-16-wfp</id>
