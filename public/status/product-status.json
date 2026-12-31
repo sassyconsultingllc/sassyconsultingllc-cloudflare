@@ -186,7 +186,7 @@
       "cat": "Downloads and updates",
       "items": [
         { "name": "Linux", "status": "done", "detail": "0.17.1 as an archive and a .deb, tried on Debian 12 and Ubuntu 22.04 and 24.04.", "meta": "linux" },
-        { "name": "Windows", "status": "partial", "detail": "0.17.1 as an installer and as a program. Built on Linux and tried under Wine, not yet on a Windows PC.", "meta": "windows" },
+        { "name": "Windows", "status": "partial", "detail": "0.17.1 as an installer and as a program. Built on Linux and tried under Wine. A test build from shortly before it ran well on a Windows PC.", "meta": "windows" },
         { "name": "Mac", "status": "partial", "detail": "0.17.1 as a disk image for Intel and Apple Silicon. Built on Linux and never started on a Mac.", "meta": "macos" },
         { "name": "Signed downloads", "status": "planned", "detail": "Until then Windows and macOS warn you before the first start.", "meta": "sign" },
         { "name": "News of new versions inside the browser", "status": "planned", "detail": "The browser already asks once a day, but we have not published anything for it to find. Until then, check this page.", "meta": "update" }
