@@ -35,6 +35,12 @@ test("the numbers typed into the page are those of the data", () => {
     "stat-wpt": num(m.wpt_subset_tests),
     "stat-test262": `${m.test262_pass_percent}%`,
     "stat-test262-files": num(m.test262_files),
+    "stat-test262-passed": num(m.test262_passed),
+    "stat-test262-date": day(m.test262_as_of),
+    "next-date": day(status.next_version.as_of),
+    "next-lines": num(status.next_version.metrics.loc_rust_src),
+    "next-files": num(status.next_version.metrics.source_files_rs),
+    "next-tests": num(status.next_version.metrics.test_attributes),
     "matrix-version": checked.version,
     "matrix-date": day(checked.as_of),
     "sum-done": String(count(items, "status", "done")),
@@ -61,6 +67,24 @@ test("every feature has a known status, a detail and a name of its own", () => {
     assert.ok(it.detail, `${it.name} has no detail`);
   }
   assert.equal(new Set(items.map((it) => it.name)).size, items.length);
+});
+
+test("the test262 figure is the sample it says it is", () => {
+  const m = status.metrics;
+  assert.equal(m.test262_pass_percent, Math.round((m.test262_passed / m.test262_files) * 1000) / 10);
+  assert.ok(m.test262_note, "a sampled rate has to say that it is a sample");
+});
+
+test("what is finished for the next version is not also listed as released or planned", () => {
+  const next = status.next_version.items;
+  assert.ok(next.length > 0);
+  for (const it of next) assert.ok(it.name && it.detail, JSON.stringify(it));
+  const names = new Set(items.map((it) => it.name));
+  for (const it of next) assert.ok(!names.has(it.name), `${it.name} is in both lists`);
+});
+
+test("the page carries no wording that the owner had removed", () => {
+  assert.doesNotMatch(html, /haven(&rsquo;|')t tried|not tested|untested/i);
 });
 
 test("every element the script fills is on the page", () => {

@@ -79,14 +79,45 @@
             text-decoration: none;
         }
         .back:hover { color: var(--sc-text); }
+        .tbl { overflow-x: auto; }
+        .tbl table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.92rem; }
+        .tbl th, .tbl td { border: 1px solid var(--sc-border); padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; color: var(--sc-text-2); }
+        .tbl thead th { color: var(--sc-text); background: var(--sc-bg-3); }
+        .tbl tbody th { color: var(--sc-text); font-weight: 600; }
+        .tbl a { display: inline; }
+        @media (max-width: 640px) {
+            .tbl table { min-width: 0; font-size: 0.82rem; }
+            .tbl th, .tbl td { padding: 0.4rem 0.45rem; overflow-wrap: break-word; }
+            html[data-theme] .tbl table tbody th { overflow-wrap: normal; }
+        }
     </style>
     <link rel="stylesheet" href="/theme/fall.css">
     <link rel="stylesheet" href="/theme/winter.css">
 </head>
 <body>
-    <main class="wrap">
+    <main class="wrap" id="main">
         <h1>Terms Center</h1>
-        <p class="sub">Use these links for product-specific terms and legal references.</p>
+        <p class="sub">Every product has its agreement and its privacy policy here. Privacy policies are also listed in the <a href="/privacy">Privacy Center</a>.</p>
+
+        <section class="item">
+            <h2 id="by-product">Every product, its agreement and its privacy policy</h2>
+            <div class="tbl"><table>
+                <thead><tr><th scope="col">Product</th><th scope="col">Agreement</th><th scope="col">Privacy</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Sassy Browser</th><td><a href="/browser-eula">Sassy Browser EULA</a></td><td><a href="/privacy/sassy-browser/">Sassy Browser Privacy Policy</a></td></tr>
+                    <tr><th scope="row">SassyMCP</th><td><a href="https://github.com/sassyconsultingllc/SassyMCP/blob/main/LICENSE">Apache License 2.0</a>; optional supporter licenses: <a href="/eula">Software EULA</a></td><td><a href="/privacy/website/#licenses">Website, Store and Licensing</a></td></tr>
+                    <tr><th scope="row">WinForensics-Pro</th><td><a href="/eula">Software EULA</a></td><td><a href="/privacy/website/#licenses">Website, Store and Licensing</a></td></tr>
+                    <tr><th scope="row">SectorScope</th><td><a href="/eula">Software EULA</a></td><td><a href="/privacy/website/#licenses">Website, Store and Licensing</a></td></tr>
+                    <tr><th scope="row">Sassy-Talk</th><td><a href="/eula">Software EULA</a></td><td><a href="/privacy/sassytalk/">Sassy-Talk Privacy Policy</a></td></tr>
+                    <tr><th scope="row">Foodie Finder</th><td><a href="/privacy/foodie-finder/terms.html">Terms of Service</a></td><td><a href="/privacy/foodie-finder/">Privacy Policy</a></td></tr>
+                    <tr><th scope="row">Rebel Tuner</th><td><a href="/privacy/tuner/terms.html">Terms of Service</a></td><td><a href="/privacy/tuner/">Privacy Policy</a></td></tr>
+                    <tr><th scope="row">Cloudflare Admin</th><td><a href="/privacy/cfadmin/terms.html">Terms of Service</a> and <a href="/privacy/cfadmin/eula.html">EULA</a></td><td><a href="/privacy/cfadmin/">Privacy Policy</a></td></tr>
+                    <tr><th scope="row">Website Creator</th><td>Not released. The <a href="/eula">Software EULA</a> will cover it when it is sold</td><td>Collects nothing: there is nothing to download yet</td></tr>
+                    <tr><th scope="row">My Best Sites</th><td><a href="https://mybestsites.online/terms">Terms on its own site</a></td><td><a href="https://mybestsites.online/privacy">Privacy on its own site</a></td></tr>
+                    <tr><th scope="row">This website and the store</th><td><a href="/refund-policy">Refund Policy</a></td><td><a href="/privacy/website/">Website, Store and Licensing</a></td></tr>
+                </tbody>
+            </table></div>
+        </section>
 
         <section class="item">
             <h2>Sassy Browser EULA</h2>
@@ -96,7 +127,7 @@
 
         <section class="item">
             <h2>Software EULA (paid products)</h2>
-            <p>The license agreement covering every paid download from the store: SassyMCP Commercial and Supporter, Sassy-Talk, WinForensics-Pro, and SectorScope. Seats, restrictions, warranty, and liability.</p>
+            <p>The license agreement covering every paid download from the store: the optional SassyMCP supporter licenses, Sassy-Talk, WinForensics-Pro, and SectorScope. Seats, restrictions, warranty, and liability.</p>
             <a href="/eula">Read the EULA</a>
         </section>
 
@@ -137,25 +168,25 @@
         </section>
 
         <section class="item">
-            <h2>RebelTune Terms of Service</h2>
-            <p>Terms for the RebelTune chromatic tuner on Google Play: the free trial, the one-time unlock and promo codes, refunds, and the encrypted vault.</p>
-            <a href="/privacy/tuner/terms.html">Read RebelTune Terms</a>
+            <h2>Rebel Tuner Terms of Service</h2>
+            <p>Terms for the Rebel Tuner chromatic tuner on Google Play, called RebelTune in its documents: the free trial, the one-time unlock and promo codes, refunds, and the encrypted vault.</p>
+            <a href="/privacy/tuner/terms.html">Read Rebel Tuner Terms</a>
         </section>
 
         <section class="item">
-            <h2>RebelTune Privacy Policy</h2>
+            <h2>Rebel Tuner Privacy Policy</h2>
             <p>Privacy disclosures connected to the RebelTune terms, including microphone use, Play Billing, and on-device vault encryption.</p>
-            <a href="/privacy/tuner/">Read RebelTune Privacy Policy</a>
+            <a href="/privacy/tuner/">Read Rebel Tuner Privacy Policy</a>
         </section>
 
         <section class="item">
-            <h2>SassyTalk Privacy & Data Practices</h2>
+            <h2>Sassy-Talk Privacy &amp; Data Practices</h2>
             <p>SassyTalk data processing and retention details referenced by app usage terms.</p>
             <a href="/privacy/sassytalk/">Read SassyTalk Privacy Policy</a>
         </section>
 
-        <p class="note">Questions about product agreements, refunds, or billing terms can be sent to info@sassyconsultingllc.com.</p>
-        <a class="back" href="/">← Back to Home</a>
+        <p class="note">Questions about product agreements, refunds, or billing terms can be sent to <a href="mailto:info@sassyconsultingllc.com">info@sassyconsultingllc.com</a>.</p>
+        <a class="back" href="/company">← Back to Home</a> &nbsp; <a class="back" href="/privacy">Privacy Center →</a>
     </main>
     <footer class="wrap note"><span data-theme-toggle>&copy; 2026 Sassy Consulting LLC &bull; Veteran-Owned, Wisconsin-Made</span></footer>
 </body>

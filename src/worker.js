@@ -91,22 +91,24 @@ const PRODUCTS = {
   "mcp-pro": {
     name: "SassyMCP Supporter",
     mode: "payment",
-    description: "Optional one-time supporter tip for personal use — all tools already unlocked; badge on 2 machines; no commercial rights",
+    description: "Optional one-time supporter tip: all tools already unlocked and free for any use; badge on 2 machines",
     priceCents: 2500,
     lsFallbackOk: true
   },
-  // SassyMCP commercial-use license (LICENSE v2.0, 2026-11-08): free for
-  // personal use; work use needs one seat per person. Tools are never gated —
-  // this buys the right to use it commercially. Needs its own LS product with
+  // SassyMCP business supporter seat. Until v1.21.0 this was the commercial-use
+  // license (SassyMCP License v2.0: work use needed a seat). Since v1.21.2
+  // (2026-12-22) SassyMCP is Apache-2.0 and every use is free, so the seat is
+  // optional; seats bought earlier are kept as supporter seats (LICENSING.md).
+  // The slug stays mcp-commercial for links and entitlements. Needs its own LS product with
   // Generate license keys ON (activation limit 2), because keys activate
   // through LS's license API like mcp-pro. No lsFallbackOk on purpose: a
   // fallback-variant key would belong to another product. Until
   // LS_VARIANT_MCP_COMMERCIAL is set, /api/catalog reports it unpurchasable
   // and the store card shows its request-a-link state.
   "mcp-commercial": {
-    name: "SassyMCP Commercial License",
+    name: "SassyMCP Business Supporter",
     mode: "payment",
-    description: "Commercial-use license, one seat — the right to use SassyMCP for work (all tools are free for personal use)",
+    description: "Optional business supporter seat for one person: funds development. SassyMCP is Apache-2.0 and free for any use, at work too",
     priceCents: 9900
   },
   // Retired SKUs (all-or-nothing). Kept available:false so old deep links /
@@ -1315,9 +1317,9 @@ async function sendBuyerLicenseEmail(env, { email, product, licenseKey }) {
     "mcp-commercial":
       `Download SassyMCP (Windows, macOS, or Linux):\n` +
       `https://github.com/sassyconsultingllc/SassyMCP/releases/latest\n\n` +
-      `This is a commercial license for one person: it covers using SassyMCP for\n` +
-      `work (your job, client projects, or your team) on up to 2 of your machines.\n` +
-      `Every tool is already unlocked; activating the key registers your seat.\n` +
+      `This is a business supporter seat for one person, on up to 2 of their\n` +
+      `machines. SassyMCP is open source under Apache-2.0, so work use never\n` +
+      `needed it: thank you for funding it. Activating the key registers your seat.\n` +
       `Run the setup wizard or sassy_setup_license in any MCP client and paste your\n` +
       `key when prompted. Terms: https://github.com/sassyconsultingllc/SassyMCP/blob/main/LICENSING.md\n` +
       `Need more seats or an invoice? Email info@sassyconsultingllc.com.`,
@@ -1506,7 +1508,7 @@ async function handleDownloadsList(env, corsHeaders) {
 
 // Policies whose only source is public/privacy/<product>. An R2 copy of one of
 // these would hide the deployed file, so R2 is not consulted for them.
-const REPO_PRIVACY_PRODUCTS = new Set(["cfadmin"]);
+const REPO_PRIVACY_PRODUCTS = new Set(["cfadmin", "sassy-browser", "website"]);
 
 async function handlePrivacy(path, env) {
   // Map /privacy/<product>[/<file>] to R2 key in the PRIVACY bucket.

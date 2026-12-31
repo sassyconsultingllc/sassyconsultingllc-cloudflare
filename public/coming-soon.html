@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://sassyconsultingllc.com/coming-soon">
-<meta name="description" content="What works in Sassy Browser today, what is half-done and what is still to come, with ten real websites tested. Free early versions for Windows and Linux.">
+<meta name="description" content="What works in Sassy Browser today, what is finished for the next version and what is still to come, with ten real websites tested. Free early versions for Windows and Linux.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sassyconsultingllc.com/coming-soon">
@@ -184,15 +184,24 @@ footer { border-top: 1px solid var(--sc-border); padding: 2.5rem var(--sc-gutter
     <h1>You can use it now. It isn&rsquo;t finished.</h1>
     <p class="lead">
         Sassy Browser <span data-sb-version="latest">0.17.1</span> is out as an <strong>early test version</strong>
-        for <span data-sb-os>Windows and Linux</span><span data-sb-if="macos" hidden> (we haven&rsquo;t tried the Mac one yet)</span>. Some well-known sites load properly and some don&rsquo;t, so it is not
-        ready to be your only browser. This page says what is still to come, how ten real websites do,
-        and what works today.
+        for <span data-sb-os>Windows and Linux</span>. Some well-known sites load properly and some don&rsquo;t, so it is not
+        ready to be your only browser. This page says what is finished for the next version, what is still
+        to come, how ten real websites do, and what works today.
     </p>
     <div class="cta-row cta-row-start">
         <a href="/#download" class="btn btn-green">Download</a>
+        <a href="#next" class="btn btn-outline">In the next version</a>
         <a href="#smoke" class="btn btn-outline">Ten real websites</a>
         <a href="#status" class="btn btn-outline">What works today</a>
     </div>
+
+    <!-- NEXT VERSION -->
+    <section class="section" id="next">
+        <div class="section-eyebrow">Finished, not released yet</div>
+        <h2>In the next version</h2>
+        <p class="sd">Built and tested in our code since <span data-sb-version="latest">0.17.1</span>, as of <span id="next-date">December 31, 2026</span>. None of it is in the version you can download, and we have no date for the next one. The code has grown to <span id="next-lines">490,710</span> lines in <span id="next-files">696</span> files with <span id="next-tests">4,154</span> automatic tests.</p>
+        <div id="next-table"></div>
+    </section>
 
     <!-- STILL TO COME -->
     <section class="section" id="planned">
@@ -250,13 +259,13 @@ footer { border-top: 1px solid var(--sc-border); padding: 2.5rem var(--sc-gutter
             </div>
             <div class="stat-cell">
                 <div class="stat-lbl">Official JavaScript tests</div>
-                <div class="stat-val gold" id="stat-test262">67.2%</div>
-                <div class="stat-sub">Passed, of the <span id="stat-test262-files">32,565</span> test262 files that apply</div>
+                <div class="stat-val gold" id="stat-test262">98.5%</div>
+                <div class="stat-sub">Passed in a one-in-ten sample: <span id="stat-test262-passed">5,399</span> of <span id="stat-test262-files">5,479</span> test262 files, on <span id="stat-test262-date">December 29, 2026</span>. The whole suite has not been run on the released version</div>
             </div>
             <div class="stat-cell">
                 <div class="stat-lbl">Price</div>
                 <div class="stat-val">Free</div>
-                <div class="stat-sub">Funded by donations</div>
+                <div class="stat-sub">Funded by donations. Organisations can buy optional seats at US $50 each, paid once</div>
             </div>
         </div>
     </section>
