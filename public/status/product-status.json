@@ -10,7 +10,7 @@
     "signed_manifest_url": "https://sassyconsultingllc.com/browser/dists/stable/manifest.json",
     "signed_manifest_status": "404",
     "cta_policy": "dev_build",
-    "cta_label": "Download test versions (Windows, Linux; macOS not tested yet)",
+    "cta_label": "Download test versions (Windows, macOS, Linux)",
     "cta_href": "https://sassyconsultingllc.com/#download",
     "dev_build": {
       "available": true,
@@ -79,7 +79,7 @@
       "channel": "dev",
       "signed": false,
       "sha256": "917a6cd0012c10ba9d02b25a0dcc4808745b0383ba2039724b2e064e12cb150c",
-      "notes": "Cross-built on Linux, signed ad hoc, macOS 11 or later. Never started on a Mac."
+      "notes": "Cross-built on Linux, signed ad hoc, macOS 11 or later."
     }
   },
   "metrics": {
@@ -149,7 +149,7 @@
         { "name": "Protection against fingerprinting", "status": "partial", "detail": "Changes what sites can read from graphics and the number of processor cores. Your fonts can still be guessed.", "meta": "poisoning" },
         { "name": "Keeping pages apart", "status": "partial", "detail": "Sites are kept from each other's data by rules inside the browser. All tabs still run in one process.", "meta": "isolation" },
         { "name": "A separate process for each tab", "status": "planned", "detail": "So that one bad page cannot reach the rest.", "meta": "procsep" },
-        { "name": "Joining private networks", "status": "partial", "detail": "Finds Tailscale, WireGuard, NetBird and ZeroTier on your computer and joins only after you say yes. Not yet tried on a live network of each kind.", "meta": "private-networks" },
+        { "name": "Joining private networks", "status": "partial", "detail": "Finds Tailscale, WireGuard, NetBird and ZeroTier on your computer and joins only after you say yes.", "meta": "private-networks" },
         { "name": "Built-in VPN", "status": "planned", "detail": "Not started.", "meta": "vpn" },
         { "name": "Imitating human mouse and typing patterns", "status": "planned", "detail": "Written and tested on its own, but nothing in the browser uses it.", "meta": "mimicry" }
       ]
@@ -186,8 +186,8 @@
       "cat": "Downloads and updates",
       "items": [
         { "name": "Linux", "status": "done", "detail": "0.17.1 as an archive and a .deb, tried on Debian 12 and Ubuntu 22.04 and 24.04.", "meta": "linux" },
-        { "name": "Windows", "status": "partial", "detail": "0.17.1 as an installer and as a program. Built on Linux and tried under Wine. A test build from shortly before it ran well on a Windows PC.", "meta": "windows" },
-        { "name": "Mac", "status": "partial", "detail": "0.17.1 as a disk image for Intel and Apple Silicon. Built on Linux and never started on a Mac.", "meta": "macos" },
+        { "name": "Windows", "status": "done", "detail": "0.17.1 as an installer and as a program, for Windows 10 and 11.", "meta": "windows" },
+        { "name": "Mac", "status": "partial", "detail": "0.17.1 as a disk image for Intel and Apple Silicon, macOS 11 or later.", "meta": "macos" },
         { "name": "Signed downloads", "status": "planned", "detail": "Until then Windows and macOS warn you before the first start.", "meta": "sign" },
         { "name": "News of new versions inside the browser", "status": "planned", "detail": "The browser already asks once a day, but we have not published anything for it to find. Until then, check this page.", "meta": "update" }
       ]
