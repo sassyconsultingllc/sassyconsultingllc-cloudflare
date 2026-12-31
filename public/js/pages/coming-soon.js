@@ -68,9 +68,22 @@
         set('stat-wpt', num(m.wpt_subset_tests));
         set('stat-test262', m.test262_pass_percent == null ? null : m.test262_pass_percent + '%');
         set('stat-test262-files', num(m.test262_files));
+        set('stat-test262-passed', num(m.test262_passed));
+        set('stat-test262-date', day(m.test262_as_of));
         const checked = status.feature_matrix_checked || {};
         set('matrix-version', checked.version);
         set('matrix-date', day(checked.as_of));
+
+        const next = status.next_version || {};
+        const nm = next.metrics || {};
+        set('next-date', day(next.as_of));
+        set('next-lines', num(nm.loc_rust_src));
+        set('next-files', num(nm.source_files_rs));
+        set('next-tests', num(nm.test_attributes));
+        document.getElementById('next-table').replaceChildren(table(
+            [['Feature', 'col-feature'], ['What it brings', 'col-detail']],
+            (next.items || []).map((it) => [el('strong', '', it.name), it.detail])
+        ));
 
         const groups = status.feature_matrix || [];
         const all = groups.flatMap((g) => g.items);
@@ -125,6 +138,6 @@
                 document.getElementById(id).replaceChildren(el('p', 'sd', 'This list couldn\u2019t be loaded just now. Try again in a minute.'));
             }
         });
-    load('/status/product-status.json', renderStatus, ['planned-table', 'features']);
+    load('/status/product-status.json', renderStatus, ['next-table', 'planned-table', 'features']);
     load('/status/smoke-scoreboard.json', renderSmoke, ['smoke-table']);
 })();
